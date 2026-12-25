@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, StatusBar, FlatList, SafeAreaView, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, StatusBar, FlatList, TouchableOpacity } from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
 import api from './services/api';
 
@@ -24,12 +25,12 @@ export default () => {
 
     const response = await api.post('/projects', project);
 
-    setProjects([...projects, response.data]);
+    setProjects(state => [...state, response.data]);
   };
 
   return (
-    <>
-      <StatusBar barStyle='dark-content' backgroundColor='#7159c1' />
+    <SafeAreaProvider>
+      <StatusBar barStyle='dark-content' />
 
       <SafeAreaView style={styles.container}>
         <FlatList
@@ -49,7 +50,7 @@ export default () => {
           <Text style={styles.buttonText}>Adicionar Opacity</Text>
         </TouchableOpacity>
       </SafeAreaView>
-    </>
+    </SafeAreaProvider>
   );
 };
 
