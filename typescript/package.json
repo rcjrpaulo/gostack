@@ -3,14 +3,29 @@
   "version": "1.0.0",
   "main": "./dist/index.js",
   "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
-    "dev": "nodemon"
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/index.js",
+    "dev": "nodemon --watch src --ext ts --ignore \"src/**/*.spec.ts\" --exec \"tsc -p tsconfig.build.json && node dist/index.js\"",
+    "typecheck": "tsc --noEmit",
+    "test": "jest"
   },
   "devDependencies": {
-    "@types/express": "^4.17.6",
-    "typescript": "^3.8.3"
+    "@swc/core": "^1.16.32",
+    "@swc/jest": "^0.2.39",
+    "@types/express": "^5.0.6",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^24.19.5",
+    "@types/supertest": "^7.2.1",
+    "jest": "^30.5.2",
+    "nodemon": "^3.1.14",
+    "supertest": "^7.3.2",
+    "typescript": "^7.1.2"
   },
   "dependencies": {
-    "express": "^4.17.1"
+    "express": "^5.3.0"
   }
 }

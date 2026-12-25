@@ -1,8 +1,5 @@
-import express from 'express';
-import { helloWorld } from './routes';
+import app from './app';
 
-const app = express();
+const port = process.env.PORT || 3333;
 
-app.get('/', helloWorld);
-
-app.listen(3333, () => console.log('>> App listen in port 3333'));
+app.listen(port, () => console.log(`>> App listen in port ${port}`));
