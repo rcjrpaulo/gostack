@@ -1,5 +1,4 @@
 import styled from 'styled-components/native';
-import { getStatusBarHeight } from 'react-native-iphone-x-helper';
 import { FlatList } from 'react-native';
 
 import { Provider } from './index';
@@ -28,7 +27,6 @@ export const Container = styled.View`
 
 export const Header = styled.View`
   padding: 24px;
-  padding-top: ${getStatusBarHeight() + 24}px;
   background: #28262e;
 
   flex-direction: row;
@@ -58,7 +56,7 @@ export const ProvidersListContainer = styled.View`
   height: 112px;
 `;
 
-export const ProvidersList = styled(FlatList as new () => FlatList<Provider>)`
+export const ProvidersList = styled(FlatList<Provider>)`
   padding: 32px 24px;
 `;
 

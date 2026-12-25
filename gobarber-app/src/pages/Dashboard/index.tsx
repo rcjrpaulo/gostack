@@ -1,7 +1,8 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, Button } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import Icon from 'react-native-vector-icons/Feather';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Icon from '@react-native-vector-icons/feather/static';
 
 import { useAuth } from '../../hooks/auth';
 import api from '../../services/api';
@@ -34,6 +35,7 @@ const Dashboard: React.FC = () => {
 
   const { signOut, user } = useAuth();
   const { navigate } = useNavigation();
+  const { top } = useSafeAreaInsets();
 
   useEffect(() => {
     api.get('/providers').then(response => setProviders(response.data));
@@ -41,7 +43,7 @@ const Dashboard: React.FC = () => {
 
   return (
     <Container>
-      <Header>
+      <Header style={{ paddingTop: top + 24 }}>
         <HeaderTitle>
           Bem vindo, {'\n'}
           <UserName>{user.name}</UserName>

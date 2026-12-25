@@ -1,8 +1,8 @@
 import React, { useCallback, useMemo } from 'react';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import { format } from 'date-fns';
-import ptBR from 'date-fns/locale/pt-BR';
-import Icon from 'react-native-vector-icons/Feather';
+import { ptBR } from 'date-fns/locale/pt-BR';
+import Icon from '@react-native-vector-icons/feather/static';
 
 import {
   Container,

@@ -1,9 +1,10 @@
 import React, { useEffect, useState, useCallback, useMemo } from 'react';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import { Platform, Alert } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { format } from 'date-fns';
 import DateTimePicker from '@react-native-community/datetimepicker';
-import Icon from 'react-native-vector-icons/Feather';
+import Icon from '@react-native-vector-icons/feather/static';
 
 import {
   Container,
@@ -53,6 +54,7 @@ const CreateAppointment: React.FC = () => {
   const { user } = useAuth();
   const route = useRoute();
   const { goBack, navigate } = useNavigation();
+  const { top } = useSafeAreaInsets();
 
   const { providerId } = route.params as IRouteParams;
 
@@ -63,22 +65,24 @@ const CreateAppointment: React.FC = () => {
   const [availability, setAvailability] = useState<AvailabilityItem[]>([]);
   const [selectedHour, setSelectedHour] = useState(0);
 
-  const handleSelectProvider = useCallback(providerSelectedId => {
+  const handleSelectProvider = useCallback((providerSelectedId: string) => {
     setSelectedProvider(providerSelectedId);
   }, []);
 
   const handleToggleDatePicker = useCallback(() => {
     setShowDatePicker(state => !state);
-  }, [showDatePicker]);
+  }, []);
 
-  const handleDateChanged = useCallback((_: any, date: Date | undefined) => {
+  const handleDateChanged = useCallback((_: unknown, date: Date) => {
     if (Platform.OS === 'android') {
       setShowDatePicker(false);
     }
 
-    if (date) {
-      setSelectedDate(date);
-    }
+    setSelectedDate(date);
+  }, []);
+
+  const handleDatePickerDismissed = useCallback(() => {
+    setShowDatePicker(false);
   }, []);
 
   const handleSelectHour = useCallback((hour: number) => {
@@ -98,7 +102,7 @@ const CreateAppointment: React.FC = () => {
       });
 
       navigate('AppointmentCreated', { date: date.getTime() });
-    } catch (error) {
+    } catch {
       Alert.alert(
         'Erro ao criar agendamento',
         'Ocorreu um erro ao criar o agendamento!',
@@ -148,7 +152,7 @@ const CreateAppointment: React.FC = () => {
 
   return (
     <Container>
-      <Header>
+      <Header style={{ paddingTop: top + 24 }}>
         <BackButton onPress={() => goBack()}>
           <Icon name='chevron-left' size={24} color='#999591' />
         </BackButton>
@@ -191,7 +195,8 @@ const CreateAppointment: React.FC = () => {
               mode='date'
               display='calendar'
               value={selectedDate}
-              onChange={handleDateChanged}
+              onValueChange={handleDateChanged}
+              onDismiss={handleDatePickerDismissed}
             />
           )}
         </Calendar>
@@ -206,6 +211,7 @@ const CreateAppointment: React.FC = () => {
               {morningAvailability.map(({ hour, available, hourFormatted }) => (
                 <Hour
                   selected={selectedHour === hour}
+                  enabled={available}
                   available={available}
                   key={hourFormatted}
                   onPress={() => handleSelectHour(hour)}

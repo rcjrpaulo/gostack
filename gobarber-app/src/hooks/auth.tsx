@@ -5,7 +5,7 @@ import React, {
   useContext,
   useEffect,
 } from 'react';
-import AsyncStorage from '@react-native-community/async-storage';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import api from '../services/api';
 
@@ -33,9 +33,11 @@ interface AuthContextDTO {
   signOut(): void;
 }
 
-const AuthContext = createContext<AuthContextDTO>({} as AuthContextDTO);
+const AuthContext = createContext<AuthContextDTO | null>(null);
 
-export const AuthProvider: React.FC = ({ children }) => {
+export const AuthProvider: React.FC<React.PropsWithChildren> = ({
+  children,
+}) => {
   const [data, setData] = useState<AuthState>({} as AuthState);
   const [loading, setLoading] = useState(true);
 
@@ -56,7 +58,7 @@ export const AuthProvider: React.FC = ({ children }) => {
     loadStoragedData();
   }, []);
 
-  const signIn = useCallback(async ({ email, password }) => {
+  const signIn = useCallback(async ({ email, password }: SignInCredentials) => {
     const response = await api.post('/sessions', {
       email,
       password,
@@ -64,10 +66,10 @@ export const AuthProvider: React.FC = ({ children }) => {
 
     const { token, user } = response.data;
 
-    await AsyncStorage.multiSet([
-      ['@GoBarber:token', token],
-      ['@GoBarber:user', JSON.stringify(user)],
-    ]);
+    await AsyncStorage.setMany({
+      '@GoBarber:token': token,
+      '@GoBarber:user': JSON.stringify(user),
+    });
 
     api.defaults.headers.authorization = `Bearer ${token}`;
 
@@ -75,7 +77,7 @@ export const AuthProvider: React.FC = ({ children }) => {
   }, []);
 
   const signOut = useCallback(async () => {
-    await AsyncStorage.multiRemove(['@GoBarber:token', '@GoBarber:user']);
+    await AsyncStorage.removeMany(['@GoBarber:token', '@GoBarber:user']);
 
     setData({} as AuthState);
   }, []);

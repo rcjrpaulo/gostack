@@ -1,9 +1,9 @@
 import React from 'react';
-import { RectButtonProperties } from 'react-native-gesture-handler';
+import { RectButtonProps } from 'react-native-gesture-handler';
 
 import { Container, ButtonText } from './styles';
 
-interface BuutonProps extends RectButtonProperties {
+interface BuutonProps extends RectButtonProps {
   children: string;
 }
 

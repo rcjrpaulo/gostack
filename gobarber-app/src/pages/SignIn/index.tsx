@@ -1,20 +1,14 @@
 import React, { useCallback, useRef } from 'react';
-import {
-  Image,
-  Platform,
-  View,
-  ScrollView,
-  TextInput,
-  Alert,
-} from 'react-native';
-import Icon from 'react-native-vector-icons/Feather';
+import { Image, Platform, View, ScrollView, Alert } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Icon from '@react-native-vector-icons/feather/static';
 import { useNavigation } from '@react-navigation/native';
 import { Form } from '@unform/mobile';
 import { FormHandles } from '@unform/core';
 import * as Yup from 'yup';
 
 import logoImg from '../../assets/logo.png';
-import Input from '../../components/Input';
+import Input, { InputRef } from '../../components/Input';
 import Button from '../../components/Button';
 import getValidationErrors from '../../utils/getValidationErrors';
 import { useAuth } from '../../hooks/auth';
@@ -36,10 +30,11 @@ interface SignInFormData {
 
 const SignIn: React.FC = () => {
   const formRef = useRef<FormHandles>(null);
-  const inputPasswordRef = useRef<TextInput>(null);
+  const inputPasswordRef = useRef<InputRef>(null);
   const { signIn } = useAuth();
 
   const navigation = useNavigation();
+  const { bottom } = useSafeAreaInsets();
 
   const handleSignIn = useCallback(
     async (data: SignInFormData) => {
@@ -86,7 +81,7 @@ const SignIn: React.FC = () => {
       >
         <ScrollView keyboardShouldPersistTaps='handled'>
           <Container>
-            <Image source={logoImg}></Image>
+            <Image source={logoImg} />
             <View>
               <Title>Faça seu logon</Title>
             </View>
@@ -124,7 +119,10 @@ const SignIn: React.FC = () => {
         </ScrollView>
       </KeyboardAvoidingView>
 
-      <CreateAccountButton onPress={() => navigation.navigate('SignUp')}>
+      <CreateAccountButton
+        style={{ paddingBottom: 16 + bottom }}
+        onPress={() => navigation.navigate('SignUp')}
+      >
         <Icon name='log-in' size={20} color='#ff9000' />
         <CreateAccountButtonText>Criar uma conta</CreateAccountButtonText>
       </CreateAccountButton>

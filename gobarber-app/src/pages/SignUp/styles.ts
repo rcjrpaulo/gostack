@@ -1,6 +1,5 @@
 import styled from 'styled-components/native';
 import { Platform } from 'react-native';
-import { getBottomSpace } from 'react-native-iphone-x-helper';
 
 export const KeyboardAvoidingView = styled.KeyboardAvoidingView`
   flex: 1;
@@ -30,7 +29,7 @@ export const BackToSignIn = styled.TouchableOpacity`
   background: #312e38;
   border-top-width: 1px;
   border-color: #232129;
-  padding: 16px 0 ${16 + getBottomSpace()}px;
+  padding: 16px 0;
 
   justify-content: center;
   align-items: center;
