@@ -3,15 +3,41 @@
   "version": "1.0.0",
   "main": "./src/index.js",
   "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
-    "dev": "nodemon"
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "test": "c8 node --test"
   },
   "dependencies": {
-    "cors": "^2.8.5",
-    "express": "^4.17.1",
-    "uuidv4": "^6.0.7"
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "uuid": "^14.0.3"
   },
   "devDependencies": {
-    "@types/express": "^4.17.6"
+    "@types/express": "^5.0.6",
+    "c8": "^12.0.0",
+    "supertest": "^7.3.2"
+  },
+  "c8": {
+    "all": true,
+    "include": [
+      "src/**/*.js"
+    ],
+    "exclude": [
+      "src/**/*.test.js",
+      "src/index.js"
+    ],
+    "reporter": [
+      "text",
+      "text-summary"
+    ],
+    "check-coverage": true,
+    "statements": 99,
+    "branches": 99,
+    "functions": 99,
+    "lines": 99
   }
 }
