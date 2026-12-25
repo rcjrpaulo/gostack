@@ -3,9 +3,9 @@ import styled, { css } from 'styled-components';
 import Tooltip from '../Tooltip';
 
 interface ContainerProps {
-  isFocused: boolean;
-  isFilled: boolean;
-  isErrored: boolean;
+  $isFocused: boolean;
+  $isFilled: boolean;
+  $isErrored: boolean;
 }
 
 export const Container = styled.div<ContainerProps>`
@@ -26,19 +26,19 @@ export const Container = styled.div<ContainerProps>`
   }
 
   ${props =>
-    props.isErrored &&
+    props.$isErrored &&
     css`
       border-color: #c53030;
     `}
 
   ${props =>
-    props.isFocused &&
+    props.$isFocused &&
     css`
       border-color: #ff9000;
     `}
 
   ${props =>
-    (props.isFocused || props.isFilled) &&
+    (props.$isFocused || props.$isFilled) &&
     css`
       color: #ff9000;
     `}

@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useCallback, useState } from 'react';
-import { uuid } from 'uuidv4';
+import { v4 as uuid } from 'uuid';
 
 import ToastContainer from '../components/ToastContainer';
 
@@ -15,9 +15,11 @@ interface ToastContextDTO {
   removeToast(id: string): void;
 }
 
-const ToastContext = createContext<ToastContextDTO>({} as ToastContextDTO);
+const ToastContext = createContext<ToastContextDTO | null>(null);
 
-export const ToastProvider: React.FC = ({ children }) => {
+export const ToastProvider: React.FC<React.PropsWithChildren> = ({
+  children,
+}) => {
   const [messages, setMessages] = useState<ToastMessage[]>([]);
 
   const addToast = useCallback(

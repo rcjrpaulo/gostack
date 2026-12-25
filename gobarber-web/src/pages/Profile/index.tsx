@@ -1,5 +1,5 @@
 import React, { useCallback, useRef, ChangeEvent } from 'react';
-import { useHistory, Link } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router';
 import { FiMail, FiUser, FiLock, FiCamera, FiArrowLeft } from 'react-icons/fi';
 import { FormHandles } from '@unform/core';
 import { Form } from '@unform/web';
@@ -25,7 +25,7 @@ interface ProfileFormDTO {
 const Profile: React.FC = () => {
   const formRef = useRef<FormHandles>(null);
   const { addToast } = useToast();
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const { user, updateUser } = useAuth();
 
@@ -41,17 +41,15 @@ const Profile: React.FC = () => {
             .email('Digite um e-mail válido'),
           old_password: Yup.string(),
           password: Yup.string().when('old_password', {
-            is: val => !!val.length,
-            then: Yup.string().required('Campo obrigatório'),
-            otherwise: Yup.string(),
+            is: (val: string) => !!val.length,
+            then: schema => schema.required('Campo obrigatório'),
           }),
           password_confirmation: Yup.string()
             .when('old_password', {
-              is: val => !!val.length,
-              then: Yup.string().required('Campo obrigatório'),
-              otherwise: Yup.string(),
+              is: (val: string) => !!val.length,
+              then: schema => schema.required('Campo obrigatório'),
             })
-            .oneOf([Yup.ref('password'), null], 'Confirmação incorreta'),
+            .oneOf([Yup.ref('password')], 'Confirmação incorreta'),
         });
 
         await schema.validate(data, {
@@ -61,7 +59,7 @@ const Profile: React.FC = () => {
         const response = await api.put('/profile', data);
         updateUser(response.data);
 
-        history.push('/');
+        navigate('/');
 
         addToast({
           type: 'success',
@@ -84,7 +82,7 @@ const Profile: React.FC = () => {
         });
       }
     },
-    [addToast, history, updateUser],
+    [addToast, navigate, updateUser],
   );
 
   const handleAvatarChange = useCallback(

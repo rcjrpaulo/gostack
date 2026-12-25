@@ -1,9 +1,9 @@
 import styled, { css } from 'styled-components';
-import { animated } from 'react-spring';
+import { animated } from '@react-spring/web';
 
 interface ContainerProps {
-  type?: 'info' | 'success' | 'error';
-  hasDescription: number;
+  $type?: 'info' | 'success' | 'error';
+  $hasDescription: boolean;
 }
 
 const containerTypeVariations = {
@@ -36,7 +36,7 @@ export const Container = styled(animated.div)<ContainerProps>`
     margin-top: 8px;
   }
 
-  ${props => containerTypeVariations[props.type || 'info']}
+  ${props => containerTypeVariations[props.$type || 'info']}
 
   > svg {
     margin: 4px 12px 0 0;
@@ -64,7 +64,7 @@ export const Container = styled(animated.div)<ContainerProps>`
   }
 
   ${props =>
-    !props.hasDescription &&
+    !props.$hasDescription &&
     css`
       align-items: center;
 

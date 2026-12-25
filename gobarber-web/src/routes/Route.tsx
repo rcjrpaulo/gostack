@@ -1,13 +1,9 @@
 import React from 'react';
-import {
-  RouteProps as ReactDOMRouteProps,
-  Route as ReactDOMRoute,
-  Redirect,
-} from 'react-router-dom';
+import { Navigate, useLocation } from 'react-router';
 
 import { useAuth } from '../hooks/auth';
 
-interface RouteProps extends ReactDOMRouteProps {
+interface RouteProps {
   isPrivate?: boolean;
   component: React.ComponentType;
 }
@@ -15,25 +11,19 @@ interface RouteProps extends ReactDOMRouteProps {
 const Route: React.FC<RouteProps> = ({
   isPrivate = false,
   component: Component,
-  ...props
 }) => {
   const { user } = useAuth();
+  const location = useLocation();
 
-  return (
-    <ReactDOMRoute
-      {...props}
-      render={({ location }) => {
-        return isPrivate === !!user ? (
-          <Component />
-        ) : (
-          <Redirect
-            to={{
-              pathname: isPrivate ? '/' : '/dashboard',
-              state: { from: location },
-            }}
-          />
-        );
+  return isPrivate === !!user ? (
+    <Component />
+  ) : (
+    <Navigate
+      to={{
+        pathname: isPrivate ? '/' : '/dashboard',
       }}
+      state={{ from: location }}
+      replace
     />
   );
 };

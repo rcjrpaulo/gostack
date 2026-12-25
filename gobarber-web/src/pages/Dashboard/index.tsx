@@ -1,9 +1,8 @@
 import React, { useState, useCallback, useEffect, useMemo } from 'react';
 import { isToday, format, parseISO, isAfter } from 'date-fns';
-import ptBR from 'date-fns/locale/pt-BR';
+import { ptBR } from 'date-fns/locale/pt-BR';
 import { FiPower, FiClock } from 'react-icons/fi';
-import DayPicker, { DayModifiers } from 'react-day-picker';
-import 'react-day-picker/lib/style.css';
+import { DayPicker, Modifiers } from 'react-day-picker';
 
 import { useAuth } from '../../hooks/auth';
 
@@ -21,7 +20,7 @@ import {
 } from './styles';
 import logoImg from '../../assets/logo.svg';
 import api from '../../services/api';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 interface IMonthAvailabilityItem {
   day: number;
@@ -38,6 +37,23 @@ interface IAppointment {
   };
 }
 
+const weekdaysShort = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
+
+const months = [
+  'Janeiro',
+  'Fevereiro',
+  'Março',
+  'Abril',
+  'Maio',
+  'Junho',
+  'Julho',
+  'Agosto',
+  'Setembro',
+  'Outubro',
+  'Novembro',
+  'Dezembro',
+];
+
 const Dashboard: React.FC = () => {
   const [appointments, setAppointments] = useState<IAppointment[]>([]);
   const [selectedDate, setSelectedDate] = useState(new Date());
@@ -48,7 +64,7 @@ const Dashboard: React.FC = () => {
 
   const { signOut, user } = useAuth();
 
-  const handleDateChange = useCallback((day: Date, modifiers: DayModifiers) => {
+  const handleDateChange = useCallback((day: Date, modifiers: Modifiers) => {
     if (modifiers.available && !modifiers.disabled) {
       setSelectedDate(day);
     }
@@ -142,7 +158,7 @@ const Dashboard: React.FC = () => {
 
             <div>
               <span>Bem vindo,</span>
-              <Link to='profile'>
+              <Link to='/profile'>
                 <strong>{user.name}</strong>
               </Link>
             </div>
@@ -229,31 +245,23 @@ const Dashboard: React.FC = () => {
 
         <Calendar>
           <DayPicker
-            weekdaysShort={['D', 'S', 'T', 'Q', 'Q', 'S', 'S']}
-            fromMonth={new Date()}
-            disabledDays={[{ daysOfWeek: [0, 6] }, ...disabledDays]}
+            mode='single'
+            formatters={{
+              formatWeekdayName: weekday => weekdaysShort[weekday.getDay()],
+              formatCaption: month =>
+                `${months[month.getMonth()]} ${month.getFullYear()}`,
+            }}
+            startMonth={new Date()}
+            disabled={[{ dayOfWeek: [0, 6] }, ...disabledDays]}
             modifiers={{
               available: {
-                daysOfWeek: [1, 2, 3, 4, 5],
+                dayOfWeek: [1, 2, 3, 4, 5],
               },
             }}
-            selectedDays={selectedDate}
+            modifiersClassNames={{ available: 'rdp-available' }}
+            selected={selectedDate}
             onMonthChange={handleMonthChange}
             onDayClick={handleDateChange}
-            months={[
-              'Janeiro',
-              'Fevereiro',
-              'Março',
-              'Abril',
-              'Maio',
-              'Junho',
-              'Julho',
-              'Agosto',
-              'Setembro',
-              'Outubro',
-              'Novembro',
-              'Dezembro',
-            ]}
           />
         </Calendar>
       </Content>

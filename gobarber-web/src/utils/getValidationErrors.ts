@@ -8,7 +8,9 @@ export default (errors: ValidationError): Errors => {
   const validationErrors: Errors = {};
 
   errors.inner.forEach(error => {
-    validationErrors[error.path] = error.message;
+    if (error.path) {
+      validationErrors[error.path] = error.message;
+    }
   });
 
   return validationErrors;

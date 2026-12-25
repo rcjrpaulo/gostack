@@ -1,5 +1,5 @@
 import React, { useCallback, useRef } from 'react';
-import { Link, useHistory } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router';
 import { FiArrowLeft, FiMail, FiUser, FiLock } from 'react-icons/fi';
 import { FormHandles } from '@unform/core';
 import { Form } from '@unform/web';
@@ -23,7 +23,7 @@ interface SignUpDTO {
 const SignUp: React.FC = () => {
   const formRef = useRef<FormHandles>(null);
   const { addToast } = useToast();
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const handleSubmit = useCallback(
     async (data: SignUpDTO) => {
@@ -45,9 +45,9 @@ const SignUp: React.FC = () => {
           abortEarly: false,
         });
 
-        history.push('/');
-
         await api.post('/users', data);
+
+        navigate('/');
 
         addToast({
           type: 'success',
@@ -70,7 +70,7 @@ const SignUp: React.FC = () => {
         });
       }
     },
-    [addToast, history],
+    [addToast, navigate],
   );
 
   return (

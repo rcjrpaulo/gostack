@@ -213,52 +213,127 @@ export const Appointment = styled.div`
 export const Calendar = styled.aside`
   width: 380px;
 
-  .DayPicker {
+  .rdp-root {
+    position: relative;
+    display: inline-block;
+    font-size: 1rem;
+    user-select: none;
     background: #28262e;
     border-radius: 10px;
   }
 
-  .DayPicker-wrapper {
-    padding-bottom: 0;
-  }
-
-  .DayPicker,
-  .DayPicker-Month {
+  .rdp-root,
+  .rdp-month_grid {
     width: 100%;
   }
 
-  .DayPicker-Month {
-    border-collapse: separate;
-    border-spacing: 8px;
+  .rdp-month {
     margin: 16px;
   }
 
-  .DayPicker-Day {
-    width: 40px;
-    height: 40px;
+  .rdp-month_caption {
+    margin-bottom: 0.5em;
+    padding: 0 0.5em;
+    font-weight: 500;
+    font-size: 1.15em;
   }
 
-  .DayPicker-Day--available:not(.DayPicker-Day--outside) {
+  .rdp-nav {
+    position: absolute;
+    top: 1em;
+    right: 1.5em;
+    display: flex;
+    margin-top: 2px;
+  }
+
+  .rdp-button_previous,
+  .rdp-button_next {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.25em;
+    height: 1.25em;
+    padding: 0;
+    border: 0;
+    background: transparent;
+
+    &:hover {
+      opacity: 0.8;
+    }
+
+    &[aria-disabled='true'] {
+      display: none;
+    }
+  }
+
+  .rdp-button_previous {
+    margin-right: 0.25em;
+  }
+
+  .rdp-chevron {
+    width: 1em;
+    height: 1em;
+    fill: #8b9898;
+  }
+
+  .rdp-month_grid {
+    border-collapse: separate;
+    border-spacing: 8px;
+  }
+
+  .rdp-weekday {
+    padding: 0.5em;
+    color: #8b9898;
+    font-size: 0.875em;
+    font-weight: normal;
+    text-align: center;
+  }
+
+  .rdp-day {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 50%;
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .rdp-day_button {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+
+    &:disabled {
+      cursor: default;
+    }
+  }
+
+  .rdp-available:not(.rdp-outside) {
     background: #3e3b47;
     border-radius: 10px;
     color: #fff;
   }
 
-  .DayPicker:not(.DayPicker--interactionDisabled)
-    .DayPicker-Day:not(.DayPicker-Day--disabled):not(.DayPicker-Day--selected):not(.DayPicker-Day--outside):hover {
+  .rdp-day:not(.rdp-disabled):not(.rdp-selected):not(.rdp-outside):hover {
     background: ${shade(0.2, '#3e3b47')};
   }
 
-  .DayPicker-Day--today {
+  .rdp-today {
+    color: #d0021b;
     font-weight: normal;
   }
 
-  .DayPicker-Day--disabled {
+  .rdp-disabled {
     color: #666360 !important;
     background: transparent !important;
   }
 
-  .DayPicker-Day--selected {
+  .rdp-selected {
     background: #ff9000 !important;
     border-radius: 10px;
     color: #232129 !important;

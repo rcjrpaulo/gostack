@@ -1,5 +1,5 @@
 import React, { useRef, useCallback } from 'react';
-import { Link, useHistory, useLocation } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router';
 import { FiLogIn, FiLock } from 'react-icons/fi';
 import { FormHandles } from '@unform/core';
 import { Form } from '@unform/web';
@@ -28,7 +28,7 @@ const ResetPassword: React.FC = () => {
   const formRef = useRef<FormHandles>(null);
   const { addToast } = useToast();
 
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const handleSubmit = useCallback(
     async (data: ResetPasswordFormData) => {
@@ -38,7 +38,7 @@ const ResetPassword: React.FC = () => {
         const schema = Yup.object().shape({
           password: Yup.string().required('Senha Obrigatória'),
           password_confirmation: Yup.string().oneOf(
-            [Yup.ref('password'), null],
+            [Yup.ref('password')],
             'Confirmação incorreta',
           ),
         });
@@ -55,7 +55,7 @@ const ResetPassword: React.FC = () => {
           token,
         });
 
-        history.push('/');
+        navigate('/');
       } catch (error) {
         if (error instanceof Yup.ValidationError) {
           const errors = getValidationErrors(error);
@@ -72,7 +72,7 @@ const ResetPassword: React.FC = () => {
         });
       }
     },
-    [addToast, history, token],
+    [addToast, navigate, token],
   );
 
   return (
