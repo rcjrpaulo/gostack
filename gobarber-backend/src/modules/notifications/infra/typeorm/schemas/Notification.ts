@@ -1,16 +1,16 @@
 import {
   Entity,
-  ObjectID,
   CreateDateColumn,
   UpdateDateColumn,
   Column,
   ObjectIdColumn,
 } from 'typeorm';
+import { ObjectId } from 'mongodb';
 
 @Entity('notifications')
 export default class Notification {
   @ObjectIdColumn()
-  id: ObjectID;
+  id: ObjectId;
 
   @Column('uuid')
   recipient_id: string;

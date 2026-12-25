@@ -1,17 +1,23 @@
 import { Request, Response, NextFunction } from 'express';
-import redis from 'redis';
+import { createClient } from 'redis';
 import { RateLimiterRedis } from 'rate-limiter-flexible';
 
 import AppError from '@shared/errors/AppError';
 
-const redisClient = redis.createClient({
-  host: process.env.REDIS_HOST,
-  port: Number(process.env.REDIS_PORT),
+const redisClient = createClient({
+  socket: {
+    host: process.env.REDIS_HOST,
+    port: Number(process.env.REDIS_PORT),
+  },
   password: process.env.REDIS_PASS || undefined,
 });
 
+redisClient.on('error', console.error);
+redisClient.connect();
+
 const rateLimiter = new RateLimiterRedis({
   storeClient: redisClient,
+  useRedisPackage: true,
   keyPrefix: 'ratelimit',
   points: 5, // 5 requests
   duration: 1, // per 1 second by IP
@@ -23,10 +29,10 @@ export default async (
   next: NextFunction,
 ): Promise<void> => {
   try {
-    await rateLimiter.consume(request.ip);
+    await rateLimiter.consume(request.ip || '');
 
     return next();
-  } catch (error) {
+  } catch {
     throw new AppError('Too many requests', 429);
   }
 };

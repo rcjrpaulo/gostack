@@ -25,23 +25,31 @@ describe('UpdateUserAvatar', () => {
       password: '123456',
     });
 
-    await updateUserAvatarService.run({
+    const saveFile = jest.spyOn(fakeStorageProvider, 'saveFile');
+    const deleteFile = jest.spyOn(fakeStorageProvider, 'deleteFile');
+
+    const userUpdated = await updateUserAvatarService.run({
       user_id: user.id,
       avatarFileName: 'avatar.jpg',
     });
 
-    expect(user.avatar).toBe('avatar.jpg');
+    expect(saveFile).toHaveBeenCalledWith('avatar.jpg');
+    expect(deleteFile).not.toHaveBeenCalled();
+    expect(userUpdated.avatar).toBe('avatar.jpg');
+    expect((await fakeUsersRepository.findById(user.id))?.avatar).toBe(
+      'avatar.jpg',
+    );
   });
 
-  it('should be able to update avatar from non existing user', async () => {
-    expect(
+  it('should not be able to update avatar from non existing user', async () => {
+    await expect(
       updateUserAvatarService.run({
         user_id: 'non-existing-user',
         avatarFileName: 'avatar.jpg',
       }),
     ).rejects.toBeInstanceOf(AppError);
 
-    expect(
+    await expect(
       updateUserAvatarService.run({
         user_id: 'non-existing-user',
         avatarFileName: 'avatar.jpg',

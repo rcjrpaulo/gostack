@@ -1,28 +1,23 @@
 {
   "compilerOptions": {
-    "target": "es5",
+    "target": "es2024",
     "module": "commonjs",
-
+    "moduleResolution": "bundler",
     "outDir": "./dist",
     "rootDir": "./src",
-
+    "types": ["node", "jest"],
     "strict": true,
-
     "strictPropertyInitialization": false,
-
-    "baseUrl": "./src",
-    "allowJs": true,
     "paths": {
-      "@modules/*": ["modules/*"],
-      "@config/*": ["config/*"],
-      "@shared/*": ["shared/*"]
+      "@modules/*": ["./src/modules/*"],
+      "@config/*": ["./src/config/*"],
+      "@shared/*": ["./src/shared/*"]
     },
-
     "esModuleInterop": true,
-
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
-
-    "forceConsistentCasingInFileNames": true
-  }
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true
+  },
+  "include": ["src"]
 }

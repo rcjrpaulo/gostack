@@ -162,4 +162,63 @@ describe('UpdateProfile', () => {
       new AppError('Old password does not match current password.'),
     );
   });
+
+  it('should be able to update the profile keeping the same email', async () => {
+    const user = await fakeUsersRepository.create({
+      name: 'User Test',
+      email: 'usertest@mail.com',
+      password: '123456',
+    });
+
+    const userUpdated = await updateProfileService.run({
+      user_id: user.id,
+      name: 'User Test Updated',
+      email: 'usertest@mail.com',
+    });
+
+    expect(userUpdated.name).toBe('User Test Updated');
+    expect(userUpdated.email).toBe('usertest@mail.com');
+  });
+
+  it('should keep the password when a new one is not informed', async () => {
+    const user = await fakeUsersRepository.create({
+      name: 'User Test',
+      email: 'usertest@mail.com',
+      password: '123456',
+    });
+
+    const generateHash = jest.spyOn(fakeHashProvider, 'generateHash');
+
+    const userUpdated = await updateProfileService.run({
+      user_id: user.id,
+      name: 'User Test Updated',
+      email: 'usertest@mail.com',
+      old_password: '123456',
+    });
+
+    expect(generateHash).not.toHaveBeenCalled();
+    expect(userUpdated.password).toBe('123456');
+  });
+
+  it('should store the hash of the new password', async () => {
+    const user = await fakeUsersRepository.create({
+      name: 'User Test',
+      email: 'usertest@mail.com',
+      password: '123456',
+    });
+
+    jest
+      .spyOn(fakeHashProvider, 'generateHash')
+      .mockImplementation(async payload => `hashed:${payload}`);
+
+    const userUpdated = await updateProfileService.run({
+      user_id: user.id,
+      name: 'User Test',
+      email: 'usertest@mail.com',
+      old_password: '123456',
+      password: '654321',
+    });
+
+    expect(userUpdated.password).toBe('hashed:654321');
+  });
 });

@@ -28,14 +28,13 @@ export default class ListProviderDayAvailabilityService {
     month,
     year,
   }: IRequestDTO): Promise<IResponseDTO> {
-    const appointments = await this.appointmentsRepository.findAllInDayFromProvider(
-      {
+    const appointments =
+      await this.appointmentsRepository.findAllInDayFromProvider({
         provider_id,
         day,
         month,
         year,
-      },
-    );
+      });
 
     const hourStart = 8;
 

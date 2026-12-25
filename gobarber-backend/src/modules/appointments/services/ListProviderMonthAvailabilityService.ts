@@ -26,13 +26,12 @@ export default class ListProviderMonthAvailabilityService {
     month,
     year,
   }: IRequestDTO): Promise<IResponseDTO> {
-    const appointments = await this.appointmentsRepository.findAllInMonthFromProvider(
-      {
+    const appointments =
+      await this.appointmentsRepository.findAllInMonthFromProvider({
         provider_id,
         month,
         year,
-      },
-    );
+      });
 
     const countDaysInMonth = getDaysInMonth(new Date(year, month - 1));
 

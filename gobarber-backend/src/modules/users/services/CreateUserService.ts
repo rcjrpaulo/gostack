@@ -37,7 +37,7 @@ class CreateUserService {
       password: hashedPasword,
     });
 
-    this.cacheProvider.invalidadePrefix('providers-list');
+    await this.cacheProvider.invalidadePrefix('providers-list');
 
     return user;
   }

@@ -44,10 +44,11 @@ class CreateAppointmentService {
       );
     }
 
-    const findAppointmentsInSemaDate = await this.appointmentsRepository.findByDate(
-      appointmentDate,
-      provider_id,
-    );
+    const findAppointmentsInSemaDate =
+      await this.appointmentsRepository.findByDate(
+        appointmentDate,
+        provider_id,
+      );
 
     if (findAppointmentsInSemaDate) {
       throw new AppError('This appointment is already booked');

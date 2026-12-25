@@ -1,4 +1,6 @@
-import { getRepository, Repository, Raw } from 'typeorm';
+import { Repository, Raw } from 'typeorm';
+
+import { dataSource } from '@shared/infra/typeorm';
 
 import IAppointmentsRepository from '@modules/appointments/repositories/IAppointmentsRepository';
 import ICreateAppointmentDTO from '@modules/appointments/dtos/ICreateAppointmentDTO';
@@ -11,7 +13,7 @@ class AppointmentsRepository implements IAppointmentsRepository {
   private ormRepository: Repository<Appointment>;
 
   constructor() {
-    this.ormRepository = getRepository(Appointment);
+    this.ormRepository = dataSource.getRepository(Appointment);
   }
 
   public async create({
@@ -38,7 +40,7 @@ class AppointmentsRepository implements IAppointmentsRepository {
       where: { date, provider_id },
     });
 
-    return findAppointments;
+    return findAppointments ?? undefined;
   }
 
   public async findAllInMonthFromProvider({
@@ -79,7 +81,9 @@ class AppointmentsRepository implements IAppointmentsRepository {
             `to_char(${dateFieldName}, 'DD-MM-YYYY') = '${parsedDay}-${parsedMonth}-${year}'`,
         ),
       },
-      relations,
+      relations: Object.fromEntries(
+        (relations ?? []).map(relation => [relation, true]),
+      ),
     });
 
     return appointments;

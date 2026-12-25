@@ -20,7 +20,7 @@ class Appointment {
   @Column()
   user_id: string;
 
-  @Column('time with time zone')
+  @Column('timestamp with time zone')
   date: Date;
 
   @CreateDateColumn()

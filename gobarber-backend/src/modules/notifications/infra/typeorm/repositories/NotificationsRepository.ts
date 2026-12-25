@@ -1,15 +1,16 @@
-import { MongoRepository, getMongoRepository } from 'typeorm';
+import { MongoRepository } from 'typeorm';
+
+import { mongoDataSource } from '@shared/infra/typeorm';
 
 import INotificationsRepository from '@modules/notifications/repositories/INotificationsRepository';
 import ICreateNotificationsDTO from '@modules/notifications/dtos/ICreateNotificationsDTO';
 import Notification from '../schemas/Notification';
 
-export default class NotificationsRepository
-  implements INotificationsRepository {
+export default class NotificationsRepository implements INotificationsRepository {
   private ormRepository: MongoRepository<Notification>;
 
   constructor() {
-    this.ormRepository = getMongoRepository(Notification, 'mongo');
+    this.ormRepository = mongoDataSource.getMongoRepository(Notification);
   }
 
   public async create({

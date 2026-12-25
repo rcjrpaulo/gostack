@@ -1,0 +1,22 @@
+# Bancos usados pela API em desenvolvimento: docker compose up -d
+# As portas e a senha vêm do arquivo .env (veja .env.example).
+# As portas ficam abertas só para a própria máquina (127.0.0.1).
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASS:?defina POSTGRES_PASS no arquivo .env}
+      POSTGRES_DB: ${POSTGRES_DB:-gobarber}
+    ports:
+      - '127.0.0.1:${POSTGRES_PORT:-5432}:5432'
+
+  mongo:
+    image: mongo:8
+    ports:
+      - '127.0.0.1:${MONGO_PORT:-27017}:27017'
+
+  redis:
+    image: redis:8-alpine
+    ports:
+      - '127.0.0.1:${REDIS_PORT:-6379}:6379'

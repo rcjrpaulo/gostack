@@ -1,4 +1,4 @@
-import { uuid } from 'uuidv4';
+import { randomUUID as uuid } from 'crypto';
 
 import UserToken from '@modules/users/infra/typeorm/entities/UserToken';
 import IUserTokensRepository from '../IUserTokensRepository';

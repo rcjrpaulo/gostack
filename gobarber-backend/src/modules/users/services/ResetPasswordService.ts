@@ -1,5 +1,5 @@
 import { injectable, inject } from 'tsyringe';
-import { differenceInHours } from 'date-fns';
+import { addHours, isAfter } from 'date-fns';
 
 import AppError from '@shared/errors/AppError';
 import IUsersRepository from '../repositories/IUsersRepository';
@@ -37,12 +37,12 @@ export default class ResetPasswordService {
       throw new AppError('User does not exists.', 404);
     }
 
-    if (differenceInHours(Date.now(), userToken.created_at) > 2) {
+    if (isAfter(Date.now(), addHours(userToken.created_at, 2))) {
       throw new AppError('Token to reset password expired.');
     }
 
     user.password = await this.hashProvider.generateHash(password);
 
-    this.usersRepository.save(user);
+    await this.usersRepository.save(user);
   }
 }

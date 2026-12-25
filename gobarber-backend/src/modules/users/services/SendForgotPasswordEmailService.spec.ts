@@ -1,3 +1,5 @@
+import path from 'path';
+
 import AppError from '@shared/errors/AppError';
 import FakeMailProvider from '@shared/container/providers/MailProvider/fakes/FakeMailProvider';
 import FakeUsersRepository from '../repositories/fakes/FakeUsersRepository';
@@ -35,10 +37,44 @@ describe('SendForgotPasswordEmail', () => {
       email: 'usertest@mail.com',
     });
 
-    expect(sendMail).toHaveBeenCalled();
+    expect(sendMail).toHaveBeenCalledTimes(1);
+  });
+
+  it('should send the reset link with the token to the user', async () => {
+    const sendMail = jest.spyOn(fakeMailProvider, 'sendMail');
+    const generate = jest.spyOn(fakeUserTokensRepository, 'generate');
+
+    await fakeUsersepository.create({
+      name: 'User Test',
+      email: 'usertest@mail.com',
+      password: '123456',
+    });
+
+    await sendForgotPasswordEmailService.run({
+      email: 'usertest@mail.com',
+    });
+
+    const { token } = await generate.mock.results[0].value;
+
+    expect(sendMail).toHaveBeenCalledWith({
+      to: {
+        name: 'User Test',
+        email: 'usertest@mail.com',
+      },
+      subject: '[GoBarber] Recuperação de senha',
+      templateData: {
+        file: path.resolve(__dirname, '..', 'templates', 'forgot_password.hbs'),
+        variables: {
+          name: 'User Test',
+          link: `${process.env.APP_WEB_URL}/reset-password?token=${token}`,
+        },
+      },
+    });
   });
 
   it('should not be able to recover a non-existing user pasword', async () => {
+    const sendMail = jest.spyOn(fakeMailProvider, 'sendMail');
+
     await expect(
       sendForgotPasswordEmailService.run({
         email: 'usertest@mail.com',
@@ -50,6 +86,8 @@ describe('SendForgotPasswordEmail', () => {
         email: 'usertest@mail.com',
       }),
     ).rejects.toEqual(new AppError('E-mail does not exists'));
+
+    expect(sendMail).not.toHaveBeenCalled();
   });
 
   it('should generate a forgot password token', async () => {

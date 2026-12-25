@@ -3,7 +3,7 @@ import { container } from 'tsyringe';
 
 import UpdateProfileService from '@modules/users/services/UpdateProfileService';
 import ShowProfileService from '@modules/users/services/ShowProfileService';
-import { classToClass } from 'class-transformer';
+import { instanceToInstance } from 'class-transformer';
 
 export default class ProfileController {
   public async show(request: Request, response: Response): Promise<Response> {
@@ -11,7 +11,7 @@ export default class ProfileController {
     const showProfileService = container.resolve(ShowProfileService);
     const user = await showProfileService.run({ user_id });
 
-    return response.json(classToClass(user));
+    return response.json(instanceToInstance(user));
   }
 
   public async update(request: Request, response: Response): Promise<Response> {
@@ -28,6 +28,6 @@ export default class ProfileController {
       password,
     });
 
-    return response.json(classToClass(userUpdated));
+    return response.json(instanceToInstance(userUpdated));
   }
 }

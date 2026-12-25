@@ -1,4 +1,6 @@
-import { Repository, getRepository } from 'typeorm';
+import { Repository } from 'typeorm';
+
+import { dataSource } from '@shared/infra/typeorm';
 
 import IUserTokensRepository from '@modules/users/repositories/IUserTokensRepository';
 import UserToken from '../entities/UserToken';
@@ -7,7 +9,7 @@ export default class UserTokensRepository implements IUserTokensRepository {
   private ormRepository: Repository<UserToken>;
 
   constructor() {
-    this.ormRepository = getRepository(UserToken);
+    this.ormRepository = dataSource.getRepository(UserToken);
   }
 
   public async generate(user_id: string): Promise<UserToken> {
@@ -27,6 +29,6 @@ export default class UserTokensRepository implements IUserTokensRepository {
       },
     });
 
-    return userToken;
+    return userToken ?? undefined;
   }
 }

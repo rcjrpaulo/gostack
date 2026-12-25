@@ -1,5 +1,5 @@
 import { injectable, inject } from 'tsyringe';
-import { classToClass } from 'class-transformer';
+import { instanceToInstance } from 'class-transformer';
 
 import IUsersRepository from '@modules/users/repositories/IUsersRepository';
 import ICacheProvider from '@shared/container/providers/CacheProvider/models/ICacheProvider';
@@ -31,7 +31,7 @@ export default class ListProvidersService {
 
       await this.cacheProvider.save(
         `providers-list:${user_id}`,
-        classToClass(providers),
+        instanceToInstance(providers),
       );
     }
 

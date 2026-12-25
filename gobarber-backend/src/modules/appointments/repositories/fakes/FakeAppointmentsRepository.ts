@@ -1,4 +1,4 @@
-import { uuid } from 'uuidv4';
+import { randomUUID as uuid } from 'crypto';
 import { isEqual, getDate, getMonth, getYear } from 'date-fns';
 
 import IAppointmentsRepository from '@modules/appointments/repositories/IAppointmentsRepository';
