@@ -8,7 +8,7 @@ import { Calendar } from './styles';
 
 interface AppointmentsCalendarProps {
   selectedDate: Date;
-  onSelectDate(date: Date): void;
+  onSelectDate: (date: Date) => void;
 }
 
 const weekdaysShort = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];

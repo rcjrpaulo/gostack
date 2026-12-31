@@ -1,4 +1,10 @@
-import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import {
+  act,
+  fireEvent,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import api from '../../services/api';
@@ -285,6 +291,59 @@ describe('Dashboard', () => {
     // trocar o mês não troca o dia escolhido
     expect(callsTo('/appointments/me')).toHaveLength(1);
     expect(screen.getByText('Dia 16 de dezembro')).toBeInTheDocument();
+  });
+
+  it('ignores a late answer of the day that is no longer selected', async () => {
+    await open();
+
+    let answerTomorrow: (answer: unknown) => void = () => {};
+    const answerNow = vi.mocked(api.get).getMockImplementation()!;
+
+    vi.mocked(api.get).mockImplementation((url: string, config?: unknown) =>
+      url === '/appointments/me' && (config as Params).params.day === 17
+        ? new Promise(resolve => {
+            answerTomorrow = resolve;
+          })
+        : answerNow(url, config as object),
+    );
+
+    fireEvent.click(day(17));
+    await screen.findByText('Dia 17 de dezembro');
+    fireEvent.click(day(16));
+    await waitFor(() => expect(callsTo('/appointments/me')).toHaveLength(3));
+
+    await act(async () => answerTomorrow({ data: appointmentsByDay[17] }));
+
+    expect(screen.getByText('Dia 16 de dezembro')).toBeInTheDocument();
+    expect(screen.queryByText('Cliente de amanhã')).toBeNull();
+    expect(screen.getAllByText('Cliente das onze')).not.toHaveLength(0);
+  });
+
+  it('ignores a late answer of the month that is no longer shown', async () => {
+    let answerDecember: (answer: unknown) => void = () => {};
+    const answerNow = vi.mocked(api.get).getMockImplementation()!;
+
+    vi.mocked(api.get).mockImplementation((url: string, config?: unknown) =>
+      url !== '/appointments/me' && (config as Params).params.month === 12
+        ? new Promise(resolve => {
+            answerDecember = resolve;
+          })
+        : answerNow(url, config as object),
+    );
+
+    renderApp('/dashboard');
+    await screen.findByText('Cliente das quinze');
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Go to the Next Month' }),
+    );
+    await waitFor(() => expect(day(5)).toBeDisabled());
+
+    await act(async () =>
+      answerDecember({ data: [{ day: 18, available: false }] }),
+    );
+
+    expect(day(5)).toBeDisabled();
+    expect(day(18)).toBeEnabled();
   });
 
   it('shows empty morning and afternoon for a day without appointments', async () => {

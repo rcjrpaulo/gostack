@@ -27,7 +27,9 @@ export const useDayAppointments = (selectedDate: Date): IDayAppointments => {
   const [appointments, setAppointments] = useState<IAppointment[]>([]);
 
   useEffect(() => {
-    api
+    let ignore = false;
+
+    void api
       .get<IAppointment[]>('/appointments/me', {
         params: {
           year: selectedDate.getFullYear(),
@@ -36,6 +38,10 @@ export const useDayAppointments = (selectedDate: Date): IDayAppointments => {
         },
       })
       .then(response => {
+        if (ignore) {
+          return;
+        }
+
         const appointmentsFormatted = response.data.map(appointment => ({
           ...appointment,
           hourFormatted: format(parseISO(appointment.date), 'HH:mm'),
@@ -43,6 +49,11 @@ export const useDayAppointments = (selectedDate: Date): IDayAppointments => {
 
         setAppointments(appointmentsFormatted);
       });
+
+    // Troca rápida de dia: a resposta do dia anterior não pode cobrir a do novo.
+    return () => {
+      ignore = true;
+    };
   }, [selectedDate]);
 
   return useMemo(

@@ -31,6 +31,8 @@ export const useDayAvailability = (
   const [availability, setAvailability] = useState<AvailabilityItem[]>([]);
 
   useEffect(() => {
+    let ignore = false;
+
     api
       .get(`/providers/${providerId}/day-availability`, {
         params: {
@@ -39,7 +41,16 @@ export const useDayAvailability = (
           day: date.getDate(),
         },
       })
-      .then(response => setAvailability(response.data));
+      .then(response => {
+        if (!ignore) {
+          setAvailability(response.data);
+        }
+      });
+
+    // Troca rápida de data ou cabeleireiro: a resposta antiga não pode cobrir a nova.
+    return () => {
+      ignore = true;
+    };
   }, [date, providerId]);
 
   return useMemo(

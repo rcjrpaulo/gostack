@@ -14,14 +14,28 @@ export const useUnavailableDays = (providerId: string, month: Date): Date[] => {
   >([]);
 
   useEffect(() => {
-    api
-      .get(`/providers/${providerId}/month-availability`, {
-        params: {
-          year: month.getFullYear(),
-          month: month.getMonth() + 1,
+    let ignore = false;
+
+    void api
+      .get<IMonthAvailabilityItem[]>(
+        `/providers/${providerId}/month-availability`,
+        {
+          params: {
+            year: month.getFullYear(),
+            month: month.getMonth() + 1,
+          },
         },
-      })
-      .then(response => setMonthAvailability(response.data));
+      )
+      .then(response => {
+        if (!ignore) {
+          setMonthAvailability(response.data);
+        }
+      });
+
+    // Troca rápida de mês: a resposta do mês anterior não pode valer para o novo.
+    return () => {
+      ignore = true;
+    };
   }, [month, providerId]);
 
   return useMemo(

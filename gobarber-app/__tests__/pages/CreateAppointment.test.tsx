@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Alert } from 'react-native';
 import {
+  act,
   fireEvent,
   screen,
   userEvent,
@@ -158,6 +159,28 @@ describe('pages/CreateAppointment', () => {
       params: { year: 2026, month: 12, day: 28 },
       authorization: 'Bearer stored-token',
     });
+  });
+
+  it('ignores a late answer of a provider that is no longer selected', async () => {
+    let answerDiego: (answer: unknown) => void = () => {};
+
+    mockApi({
+      ...routes,
+      'GET /providers/provider-1/day-availability': () =>
+        new Promise(resolve => {
+          answerDiego = resolve;
+        }),
+    });
+    const person = userEvent.setup();
+    await openCreateAppointment();
+
+    await person.press(screen.getByText('Diego Fernandes'));
+    await person.press(screen.getByText('Guilherme Peixoto'));
+    await act(async () => answerDiego([{ hour: 13, available: true }]));
+
+    expect(button('Guilherme Peixoto')).toHaveStyle(selected);
+    expect(screen.getByText('09:00')).toBeOnTheScreen();
+    expect(screen.queryByText('13:00')).not.toBeOnTheScreen();
   });
 
   it('opens and closes the date picker with the button', async () => {
