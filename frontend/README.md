@@ -21,7 +21,7 @@ yarn            # instala
 yarn dev        # abre em modo de desenvolvimento
 yarn build      # gera a versão final na pasta dist/
 yarn preview    # serve a pasta dist/
-yarn lint       # confere o código com o ESLint
+yarn lint       # confere o código com ESLint e Prettier
 ```
 
 Para a lista aparecer, a API do `backend/` precisa estar no ar na porta 3333.

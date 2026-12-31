@@ -41,7 +41,8 @@ Todas estão em `src/app.js`.
 ## Testes
 
 ```bash
-yarn test
+yarn test    # com cobertura
+yarn lint    # ESLint + Prettier
 ```
 
 Os testes ficam em `src/app.test.js` e usam o test runner do próprio Node com o `supertest`.

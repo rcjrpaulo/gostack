@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(yarn lint)",
+      "Bash(yarn lint:fix)",
+      "Bash(yarn format)",
+      "Bash(yarn format:check)",
+      "Bash(yarn typecheck)",
+      "Bash(yarn test)",
+      "Bash(yarn test:scripts)",
+      "Bash(yarn coverage)",
+      "Bash(yarn build)",
+      "Bash(yarn verificar)",
+      "Bash(yarn projetos lint:*)",
+      "Bash(yarn projetos format:check:*)",
+      "Bash(yarn projetos typecheck:*)",
+      "Bash(yarn projetos test:*)",
+      "Bash(yarn projetos coverage:*)",
+      "Bash(yarn projetos build:*)",
+      "Bash(yarn projetos bundle:android:*)"
+    ]
+  }
+}

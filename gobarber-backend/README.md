@@ -1,7 +1,16 @@
 # GoBarber - backend
 
 API do GoBarber, o projeto do bootcamp GoStack: agendamento de horários com prestadores de serviço (barbeiros).
-Feita com Express, TypeScript, TypeORM (Postgres e MongoDB), Redis e tsyringe.
+Feita com Express 5, TypeScript, TypeORM (Postgres e MongoDB), Redis e tsyringe.
+Projeto de estudo, usado pelo [`gobarber-web`](../gobarber-web) e pelo [`gobarber-app`](../gobarber-app).
+
+## Arquitetura em poucas linhas
+
+- Um módulo por assunto (`appointments`, `users`, `notifications`), com uma classe por caso de uso em `services/`.
+- O service recebe interfaces no construtor (tsyringe). Em produção são Postgres, MongoDB e Redis; nos testes, classes em memória.
+- Controller só traduz a requisição. Erro de regra é um `AppError`, respondido em um lugar só.
+
+Detalhes em [`AGENTS.md`](AGENTS.md).
 
 ## Como rodar
 
@@ -10,7 +19,7 @@ Precisa do Node 24, do Yarn 1 e de Postgres, MongoDB e Redis (o `docker-compose.
 ```bash
 yarn                      # instala as dependências
 cp .env.example .env      # depois preencha APP_SECRET e POSTGRES_PASS
-docker compose up -d      # sobe Postgres, MongoDB e Redis
+docker compose up -d --wait   # sobe Postgres, MongoDB e Redis
 yarn migration:run        # cria as tabelas no Postgres
 yarn dev:server           # sobe em http://localhost:3333
 ```
@@ -92,7 +101,7 @@ Os caminhos abaixo ficam dentro de `src/`.
 ### Prestadores
 
 - A lista traz todos os usuários, menos quem está logado.
-- A lista fica guardada no cache (Redis), uma por usuário, e o cache é limpo quando um usuário novo é criado — `modules/appointments/services/ListProvidersService.ts` e `modules/users/services/CreateUserService.ts`.
+- A lista fica guardada no cache (Redis), uma por usuário, e o cache é limpo só quando um usuário novo é criado (limitação conhecida: nome ou foto trocados no perfil não aparecem na lista até lá) — `modules/appointments/services/ListProvidersService.ts` e `modules/users/services/CreateUserService.ts`.
 
 ### Agendamentos
 
@@ -106,6 +115,7 @@ Regras em `modules/appointments/services/CreateAppointmentService.ts`:
 - O prestador recebe uma notificação (salva no MongoDB) a cada agendamento novo.
 - O cache da agenda do prestador naquele dia é limpo a cada agendamento novo.
 - A API não confere se o `provider_id` é de um usuário que existe.
+- Limitação conhecida: a conferência do horário não é protegida contra pedidos simultâneos. Dois clientes que agendam no mesmo instante conseguem o mesmo horário, porque a tabela não tem índice único.
 
 ### Disponibilidade e agenda
 

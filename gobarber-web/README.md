@@ -33,6 +33,14 @@ yarn lint        # confere o código com ESLint e Prettier
 Para entrar e ver dados, a API do `gobarber-backend/` precisa estar no ar na
 porta 3333.
 
+## Arquitetura em poucas linhas
+
+- Cada página fica na sua pasta, com os hooks e componentes que só ela usa. Exemplo: em `src/pages/Dashboard`, os hooks
+  buscam a agenda e aplicam as regras, os componentes desenham e o `index.tsx` junta.
+- Sessão e avisos são contextos (`src/hooks`), e há um único cliente HTTP (`src/services/api.ts`).
+
+Detalhes em [`AGENTS.md`](AGENTS.md).
+
 ## Regras de negócio
 
 ### Login e sessão

@@ -38,7 +38,8 @@ Todo o código do app está em `src/index.js` (tela) e `src/services/api.js` (AP
 
 ```sh
 yarn test    # roda os testes e mede a cobertura
-yarn lint
+yarn lint            # ESLint + Prettier
+yarn bundle:android  # prova que o Metro resolve todos os módulos (não gera APK)
 ```
 
 `yarn test` falha se a cobertura de `src/` ficar abaixo de 99% em linhas, funções, ramos ou comandos (`coverageThreshold` em `jest.config.js`).

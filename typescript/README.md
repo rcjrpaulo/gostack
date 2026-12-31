@@ -12,6 +12,7 @@ yarn dev        # compila e sobe em http://localhost:3333 a cada mudança
 yarn build      # compila para a pasta dist
 yarn start      # roda o que foi compilado
 yarn typecheck  # só confere os tipos
+yarn lint       # ESLint + Prettier
 ```
 
 A porta pode ser trocada com a variável `PORT`.

@@ -28,6 +28,13 @@ O endereço da API está fixo em `src/services/api.ts` (`http://192.168.100.94:3
 
 As fontes Roboto Slab ficam em `assets/fonts`. Se trocar as fontes, rode `npx react-native-asset` para copiar para o Android e o iOS.
 
+## Arquitetura em poucas linhas
+
+- Cada tela fica na sua pasta, com o hook e os componentes que só ela usa (veja `src/pages/CreateAppointment`).
+- Duas pilhas de navegação, com e sem login. A sessão fica em um contexto (`src/hooks/auth.tsx`).
+
+Detalhes em [`AGENTS.md`](AGENTS.md).
+
 ## Regras de negócio
 
 ### Sessão (`src/hooks/auth.tsx`)
@@ -87,7 +94,8 @@ As fontes Roboto Slab ficam em `assets/fonts`. Se trocar as fontes, rode `npx re
 
 ```sh
 yarn test        # roda os testes e mede a cobertura
-yarn lint          # ESLint + Prettier
+yarn lint            # ESLint + Prettier
+yarn bundle:android  # prova que o Metro resolve todos os módulos (não gera APK)
 yarn typecheck
 ```
 
