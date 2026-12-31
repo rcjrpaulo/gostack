@@ -65,8 +65,8 @@ mensagem) e nada é enviado à API enquanto houver erro.
 | Cadastro: nome obrigatório; e-mail obrigatório e válido; senha com 6 caracteres ou mais. Envia `POST /users`. Se der certo, vai para `/` e mostra "Cadastro efetuado."; se a API recusar, fica no formulário e mostra "Error ao se cadastrar.". | `src/pages/SignUp/index.tsx` |
 | Esqueci a senha: e-mail obrigatório e válido. Envia `POST /password/forgot` só com o e-mail. Enquanto espera, o botão fica travado com "Carregando...". Mostra aviso de sucesso ou de erro. | `src/pages/ForgotPassword/index.tsx` |
 | Nova senha: senha obrigatória e confirmação igual à senha. Envia `POST /password/reset` com a senha, a confirmação e o `token` que veio no endereço (`?token=`). Se der certo, vai para `/`; se não, mostra "Erro na resetar senha". | `src/pages/ResetPassword/index.tsx` |
-| Perfil: nome obrigatório; e-mail obrigatório e válido. Se a senha atual for preenchida, a nova senha e a confirmação passam a ser obrigatórias. A confirmação tem de ser igual à nova senha. Envia `PUT /profile`, atualiza o usuário, mostra "Perfil atualizado." e volta para o início. | `src/pages/Profile/index.tsx` (`handleSubmit`) |
-| Foto do perfil: ao escolher uma imagem, ela é enviada na hora (`PATCH /users/avatar`, campo `avatar`), a foto nova aparece e sai o aviso "Avatar atualizado". | `src/pages/Profile/index.tsx` (`handleAvatarChange`) |
+| Perfil: nome obrigatório; e-mail obrigatório e válido. Se a senha atual for preenchida, a nova senha e a confirmação passam a ser obrigatórias. A confirmação tem de ser igual à nova senha. Envia `PUT /profile`, atualiza o usuário, mostra "Perfil atualizado." e volta para o início. | `src/pages/Profile/index.tsx` (`handleSubmit`), `src/pages/Profile/schema.ts` |
+| Foto do perfil: ao escolher uma imagem, ela é enviada na hora (`PATCH /users/avatar`, campo `avatar`), a foto nova aparece e sai o aviso "Avatar atualizado". | `src/pages/Profile/AvatarField.tsx` (`handleAvatarChange`) |
 | Os erros de validação viram uma mensagem por campo. | `src/utils/getValidationErrors.ts` |
 
 ### Agenda (dashboard)
@@ -74,15 +74,15 @@ mensagem) e nada é enviado à API enquanto houver erro.
 | Regra | Onde está no código |
 | --- | --- |
 | A agenda abre no dia de hoje. | `src/pages/Dashboard/index.tsx` (`selectedDate`) |
-| Os horários do dia escolhido vêm de `GET /appointments/me` (ano, mês e dia) e são pedidos de novo quando o dia muda. | `src/pages/Dashboard/index.tsx` |
-| Horário antes do meio-dia aparece em "Manhã"; do meio-dia em diante, em "Tarde". | `src/pages/Dashboard/index.tsx` (`morningAppointments`, `afternoonAppointments`) |
-| "Agendamento a seguir" só aparece quando o dia escolhido é hoje, e mostra o primeiro horário depois da hora atual. | `src/pages/Dashboard/index.tsx` (`nextAppointment`) |
+| Os horários do dia escolhido vêm de `GET /appointments/me` (ano, mês e dia) e são pedidos de novo quando o dia muda. | `src/pages/Dashboard/useDayAppointments.ts` |
+| Horário antes do meio-dia aparece em "Manhã"; do meio-dia em diante, em "Tarde". | `src/pages/Dashboard/useDayAppointments.ts` (`isMorning`) |
+| "Agendamento a seguir" só aparece quando o dia escolhido é hoje, e mostra o primeiro horário depois da hora atual. | `src/pages/Dashboard/index.tsx` e `src/pages/Dashboard/useDayAppointments.ts` (`nextAppointment`) |
 | O texto "Hoje" só aparece quando o dia escolhido é hoje. A data e o dia da semana aparecem em português. | `src/pages/Dashboard/index.tsx` |
-| Os dias livres do mês vêm de `GET /providers/<id do usuário>/month-availability` (ano e mês) e são pedidos de novo quando o mês muda. | `src/pages/Dashboard/index.tsx` |
-| No calendário, sábado e domingo ficam sempre bloqueados, assim como os dias que a API diz que não têm horário livre. | `src/pages/Dashboard/index.tsx` (`disabledDays`, `DayPicker`) |
-| Só dá para escolher um dia de segunda a sexta que não esteja bloqueado. | `src/pages/Dashboard/index.tsx` (`handleDateChange`) |
-| Não dá para voltar a um mês anterior ao atual. | `src/pages/Dashboard/index.tsx` (`startMonth`) |
-| O nome do usuário leva ao perfil e o botão de desligar sai da conta. | `src/pages/Dashboard/index.tsx` |
+| Os dias livres do mês vêm de `GET /providers/<id do usuário>/month-availability` (ano e mês) e são pedidos de novo quando o mês muda. | `src/pages/Dashboard/useUnavailableDays.ts` |
+| No calendário, sábado e domingo ficam sempre bloqueados, assim como os dias que a API diz que não têm horário livre. | `src/pages/Dashboard/AppointmentsCalendar.tsx` (`disabled`), `src/pages/Dashboard/useUnavailableDays.ts` |
+| Só dá para escolher um dia de segunda a sexta que não esteja bloqueado. | `src/pages/Dashboard/AppointmentsCalendar.tsx` (`handleDayClick`) |
+| Não dá para voltar a um mês anterior ao atual. | `src/pages/Dashboard/AppointmentsCalendar.tsx` (`startMonth`) |
+| O nome do usuário leva ao perfil e o botão de desligar sai da conta. | `src/pages/Dashboard/DashboardHeader.tsx` |
 
 ### Avisos e componentes
 

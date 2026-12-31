@@ -1,0 +1,52 @@
+import React, { ChangeEvent, useCallback } from 'react';
+import { FiCamera } from 'react-icons/fi';
+
+import { useAuth } from '../../hooks/auth';
+import { useToast } from '../../hooks/toast';
+import api from '../../services/api';
+
+import { AvatarInput } from './styles';
+
+/** Foto do perfil: a imagem escolhida é enviada na hora, sem esperar o formulário. */
+const AvatarField: React.FC = () => {
+  const { user, updateUser } = useAuth();
+  const { addToast } = useToast();
+
+  const handleAvatarChange = useCallback(
+    async (e: ChangeEvent<HTMLInputElement>) => {
+      if (e.target.files) {
+        const data = new FormData();
+
+        data.append('avatar', e.target.files[0]);
+
+        const response = await api.patch('/users/avatar', data);
+
+        updateUser(response.data);
+
+        addToast({
+          type: 'success',
+          title: 'Avatar atualizado',
+        });
+      }
+    },
+    [addToast, updateUser],
+  );
+
+  return (
+    <AvatarInput>
+      <img src={user.avatar_url} alt={user.name} />
+      <label htmlFor='avatar'>
+        <FiCamera />
+
+        <input
+          type='file'
+          id='avatar'
+          onChange={handleAvatarChange}
+          accept='image/*'
+        />
+      </label>
+    </AvatarInput>
+  );
+};
+
+export default AvatarField;

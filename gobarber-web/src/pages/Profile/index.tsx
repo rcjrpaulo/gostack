@@ -1,6 +1,6 @@
-import React, { useCallback, useRef, ChangeEvent } from 'react';
+import React, { useCallback, useRef } from 'react';
 import { useNavigate, Link } from 'react-router';
-import { FiMail, FiUser, FiLock, FiCamera, FiArrowLeft } from 'react-icons/fi';
+import { FiMail, FiUser, FiArrowLeft } from 'react-icons/fi';
 import { FormHandles } from '@unform/core';
 import { Form } from '@unform/web';
 import * as Yup from 'yup';
@@ -12,7 +12,10 @@ import getValidationErrors from '../../utils/getValidationErrors';
 
 import Input from '../../components/Input';
 import Button from '../../components/Button';
-import { Container, Content, AvatarInput } from './styles';
+import AvatarField from './AvatarField';
+import PasswordFields from './PasswordFields';
+import profileSchema from './schema';
+import { Container, Content } from './styles';
 
 interface ProfileFormDTO {
   name: string;
@@ -34,25 +37,7 @@ const Profile: React.FC = () => {
       try {
         formRef.current?.setErrors({});
 
-        const schema = Yup.object().shape({
-          name: Yup.string().required('Nome obrigatório'),
-          email: Yup.string()
-            .required('E-mail obrigatório')
-            .email('Digite um e-mail válido'),
-          old_password: Yup.string(),
-          password: Yup.string().when('old_password', {
-            is: (val: string) => !!val.length,
-            then: schema => schema.required('Campo obrigatório'),
-          }),
-          password_confirmation: Yup.string()
-            .when('old_password', {
-              is: (val: string) => !!val.length,
-              then: schema => schema.required('Campo obrigatório'),
-            })
-            .oneOf([Yup.ref('password')], 'Confirmação incorreta'),
-        });
-
-        await schema.validate(data, {
+        await profileSchema.validate(data, {
           abortEarly: false,
         });
 
@@ -85,26 +70,6 @@ const Profile: React.FC = () => {
     [addToast, navigate, updateUser],
   );
 
-  const handleAvatarChange = useCallback(
-    async (e: ChangeEvent<HTMLInputElement>) => {
-      if (e.target.files) {
-        const data = new FormData();
-
-        data.append('avatar', e.target.files[0]);
-
-        const response = await api.patch('/users/avatar', data);
-
-        updateUser(response.data);
-
-        addToast({
-          type: 'success',
-          title: 'Avatar atualizado',
-        });
-      }
-    },
-    [addToast, updateUser],
-  );
-
   return (
     <Container>
       <header>
@@ -117,19 +82,7 @@ const Profile: React.FC = () => {
 
       <Content>
         <Form ref={formRef} onSubmit={handleSubmit}>
-          <AvatarInput>
-            <img src={user.avatar_url} alt={user.name} />
-            <label htmlFor='avatar'>
-              <FiCamera />
-
-              <input
-                type='file'
-                id='avatar'
-                onChange={handleAvatarChange}
-                accept='image/*'
-              />
-            </label>
-          </AvatarInput>
+          <AvatarField />
 
           <h1>Meu perfil</h1>
 
@@ -146,27 +99,7 @@ const Profile: React.FC = () => {
             defaultValue={user.email}
           />
 
-          <Input
-            containerStyle={{ marginTop: 24 }}
-            name='old_password'
-            type='password'
-            placeholder='Senha atual'
-            icon={FiLock}
-          />
-
-          <Input
-            name='password'
-            type='password'
-            placeholder='Nova senha'
-            icon={FiLock}
-          />
-
-          <Input
-            name='password_confirmation'
-            type='password'
-            placeholder='Confirmar senha'
-            icon={FiLock}
-          />
+          <PasswordFields />
 
           <Button type='submit'>Confirmar mudanças</Button>
         </Form>
