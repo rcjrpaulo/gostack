@@ -10,21 +10,21 @@ export default defineConfig([
   globalIgnores(['dist', 'coverage']),
   {
     files: ['**/*.{js,jsx}'],
-    extends: [js.configs.recommended, prettierRecommended],
+    extends: [
+      js.configs.recommended,
+      reactHooks.configs.flat.recommended,
+      prettierRecommended,
+    ],
     languageOptions: {
       globals: globals.browser,
       parserOptions: {
         ecmaFeatures: { jsx: true },
       },
     },
-    plugins: {
-      'react-hooks': reactHooks,
-    },
     rules: {
       ...comuns.regrasComuns,
       ...comuns.regrasDeTela,
-      'react-hooks/rules-of-hooks': 'error',
-      'react-hooks/exhaustive-deps': 'warn',
+      'react-hooks/exhaustive-deps': 'error',
     },
   },
   { files: ['**/*.test.{js,jsx}'], rules: comuns.regrasDeTeste },

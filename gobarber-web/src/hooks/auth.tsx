@@ -2,7 +2,7 @@ import React, { createContext, useCallback, useState, useContext } from 'react';
 
 import api from '../services/api';
 
-interface User {
+export interface User {
   id: string;
   name: string;
   email: string;
@@ -21,9 +21,9 @@ interface SignInCredentials {
 
 interface AuthContextDTO {
   user: User;
-  signIn(credentials: SignInCredentials): Promise<void>;
-  signOut(): void;
-  updateUser(user: User): void;
+  signIn: (credentials: SignInCredentials) => Promise<void>;
+  signOut: () => void;
+  updateUser: (user: User) => void;
 }
 
 const AuthContext = createContext<AuthContextDTO | null>(null);
@@ -40,7 +40,7 @@ export const AuthProvider: React.FC<React.PropsWithChildren> = ({
 
       return {
         token,
-        user: JSON.parse(user),
+        user: JSON.parse(user) as User,
       };
     }
 
@@ -48,7 +48,7 @@ export const AuthProvider: React.FC<React.PropsWithChildren> = ({
   });
 
   const signIn = useCallback(async ({ email, password }: SignInCredentials) => {
-    const response = await api.post('/sessions', {
+    const response = await api.post<AuthState>('/sessions', {
       email,
       password,
     });

@@ -47,7 +47,7 @@ const SignUp: React.FC = () => {
 
         await api.post('/users', data);
 
-        navigate('/');
+        void navigate('/');
 
         addToast({
           type: 'success',

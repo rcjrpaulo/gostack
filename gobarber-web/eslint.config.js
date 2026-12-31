@@ -13,21 +13,24 @@ export default defineConfig([
     files: ['**/*.{ts,tsx}'],
     extends: [
       js.configs.recommended,
-      tseslint.configs.recommended,
+      tseslint.configs.recommendedTypeChecked,
+      reactHooks.configs.flat.recommended,
       prettierRecommended,
     ],
     languageOptions: {
       globals: globals.browser,
-    },
-    plugins: {
-      'react-hooks': reactHooks,
+      parserOptions: { projectService: true },
     },
     rules: {
       ...comuns.regrasComuns,
       ...comuns.regrasDeTela,
       'prettier/prettier': 'error',
-      'react-hooks/rules-of-hooks': 'error',
-      'react-hooks/exhaustive-deps': 'warn',
+      'react-hooks/exhaustive-deps': 'error',
+      // onSubmit e onClick aceitam função async: o React ignora o retorno.
+      '@typescript-eslint/no-misused-promises': [
+        'error',
+        { checksVoidReturn: { attributes: false } },
+      ],
       '@typescript-eslint/explicit-function-return-type': [
         'error',
         {
@@ -36,5 +39,8 @@ export default defineConfig([
       ],
     },
   },
-  { files: ['**/*.test.{ts,tsx}'], rules: comuns.regrasDeTeste },
+  {
+    files: ['**/*.test.{ts,tsx}', '**/testUtils.tsx'],
+    rules: comuns.regrasDeTesteTipado,
+  },
 ]);

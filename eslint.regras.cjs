@@ -4,7 +4,10 @@
 const limites = {
   complexity: ['error', 15],
   'max-depth': ['error', 4],
-  'max-lines': ['error', { max: 400, skipBlankLines: true, skipComments: true }],
+  'max-lines': [
+    'error',
+    { max: 400, skipBlankLines: true, skipComments: true },
+  ],
   'max-lines-per-function': [
     'error',
     { max: 80, skipBlankLines: true, skipComments: true },
@@ -26,4 +29,16 @@ module.exports = {
   regrasDeTela: { 'no-console': 'error' },
   // Testes descrevem muitos casos seguidos: o tamanho não vale para eles.
   regrasDeTeste: { 'max-lines': 'off', 'max-lines-per-function': 'off' },
+  // Projetos com typescript-eslint: dublês e corpos de resposta não têm tipo exato nos testes.
+  regrasDeTesteTipado: {
+    'max-lines': 'off',
+    'max-lines-per-function': 'off',
+    '@typescript-eslint/no-unsafe-argument': 'off',
+    '@typescript-eslint/no-unsafe-assignment': 'off',
+    '@typescript-eslint/no-unsafe-call': 'off',
+    '@typescript-eslint/no-unsafe-member-access': 'off',
+    '@typescript-eslint/no-unsafe-return': 'off',
+    '@typescript-eslint/require-await': 'off',
+    '@typescript-eslint/unbound-method': 'off',
+  },
 };

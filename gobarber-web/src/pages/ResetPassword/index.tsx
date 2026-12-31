@@ -55,7 +55,7 @@ const ResetPassword: React.FC = () => {
           token,
         });
 
-        navigate('/');
+        void navigate('/');
       } catch (error) {
         if (error instanceof Yup.ValidationError) {
           const errors = getValidationErrors(error);

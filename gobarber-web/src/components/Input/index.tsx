@@ -18,6 +18,11 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   icon?: React.ComponentType<IconBaseProps>;
 }
 
+// O Unform devolve defaultValue como any; aqui os campos são sempre de texto.
+type TextField = Omit<ReturnType<typeof useField>, 'defaultValue'> & {
+  defaultValue?: string;
+};
+
 const Input: React.FC<InputProps> = ({
   icon: Icon,
   name,
@@ -29,7 +34,9 @@ const Input: React.FC<InputProps> = ({
   const [isFocused, setIsFocused] = useState(false);
   const [isFilled, setIsFilled] = useState(false);
 
-  const { fieldName, defaultValue, error, registerField } = useField(name);
+  const { fieldName, defaultValue, error, registerField } = useField(
+    name,
+  ) as TextField;
 
   const handleInputFocus = useCallback(() => setIsFocused(true), []);
 

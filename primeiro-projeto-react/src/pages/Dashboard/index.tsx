@@ -25,7 +25,7 @@ const Dashboard: React.FC = () => {
     );
 
     if (storageRepositories) {
-      return JSON.parse(storageRepositories);
+      return JSON.parse(storageRepositories) as Repository[];
     }
 
     return [];

@@ -11,8 +11,8 @@ export interface ToastMessage {
 }
 
 interface ToastContextDTO {
-  addToast(message: Omit<ToastMessage, 'id'>): void;
-  removeToast(id: string): void;
+  addToast: (message: Omit<ToastMessage, 'id'>) => void;
+  removeToast: (id: string) => void;
 }
 
 const ToastContext = createContext<ToastContextDTO | null>(null);

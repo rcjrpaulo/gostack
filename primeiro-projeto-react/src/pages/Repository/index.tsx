@@ -36,15 +36,15 @@ const Repository: React.FC = () => {
   useEffect(() => {
     async function loadData(): Promise<void> {
       const [repository, issues] = await Promise.all([
-        api.get(`/repos/${repositoryName}`),
-        api.get(`/repos/${repositoryName}/issues`),
+        api.get<Repository>(`/repos/${repositoryName}`),
+        api.get<Issue[]>(`/repos/${repositoryName}/issues`),
       ]);
 
       setRepository(repository.data);
       setIssues(issues.data);
     }
 
-    loadData();
+    void loadData();
   }, [repositoryName]);
 
   return (

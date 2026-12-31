@@ -8,8 +8,9 @@ import comuns from '../eslint.regras.cjs';
 export default defineConfig([
   globalIgnores(['dist', 'coverage', '*.js', '*.mjs']),
   js.configs.recommended,
-  tseslint.configs.recommended,
+  tseslint.configs.recommendedTypeChecked,
+  { languageOptions: { parserOptions: { projectService: true } } },
   { rules: comuns.regrasComuns },
-  { files: ['**/*.spec.ts'], rules: comuns.regrasDeTeste },
+  { files: ['**/*.spec.ts'], rules: comuns.regrasDeTesteTipado },
   prettierRecommended,
 ]);

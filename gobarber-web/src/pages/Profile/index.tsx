@@ -5,7 +5,7 @@ import { FormHandles } from '@unform/core';
 import { Form } from '@unform/web';
 import * as Yup from 'yup';
 
-import { useAuth } from '../../hooks/auth';
+import { User, useAuth } from '../../hooks/auth';
 import { useToast } from '../../hooks/toast';
 import api from '../../services/api';
 import getValidationErrors from '../../utils/getValidationErrors';
@@ -41,10 +41,10 @@ const Profile: React.FC = () => {
           abortEarly: false,
         });
 
-        const response = await api.put('/profile', data);
+        const response = await api.put<User>('/profile', data);
         updateUser(response.data);
 
-        navigate('/');
+        void navigate('/');
 
         addToast({
           type: 'success',

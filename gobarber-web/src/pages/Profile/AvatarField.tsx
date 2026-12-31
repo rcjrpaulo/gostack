@@ -1,7 +1,7 @@
 import React, { ChangeEvent, useCallback } from 'react';
 import { FiCamera } from 'react-icons/fi';
 
-import { useAuth } from '../../hooks/auth';
+import { User, useAuth } from '../../hooks/auth';
 import { useToast } from '../../hooks/toast';
 import api from '../../services/api';
 
@@ -19,7 +19,7 @@ const AvatarField: React.FC = () => {
 
         data.append('avatar', e.target.files[0]);
 
-        const response = await api.patch('/users/avatar', data);
+        const response = await api.patch<User>('/users/avatar', data);
 
         updateUser(response.data);
 

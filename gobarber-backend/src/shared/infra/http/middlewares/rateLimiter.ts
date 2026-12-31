@@ -13,7 +13,7 @@ const redisClient = createClient({
 });
 
 redisClient.on('error', console.error);
-redisClient.connect();
+void redisClient.connect();
 
 const rateLimiter = new RateLimiterRedis({
   storeClient: redisClient,
