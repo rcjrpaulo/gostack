@@ -8,14 +8,14 @@ const app = require('./app');
 const invalidId = 'not-a-uuid';
 const unknownId = '0b0b0b0b-0b0b-4b0b-8b0b-0b0b0b0b0b0b';
 
-const createProject = async (project) => {
+const createProject = async project => {
   const response = await request(app).post('/projects').send(project);
 
   return response.body;
 };
 
 describe('projects API', () => {
-  beforeEach((t) => {
+  beforeEach(t => {
     // o log de cada requisição não precisa aparecer na saída dos testes
     t.mock.method(console, 'time', () => {});
     t.mock.method(console, 'timeEnd', () => {});
@@ -35,7 +35,9 @@ describe('projects API', () => {
       const mobile = await createProject({ title: 'App Mobile', owner: 'Ana' });
       const web = await createProject({ title: 'Site Web', owner: 'Ana' });
 
-      const response = await request(app).get('/projects').query({ title: 'Mobile' });
+      const response = await request(app)
+        .get('/projects')
+        .query({ title: 'Mobile' });
 
       const ids = response.body.map(({ id }) => id);
 
@@ -58,7 +60,10 @@ describe('projects API', () => {
 
     it('keeps filtering when there is a project without title', async () => {
       const untitled = await createProject({ owner: 'Ana' });
-      const titled = await createProject({ title: 'Untitled neighbour', owner: 'Ana' });
+      const titled = await createProject({
+        title: 'Untitled neighbour',
+        owner: 'Ana',
+      });
 
       const response = await request(app)
         .get('/projects')
@@ -186,13 +191,15 @@ describe('projects API', () => {
   });
 
   describe('request log', () => {
-    it('measures every request with the method and the url as label', async (t) => {
+    it('measures every request with the method and the url as label', async t => {
       const time = t.mock.method(console, 'time', () => {});
       const timeEnd = t.mock.method(console, 'timeEnd', () => {});
 
       await request(app).get('/projects').query({ title: 'React' });
 
-      assert.deepEqual(time.mock.calls[0].arguments, ['[GET] /projects?title=React']);
+      assert.deepEqual(time.mock.calls[0].arguments, [
+        '[GET] /projects?title=React',
+      ]);
       assert.deepEqual(timeEnd.mock.calls[0].arguments, [
         '[GET] /projects?title=React',
       ]);

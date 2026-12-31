@@ -3,12 +3,7 @@
  */
 
 import React from 'react';
-import {
-  act,
-  render,
-  screen,
-  userEvent,
-} from '@testing-library/react-native';
+import { act, render, screen, userEvent } from '@testing-library/react-native';
 
 import App from '../src';
 import api from '../src/services/api';

@@ -1,5 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, StatusBar, FlatList, TouchableOpacity } from 'react-native';
+import {
+  View,
+  Text,
+  StyleSheet,
+  StatusBar,
+  FlatList,
+  TouchableOpacity,
+} from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
 import api from './services/api';
@@ -20,7 +27,7 @@ export default () => {
   const handleAddProjects = async () => {
     const project = {
       title: `Novo Project ${Date.now()}`,
-      owner: 'Guilherme Peixoto'
+      owner: 'Guilherme Peixoto',
     };
 
     const response = await api.post('/projects', project);
@@ -43,10 +50,7 @@ export default () => {
           )}
         />
 
-        <TouchableOpacity
-          style={styles.button}
-          onPress={handleAddProjects}
-        >
+        <TouchableOpacity style={styles.button} onPress={handleAddProjects}>
           <Text style={styles.buttonText}>Adicionar Opacity</Text>
         </TouchableOpacity>
       </SafeAreaView>
@@ -58,18 +62,18 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#7159c1',
-    paddingTop: 25
+    paddingTop: 25,
   },
 
   text: {
     color: '#fff',
     fontSize: 30,
-    fontWeight: 'bold'
+    fontWeight: 'bold',
   },
 
   items: {
     color: '#fff',
-    fontSize: 25
+    fontSize: 25,
   },
 
   button: {
@@ -78,11 +82,11 @@ const styles = StyleSheet.create({
     height: 50,
     borderRadius: 4,
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
   },
 
   buttonText: {
     fontWeight: 'bold',
-    fontSize: 16
-  }
+    fontSize: 16,
+  },
 });

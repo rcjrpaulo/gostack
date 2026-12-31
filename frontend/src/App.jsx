@@ -21,17 +21,17 @@ export default () => {
   const handleAddProject = async () => {
     const project = {
       title: `Project ${Date.now()}`,
-      owner: `Guilherme Peixoto`
+      owner: `Guilherme Peixoto`,
     };
 
     const response = await api.post('/projects', project);
 
-    setProjects([...projects, response.data])
-  }
+    setProjects([...projects, response.data]);
+  };
 
   return (
     <>
-      <Header title='Homepage' >
+      <Header title='Homepage'>
         <ul>
           <li>Menu 1</li>
           <li>Menu 2</li>
@@ -41,10 +41,14 @@ export default () => {
       <Header title='Projects' />
 
       <ul>
-        {projects.map(project => <li key={project.id}>{project.title}</li>)}
+        {projects.map(project => (
+          <li key={project.id}>{project.title}</li>
+        ))}
       </ul>
 
-      <button type="button" onClick={handleAddProject}>Adicionar Projeto</button>
+      <button type='button' onClick={handleAddProject}>
+        Adicionar Projeto
+      </button>
     </>
   );
-}
+};
