@@ -10,20 +10,32 @@
     "build": "tsc -p tsconfig.build.json",
     "start": "node dist/index.js",
     "dev": "nodemon --watch src --ext ts --ignore \"src/**/*.spec.ts\" --exec \"tsc -p tsconfig.build.json && node dist/index.js\"",
+    "lint": "eslint src",
+    "lint:fix": "eslint src --fix",
+    "format": "prettier --write . --ignore-path ../.prettierignore",
+    "format:check": "prettier --check . --ignore-path ../.prettierignore",
     "typecheck": "tsc --noEmit",
-    "test": "jest"
+    "test": "jest",
+    "coverage": "yarn test"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@swc/core": "^1.16.32",
     "@swc/jest": "^0.2.39",
     "@types/express": "^5.0.6",
     "@types/jest": "^30.0.0",
     "@types/node": "^24.19.5",
     "@types/supertest": "^7.2.1",
+    "@typescript/native": "npm:typescript@^7.1.2",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-prettier": "^5.5.7",
     "jest": "^30.5.2",
     "nodemon": "^3.1.14",
+    "prettier": "^3.10.3",
     "supertest": "^7.3.2",
-    "typescript": "^7.1.2"
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "typescript-eslint": "^8.77.0"
   },
   "dependencies": {
     "express": "^5.3.0"

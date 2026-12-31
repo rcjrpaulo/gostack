@@ -8,8 +8,11 @@
     "start": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc",
     "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write . --ignore-path ../.prettierignore",
+    "format:check": "prettier --check . --ignore-path ../.prettierignore",
+    "typecheck": "tsc",
     "test": "vitest run --coverage",
     "test:watch": "vitest",
     "coverage": "vitest run --coverage"

@@ -1,0 +1,18 @@
+# Usado por todos os projetos: prettier --ignore-path ../.prettierignore
+node_modules
+coverage
+dist
+build
+
+# projetos nativos gerados pelo template do React Native
+android
+ios
+vendor
+.bundle
+
+# textos: as tabelas são alinhadas à mão
+*.md
+
+# templates de e-mail e página: mudar espaço muda o que é enviado
+*.hbs
+*.html

@@ -13,10 +13,14 @@
     "typeorm": "ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js",
     "migration:run": "yarn typeorm migration:run -d src/shared/infra/typeorm/dataSource.ts",
     "migration:revert": "yarn typeorm migration:revert -d src/shared/infra/typeorm/dataSource.ts",
-    "typecheck": "tsc --noEmit",
     "lint": "eslint src",
+    "lint:fix": "eslint src --fix",
+    "format": "prettier --write . --ignore-path ../.prettierignore",
+    "format:check": "prettier --check . --ignore-path ../.prettierignore",
+    "typecheck": "tsc --noEmit",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
-    "test:integration": "node --experimental-vm-modules node_modules/jest/bin/jest.js --config jest.integration.config.js --runInBand --forceExit"
+    "test:integration": "node --experimental-vm-modules node_modules/jest/bin/jest.js --config jest.integration.config.js --runInBand --forceExit",
+    "coverage": "yarn test"
   },
   "dependencies": {
     "@aws-sdk/client-sesv2": "^3.1197.0",

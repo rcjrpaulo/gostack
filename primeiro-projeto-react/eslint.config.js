@@ -5,6 +5,8 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
+import comuns from '../eslint.regras.cjs';
+
 export default defineConfig([
   globalIgnores(['dist', 'build', 'coverage']),
   {
@@ -21,6 +23,8 @@ export default defineConfig([
       'react-hooks': reactHooks,
     },
     rules: {
+      ...comuns.regrasComuns,
+      ...comuns.regrasDeTela,
       'prettier/prettier': 'error',
       'react-hooks/rules-of-hooks': 'error',
       'react-hooks/exhaustive-deps': 'warn',
@@ -32,4 +36,5 @@ export default defineConfig([
       ],
     },
   },
+  { files: ['**/*.test.{ts,tsx}'], rules: comuns.regrasDeTeste },
 ]);
