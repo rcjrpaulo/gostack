@@ -1,0 +1,25 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories:
+      - /
+      - /backend
+      - /frontend
+      - /mobile
+      - /typescript
+      - /primeiro-projeto-react
+      - /gobarber-backend
+      - /gobarber-web
+      - /gobarber-app
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    ignore:
+      # Nos apps, estes pacotes sobem juntos, seguindo o guia de upgrade do React Native.
+      - dependency-name: 'react-native'
+      - dependency-name: '@react-native/*'
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5

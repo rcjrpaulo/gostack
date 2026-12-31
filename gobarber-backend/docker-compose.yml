@@ -1,5 +1,6 @@
 # Bancos usados pela API em desenvolvimento: docker compose up -d
 # As portas e a senha vêm do arquivo .env (veja .env.example).
+# Para esperar os três ficarem prontos: docker compose up -d --wait
 # As portas ficam abertas só para a própria máquina (127.0.0.1).
 services:
   postgres:
@@ -10,13 +11,29 @@ services:
       POSTGRES_DB: ${POSTGRES_DB:-gobarber}
     ports:
       - '127.0.0.1:${POSTGRES_PORT:-5432}:5432'
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER"']
+      interval: 2s
+      timeout: 5s
+      retries: 30
 
   mongo:
     image: mongo:8
     ports:
       - '127.0.0.1:${MONGO_PORT:-27017}:27017'
+    healthcheck:
+      test:
+        ['CMD', 'mongosh', '--quiet', '--eval', 'db.adminCommand("ping").ok']
+      interval: 2s
+      timeout: 5s
+      retries: 30
 
   redis:
     image: redis:8-alpine
     ports:
       - '127.0.0.1:${REDIS_PORT:-6379}:6379'
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 2s
+      timeout: 5s
+      retries: 30

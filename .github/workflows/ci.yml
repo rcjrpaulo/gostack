@@ -1,0 +1,97 @@
+name: CI
+
+# Roda também na master: não há publicação automática, e o selo do README mostra este fluxo.
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  raiz:
+    name: Ferramentas da raiz
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          # Node 24: no 22 os testes do gobarber-app travam.
+          node-version-file: .nvmrc
+          cache: yarn
+          cache-dependency-path: yarn.lock
+      - run: yarn install --frozen-lockfile
+      - run: yarn format:check:raiz
+      - run: yarn test:scripts
+
+  projeto:
+    name: ${{ matrix.projeto }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # A mesma lista de scripts/projetos.mjs.
+        projeto:
+          - backend
+          - frontend
+          - mobile
+          - typescript
+          - primeiro-projeto-react
+          - gobarber-backend
+          - gobarber-web
+          - gobarber-app
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          # Node 24: no 22 os testes do gobarber-app travam.
+          node-version-file: .nvmrc
+          cache: yarn
+          cache-dependency-path: ${{ matrix.projeto }}/yarn.lock
+      - run: yarn install --frozen-lockfile
+        working-directory: ${{ matrix.projeto }}
+      # Script que o projeto não tem é pulado (os exercícios em JavaScript não têm typecheck).
+      - run: node scripts/rodar.mjs lint --so=${{ matrix.projeto }}
+      - run: node scripts/rodar.mjs format:check --so=${{ matrix.projeto }}
+      - run: node scripts/rodar.mjs typecheck --so=${{ matrix.projeto }}
+      - run: node scripts/rodar.mjs coverage --so=${{ matrix.projeto }}
+      - name: Build (nos apps, só o pacote JavaScript do Android)
+        run: node scripts/rodar.mjs build bundle:android --so=${{ matrix.projeto }}
+
+  integracao:
+    name: gobarber-backend com bancos de verdade
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: gobarber-backend
+    env:
+      POSTGRES_HOST: 127.0.0.1
+      POSTGRES_USER: postgres
+      # Banco descartável, criado e apagado dentro deste job.
+      POSTGRES_PASS: ci
+      MONGO_HOST: 127.0.0.1
+      REDIS_HOST: 127.0.0.1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          # Node 24: no 22 os testes do gobarber-app travam.
+          node-version-file: .nvmrc
+          cache: yarn
+          cache-dependency-path: gobarber-backend/yarn.lock
+      - run: yarn install --frozen-lockfile
+      - run: docker compose up -d --wait
+      - run: yarn test:integration
