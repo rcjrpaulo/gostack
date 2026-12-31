@@ -15,6 +15,8 @@ Prints do app rodando no emulador Android, com dados fictícios.
 
 ## Como rodar
 
+Precisa de Node 24 (`.nvmrc`; no Node 22 os testes travam) e Yarn 1.
+
 ```sh
 yarn                 # instala as dependências
 yarn start           # sobe o Metro
@@ -61,17 +63,17 @@ As fontes Roboto Slab ficam em `assets/fonts`. Se trocar as fontes, rode `npx re
 ### Painel (`src/pages/Dashboard`)
 
 19. Mostra o nome e a foto do usuário logado.
-20. Lista os cabeleireiros de `GET /providers`. O texto "Segunda à Sexta, 8h às 18h" é fixo na tela.
+20. Lista os cabeleireiros de `GET /providers` (`src/hooks/providers.ts`). O texto "Segunda à Sexta, 8h às 18h" é fixo na tela.
 21. Tocar em um cabeleireiro abre o agendamento com ele já escolhido.
 22. Tocar na foto abre o perfil (tela ainda vazia). "Logout" sai da conta.
 
 ### Novo agendamento (`src/pages/CreateAppointment`)
 
 23. Mostra todos os cabeleireiros. O escolhido fica laranja e pode ser trocado.
-24. Busca os horários em `GET /providers/:id/day-availability`, com ano, mês e dia. Começa no dia de hoje. Busca de novo ao trocar o cabeleireiro ou a data.
-25. Horários antes das 12h ficam em "Manhã". Os outros ficam em "Tarde".
+24. Busca os horários em `GET /providers/:id/day-availability`, com ano, mês e dia. Começa no dia de hoje. Busca de novo ao trocar o cabeleireiro ou a data (`useDayAvailability.ts`).
+25. Horários antes das 12h ficam em "Manhã". Os outros ficam em "Tarde" (`useDayAvailability.ts`).
 26. Horário ocupado fica apagado e não pode ser escolhido.
-27. "Selecionar data" abre e fecha o calendário. No Android o calendário fecha sozinho ao escolher a data.
+27. "Selecionar data" abre e fecha o calendário. No Android o calendário fecha sozinho ao escolher a data (`DateField.tsx`).
 28. "Agendar" envia `POST /appointments` com o cabeleireiro e a data na hora escolhida, com minutos zerados.
 29. Se a API aceitar, abre a tela de agendamento criado. Se recusar, aparece o alerta "Erro ao criar agendamento".
 30. O app não obriga a escolher um horário. Sem escolha, envia 00:00 e quem recusa é a API.
@@ -85,8 +87,8 @@ As fontes Roboto Slab ficam em `assets/fonts`. Se trocar as fontes, rode `npx re
 
 ```sh
 yarn test        # roda os testes e mede a cobertura
-yarn lint
-yarn tsc --noEmit
+yarn lint          # ESLint + Prettier
+yarn typecheck
 ```
 
 `yarn test` falha se a cobertura de `src/` ficar abaixo de 99% em linhas, funções, ramos ou comandos (`coverageThreshold` em `jest.config.js`).

@@ -1,11 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { View, Button } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Icon from '@react-native-vector-icons/feather/static';
 
 import { useAuth } from '../../hooks/auth';
-import api from '../../services/api';
+import { useProviders } from '../../hooks/providers';
 
 import {
   Container,
@@ -24,22 +24,11 @@ import {
   ProvidersListTitle,
 } from './styles';
 
-export interface Provider {
-  id: string;
-  name: string;
-  avatar_url: string;
-}
-
 const Dashboard: React.FC = () => {
-  const [providers, setProviders] = useState<Provider[]>([]);
-
+  const providers = useProviders();
   const { signOut, user } = useAuth();
   const { navigate } = useNavigation();
   const { top } = useSafeAreaInsets();
-
-  useEffect(() => {
-    api.get('/providers').then(response => setProviders(response.data));
-  }, []);
 
   return (
     <Container>

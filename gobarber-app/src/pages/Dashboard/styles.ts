@@ -2,7 +2,7 @@ import styled from 'styled-components/native';
 import { FlatList } from 'react-native';
 import { RectButton } from 'react-native-gesture-handler';
 
-import { Provider } from './index';
+import { Provider } from '../../hooks/providers';
 
 export const Container = styled.View`
   flex: 1;

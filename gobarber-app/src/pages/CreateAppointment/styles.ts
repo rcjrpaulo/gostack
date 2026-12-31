@@ -1,7 +1,7 @@
 import styled from 'styled-components/native';
 import { FlatList } from 'react-native';
 
-import { Provider } from './index';
+import { Provider } from '../../hooks/providers';
 import { RectButton } from 'react-native-gesture-handler';
 
 interface ProviderContainerProps {
