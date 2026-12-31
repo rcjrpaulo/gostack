@@ -89,6 +89,27 @@ describe('rateLimiter', () => {
     delete process.env.REDIS_PASS;
   });
 
+  it('should use the default Redis port when the environment has none', async () => {
+    const port = process.env.REDIS_PORT;
+    delete process.env.REDIS_PORT;
+
+    await jest.isolateModulesAsync(async () => {
+      const redis = await import('redis');
+      const { default: cacheConfig } = await import('@config/cache');
+
+      await import('./rateLimiter');
+
+      expect(redis.createClient).toHaveBeenCalledWith(
+        expect.objectContaining({
+          socket: { host: process.env.REDIS_HOST, port: 6379 },
+        }),
+      );
+      expect(cacheConfig.config.redis.port).toBe(6379);
+    });
+
+    process.env.REDIS_PORT = port;
+  });
+
   it('should limit to 5 requests per second, stored in Redis', () => {
     expect(rateLimiterOptions).toEqual({
       storeClient: redisClient,
