@@ -10,6 +10,14 @@ if (!process.env.APP_SECRET) {
 
 const port = Number(process.env.PORT || 3333);
 
-Promise.all([dataSource.initialize(), mongoDataSource.initialize()]).then(() =>
-  app.listen(port, () => console.log(`>> Server started on port ${port}!`)),
+void Promise.all([dataSource.initialize(), mongoDataSource.initialize()]).then(
+  () =>
+    // No Express 5 o erro de porta ocupada chega aqui, no callback do listen.
+    app.listen(port, error => {
+      if (error) {
+        throw error;
+      }
+
+      console.log(`>> Server started on port ${port}!`);
+    }),
 );

@@ -2,4 +2,11 @@ import app from './app';
 
 const port = process.env.PORT || 3333;
 
-app.listen(port, () => console.log(`>> App listen in port ${port}`));
+// No Express 5 o erro de porta ocupada chega aqui, no callback do listen.
+app.listen(port, error => {
+  if (error) {
+    throw error;
+  }
+
+  console.log(`>> App listen in port ${port}`);
+});
