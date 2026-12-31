@@ -1,2 +1,3 @@
 #!/usr/bin/env sh
+sh .husky/ambiente.sh || exit 1
 yarn -s lint && yarn -s test:scripts && yarn -s coverage

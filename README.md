@@ -55,6 +55,8 @@ Pequenos de propósito: são as primeiras aulas.
 ## Como rodar
 
 Precisa de Node 24 e Yarn 1. Para o GoBarber, também do Docker.
+O `nvm` separa os programas globais por versão do Node: se `yarn` não for encontrado no Node 24, rode `corepack enable`
+(ou `npm install -g yarn`). Os hooks de commit e push também usam o Yarn.
 
 ```bash
 yarn && yarn instalar              # ferramentas da raiz e dependências dos oito projetos
