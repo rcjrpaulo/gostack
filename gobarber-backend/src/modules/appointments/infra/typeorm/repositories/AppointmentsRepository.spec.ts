@@ -1,3 +1,6 @@
+import { QueryFailedError } from 'typeorm';
+
+import AppError from '@shared/errors/AppError';
 import { dataSource } from '@shared/infra/typeorm';
 import Appointment from '../entities/Appointment';
 import AppointmentsRepository from './AppointmentsRepository';
@@ -39,6 +42,42 @@ describe('AppointmentsRepository', () => {
     );
     expect(mockOrmRepository.create).toHaveBeenCalledWith(appointmentData);
     expect(mockOrmRepository.save).toHaveBeenCalledWith(appointment);
+  });
+
+  it('should tell the hour is booked when someone else saved it first', async () => {
+    mockOrmRepository.save.mockRejectedValueOnce(
+      new QueryFailedError(
+        'INSERT',
+        [],
+        Object.assign(new Error(), { code: '23505' }),
+      ),
+    );
+
+    await expect(
+      appointmentsRepository.create({
+        provider_id: 'provider-id',
+        user_id: 'user-id',
+        date: new Date(2020, 4, 20, 8),
+      }),
+    ).rejects.toEqual(new AppError('This appointment is already booked'));
+  });
+
+  it('should not hide other database errors', async () => {
+    const error = new QueryFailedError(
+      'INSERT',
+      [],
+      Object.assign(new Error(), { code: '23503' }),
+    );
+
+    mockOrmRepository.save.mockRejectedValueOnce(error);
+
+    await expect(
+      appointmentsRepository.create({
+        provider_id: 'provider-id',
+        user_id: 'user-id',
+        date: new Date(2020, 4, 20, 8),
+      }),
+    ).rejects.toBe(error);
   });
 
   it('should find the appointment of a provider by date', async () => {

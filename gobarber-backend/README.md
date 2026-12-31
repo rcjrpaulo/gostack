@@ -115,7 +115,7 @@ Regras em `modules/appointments/services/CreateAppointmentService.ts`:
 - O prestador recebe uma notificação (salva no MongoDB) a cada agendamento novo.
 - O cache da agenda do prestador naquele dia é limpo a cada agendamento novo.
 - A API não confere se o `provider_id` é de um usuário que existe.
-- Limitação conhecida: a conferência do horário não é protegida contra pedidos simultâneos. Dois clientes que agendam no mesmo instante conseguem o mesmo horário, porque a tabela não tem índice único.
+- Se dois clientes pedirem o mesmo horário no mesmo instante, só um consegue; o outro recebe o aviso de horário ocupado. Quem garante é o índice único `AppointmentProviderDate`, no Postgres. Se o banco já tiver horários repetidos, a migration falha sem apagar nada: resolva os repetidos e rode de novo.
 
 ### Disponibilidade e agenda
 

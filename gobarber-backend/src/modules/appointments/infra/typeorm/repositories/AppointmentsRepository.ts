@@ -1,5 +1,6 @@
-import { Repository, Raw } from 'typeorm';
+import { QueryFailedError, Repository, Raw } from 'typeorm';
 
+import AppError from '@shared/errors/AppError';
 import { dataSource } from '@shared/infra/typeorm';
 
 import IAppointmentsRepository from '@modules/appointments/repositories/IAppointmentsRepository';
@@ -8,6 +9,13 @@ import IFindAllInMonthFromProviderDTO from '@modules/appointments/dtos/IFindAllI
 import IFindAllInDayFromProviderDTO from '@modules/appointments/dtos/IFindAllInDayFromProviderDTO';
 
 import Appointment from '../entities/Appointment';
+
+// código do Postgres para valor repetido em índice único
+const UNIQUE_VIOLATION = '23505';
+
+const isUniqueViolation = (error: unknown): boolean =>
+  error instanceof QueryFailedError &&
+  (error.driverError as { code?: string }).code === UNIQUE_VIOLATION;
 
 class AppointmentsRepository implements IAppointmentsRepository {
   private ormRepository: Repository<Appointment>;
@@ -27,7 +35,16 @@ class AppointmentsRepository implements IAppointmentsRepository {
       date,
     });
 
-    await this.ormRepository.save(appointment);
+    try {
+      await this.ormRepository.save(appointment);
+    } catch (error) {
+      // outra pessoa marcou o mesmo horário entre a consulta e a gravação
+      if (isUniqueViolation(error)) {
+        throw new AppError('This appointment is already booked');
+      }
+
+      throw error;
+    }
 
     return appointment;
   }

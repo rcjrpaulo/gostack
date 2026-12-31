@@ -319,6 +319,40 @@ describe('API with real databases', () => {
     );
   });
 
+  it('should book an hour only once when the requests arrive together', async () => {
+    const date = tomorrowAt(15);
+    const book = async (): Promise<request.Response> =>
+      request(app)
+        .post('/appointments')
+        .set('Authorization', authorization)
+        .send({ provider_id, date: date.toISOString() });
+
+    // abre as conexões antes: com uma só, os pedidos entrariam em fila e não disputariam o horário
+    await Promise.all(
+      [1, 2, 3, 4].map(() => dataSource.query('SELECT pg_sleep(0.2)')),
+    );
+    await sleep(1100);
+
+    const responses = await Promise.all([book(), book(), book(), book()]);
+    const refused = responses.filter(response => response.status === 400);
+
+    await sleep(1100);
+
+    // apaga o horário extra para os testes seguintes verem só o primeiro agendamento
+    const appointments = dataSource.getRepository(Appointment);
+    const saved = await appointments.findBy({ provider_id, date });
+
+    await appointments.remove([...saved]);
+    await mongoDataSource
+      .getMongoRepository(Notification)
+      .deleteMany({ content: { $regex: '15:00' }, recipient_id: provider_id });
+
+    expect(saved).toHaveLength(1);
+    expect(refused.map(response => response.body.message)).toEqual(
+      Array(3).fill('This appointment is already booked'),
+    );
+  });
+
   it('should list the availability of the provider', async () => {
     const date = tomorrowAt(10);
     const query = {

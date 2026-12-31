@@ -1,5 +1,6 @@
 import {
   Entity,
+  Index,
   Column,
   PrimaryGeneratedColumn,
   CreateDateColumn,
@@ -10,6 +11,7 @@ import {
 import User from '@modules/users/infra/typeorm/entities/User';
 
 @Entity('appointments')
+@Index('AppointmentProviderDate', ['provider_id', 'date'], { unique: true })
 class Appointment {
   @PrimaryGeneratedColumn('uuid')
   id: string;
