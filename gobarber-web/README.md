@@ -7,6 +7,16 @@ horários marcados em cada dia e cuida do próprio perfil. Conversa com a API do
 Feito com React 19, TypeScript 7, Vite 8, React Router 8, styled-components 6,
 Unform, Yup, react-day-picker 10, react-spring 10 e date-fns 4.
 
+## Telas
+
+Prints do projeto rodando localmente, com dados fictícios.
+
+<img src="docs/prints/agenda.png" alt="Horários marcados no dia, com o calendário" width="800">
+
+| Login | Cadastro | Perfil |
+| --- | --- | --- |
+| <img src="docs/prints/login.png" alt="Tela de login" height="300"> | <img src="docs/prints/cadastro.png" alt="Tela de cadastro" height="300"> | <img src="docs/prints/perfil.png" alt="Edição do perfil do barbeiro" height="300"> |
+
 ## Como rodar
 
 Precisa de Node 24 (ou 22.22 em diante) e Yarn 1.

@@ -6,6 +6,12 @@ pasta, em `http://localhost:3333`.
 
 Feito com React 19 e Vite 8 (JavaScript).
 
+## Tela
+
+Prints do projeto rodando localmente, com dados fictícios.
+
+<img src="docs/prints/lista.png" alt="Lista de projetos com o botão de adicionar" width="800">
+
 ## Como rodar
 
 Precisa de Node 24 (ou 22.22 em diante) e Yarn 1.

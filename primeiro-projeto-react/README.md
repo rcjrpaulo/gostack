@@ -6,6 +6,16 @@ do GitHub (`https://api.github.com`), sem login.
 
 Feito com React 19, TypeScript 7, Vite 8, React Router 8 e styled-components 6.
 
+## Telas
+
+Prints do projeto rodando localmente.
+
+<img src="docs/prints/busca.png" alt="Busca de repositórios do GitHub" width="800">
+
+| Repositório |
+| --- |
+| <img src="docs/prints/repositorio.png" alt="Detalhes de um repositório" height="300"> |
+
 ## Como rodar
 
 Precisa de Node 24 (ou 22.22 em diante) e Yarn 1.
