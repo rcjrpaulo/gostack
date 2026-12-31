@@ -5,6 +5,14 @@ App mobile do GoBarber, do bootcamp GoStack. O cliente entra na conta, escolhe u
 - React Native 0.89 (TypeScript), React 19, React Navigation 7, styled-components 6, Unform, Yup, axios.
 - A API é o exercício `../gobarber-backend`, na porta 3333.
 
+## Telas
+
+Prints do app rodando no emulador Android, com dados fictícios.
+
+| Login | Cadastro | Cabeleireiros | Agendamento | Concluído |
+| --- | --- | --- | --- | --- |
+| <img src="docs/prints/login.png" alt="Tela de login" height="420"> | <img src="docs/prints/cadastro.png" alt="Tela de cadastro" height="420"> | <img src="docs/prints/painel.png" alt="Lista de cabeleireiros" height="420"> | <img src="docs/prints/agendar.png" alt="Escolha da data e do horário" height="420"> | <img src="docs/prints/criado.png" alt="Agendamento concluído" height="420"> |
+
 ## Como rodar
 
 ```sh

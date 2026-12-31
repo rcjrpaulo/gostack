@@ -10,9 +10,13 @@ Prints dos projetos rodando localmente, com dados fictícios. Há mais no README
 
 <a href="gobarber-web"><img src="gobarber-web/docs/prints/agenda.png" alt="GoBarber: horários marcados no dia, com o calendário" width="800"></a>
 
-| GoBarber: login | GoBarber: perfil | GitHub Explorer |
-| --- | --- | --- |
-| <a href="gobarber-web"><img src="gobarber-web/docs/prints/login.png" alt="GoBarber: tela de login" height="300"></a> | <a href="gobarber-web"><img src="gobarber-web/docs/prints/perfil.png" alt="GoBarber: perfil do barbeiro" height="300"></a> | <a href="primeiro-projeto-react"><img src="primeiro-projeto-react/docs/prints/busca.png" alt="GitHub Explorer: busca de repositórios" height="300"></a> |
+| GoBarber web: login | GitHub Explorer |
+| --- | --- |
+| <a href="gobarber-web"><img src="gobarber-web/docs/prints/login.png" alt="GoBarber: tela de login" height="300"></a> | <a href="primeiro-projeto-react"><img src="primeiro-projeto-react/docs/prints/busca.png" alt="GitHub Explorer: busca de repositórios" height="300"></a> |
+
+| GoBarber app: login | Cabeleireiros | Agendamento | App de exercício |
+| --- | --- | --- | --- |
+| <a href="gobarber-app"><img src="gobarber-app/docs/prints/login.png" alt="App GoBarber: login" height="420"></a> | <a href="gobarber-app"><img src="gobarber-app/docs/prints/painel.png" alt="App GoBarber: lista de cabeleireiros" height="420"></a> | <a href="gobarber-app"><img src="gobarber-app/docs/prints/agendar.png" alt="App GoBarber: escolha do horário" height="420"></a> | <a href="mobile"><img src="mobile/docs/prints/lista.png" alt="App de exercício: lista de projetos" height="420"></a> |
 
 ## GoBarber (projeto principal)
 

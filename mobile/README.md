@@ -6,6 +6,12 @@ Mostra a lista de projetos de uma API e deixa adicionar projetos novos.
 - React Native 0.89 (JavaScript), React 19, axios.
 - A API é o exercício `../backend`, na porta 3333.
 
+## Tela
+
+Prints do app rodando no emulador Android, com dados fictícios.
+
+<img src="docs/prints/lista.png" alt="Lista de projetos com o botão de adicionar" height="420">
+
 ## Como rodar
 
 ```sh
