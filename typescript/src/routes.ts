@@ -2,7 +2,7 @@ import { Response, Request } from 'express';
 import createUser from './services/CreateUser.service';
 
 export function helloWorld(request: Request, response: Response) {
-  const user = createUser({
+  createUser({
     name: 'Guilherme',
     email: 'guiherme@mail.com',
     password: '123456',

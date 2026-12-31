@@ -34,7 +34,7 @@ app.use(logRequest);
 app.use('/projects/:id', validateProjectId);
 
 app.get('/projects', (request, response) => {
-  const { title, owner } = request.query;
+  const { title } = request.query;
 
   const results = title
     ? projects.filter(project => project.title?.includes(title))
