@@ -27,5 +27,14 @@
   },
   "dependencies": {
     "express": "^5.3.0"
+  },
+  "resolutions": {
+    "**/babel-plugin-istanbul/test-exclude": "^8.0.0",
+    "**/test-exclude/glob": "^15.0.20",
+    "**/test-exclude/minimatch": "^11.0.31",
+    "**/@jest/reporters/glob": "^15.0.20",
+    "**/jest-config/glob": "^15.0.20",
+    "**/jest-runtime/glob": "^15.0.20",
+    "**/nodemon/minimatch": "^11.0.31"
   }
 }

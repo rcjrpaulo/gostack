@@ -39,5 +39,9 @@
     "branches": 99,
     "functions": 99,
     "lines": 99
+  },
+  "resolutions": {
+    "**/test-exclude/glob": "^15.0.20",
+    "**/test-exclude/minimatch": "^11.0.31"
   }
 }

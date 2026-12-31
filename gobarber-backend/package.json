@@ -69,5 +69,14 @@
     "tsconfig-paths": "^4.2.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.77.0"
+  },
+  "resolutions": {
+    "**/babel-plugin-istanbul/test-exclude": "^8.0.0",
+    "**/test-exclude/glob": "^15.0.20",
+    "**/test-exclude/minimatch": "^11.0.31",
+    "**/@jest/reporters/glob": "^15.0.20",
+    "**/jest-config/glob": "^15.0.20",
+    "**/jest-runtime/glob": "^15.0.20",
+    "**/babel-plugin-module-resolver/glob": "^15.0.20"
   }
 }
