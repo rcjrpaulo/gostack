@@ -1,8 +1,8 @@
 ---
 name: test
-description: Escreve testes para código que já existe, sem mudar o comportamento. Use em pedidos como "aumenta a cobertura", "testa esse arquivo" ou /test.
+description: Writes tests for existing code without changing its behavior. Use for requests such as "increase coverage", "test this file" or /test.
 ---
 
 # /test
 
-Leia por completo `docs/agents/skills/code-tester.md` e siga o procedimento. O texto depois de `/test` é o alvo. Sem alvo, comece pelo ponto menos protegido do relatório de cobertura.
+Read `docs/agents/skills/code-tester.md` in full and follow the procedure. The text after `/test` is the target. Without a target, start with the least protected spot in the coverage report.

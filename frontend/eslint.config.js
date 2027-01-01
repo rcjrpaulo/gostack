@@ -4,7 +4,7 @@ import prettierRecommended from 'eslint-plugin-prettier/recommended';
 import reactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 
-import comuns from '../eslint.regras.cjs';
+import shared from '../eslint.rules.cjs';
 
 export default defineConfig([
   globalIgnores(['dist', 'coverage']),
@@ -22,10 +22,10 @@ export default defineConfig([
       },
     },
     rules: {
-      ...comuns.regrasComuns,
-      ...comuns.regrasDeTela,
+      ...shared.commonRules,
+      ...shared.screenRules,
       'react-hooks/exhaustive-deps': 'error',
     },
   },
-  { files: ['**/*.test.{js,jsx}'], rules: comuns.regrasDeTeste },
+  { files: ['**/*.test.{js,jsx}'], rules: shared.testRules },
 ]);

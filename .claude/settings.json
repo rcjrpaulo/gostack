@@ -10,14 +10,14 @@
       "Bash(yarn test:scripts)",
       "Bash(yarn coverage)",
       "Bash(yarn build)",
-      "Bash(yarn verificar)",
-      "Bash(yarn projetos lint:*)",
-      "Bash(yarn projetos format:check:*)",
-      "Bash(yarn projetos typecheck:*)",
-      "Bash(yarn projetos test:*)",
-      "Bash(yarn projetos coverage:*)",
-      "Bash(yarn projetos build:*)",
-      "Bash(yarn projetos bundle:android:*)"
+      "Bash(yarn check:all)",
+      "Bash(yarn projects lint:*)",
+      "Bash(yarn projects format:check:*)",
+      "Bash(yarn projects typecheck:*)",
+      "Bash(yarn projects test:*)",
+      "Bash(yarn projects coverage:*)",
+      "Bash(yarn projects build:*)",
+      "Bash(yarn projects bundle:android:*)"
     ]
   }
 }

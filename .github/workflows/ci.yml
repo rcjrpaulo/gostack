@@ -1,6 +1,6 @@
 name: CI
 
-# Roda também na master: não há publicação automática, e o selo do README mostra este fluxo.
+# Also runs on master: there is no automatic publishing, and the README badge shows this workflow.
 on:
   pull_request:
   push:
@@ -13,8 +13,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  raiz:
-    name: Ferramentas da raiz
+  root:
+    name: Root tools
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -23,28 +23,28 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          # Node 24: no 22 os testes do gobarber-app travam.
+          # Node 24: on 22 the gobarber-app tests hang.
           node-version-file: .nvmrc
           cache: yarn
           cache-dependency-path: yarn.lock
       - run: yarn install --frozen-lockfile
-      - run: yarn format:check:raiz
+      - run: yarn format:check:root
       - run: yarn test:scripts
 
-  projeto:
-    name: ${{ matrix.projeto }}
+  project:
+    name: ${{ matrix.project }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        # A mesma lista de scripts/projetos.mjs.
-        projeto:
+        # The same list as scripts/projects.mjs.
+        project:
           - backend
           - frontend
           - mobile
           - typescript
-          - primeiro-projeto-react
+          - first-react-project
           - gobarber-backend
           - gobarber-web
           - gobarber-app
@@ -54,22 +54,22 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          # Node 24: no 22 os testes do gobarber-app travam.
+          # Node 24: on 22 the gobarber-app tests hang.
           node-version-file: .nvmrc
           cache: yarn
-          cache-dependency-path: ${{ matrix.projeto }}/yarn.lock
+          cache-dependency-path: ${{ matrix.project }}/yarn.lock
       - run: yarn install --frozen-lockfile
-        working-directory: ${{ matrix.projeto }}
-      # Script que o projeto não tem é pulado (os exercícios em JavaScript não têm typecheck).
-      - run: node scripts/rodar.mjs lint --so=${{ matrix.projeto }}
-      - run: node scripts/rodar.mjs format:check --so=${{ matrix.projeto }}
-      - run: node scripts/rodar.mjs typecheck --so=${{ matrix.projeto }}
-      - run: node scripts/rodar.mjs coverage --so=${{ matrix.projeto }}
-      - name: Build (nos apps, só o pacote JavaScript do Android)
-        run: node scripts/rodar.mjs build bundle:android --so=${{ matrix.projeto }}
+        working-directory: ${{ matrix.project }}
+      # A script the project does not have is skipped (the JavaScript exercises have no typecheck).
+      - run: node scripts/run.mjs lint --only=${{ matrix.project }}
+      - run: node scripts/run.mjs format:check --only=${{ matrix.project }}
+      - run: node scripts/run.mjs typecheck --only=${{ matrix.project }}
+      - run: node scripts/run.mjs coverage --only=${{ matrix.project }}
+      - name: Build (in the apps, only the Android JavaScript bundle)
+        run: node scripts/run.mjs build bundle:android --only=${{ matrix.project }}
 
-  integracao:
-    name: gobarber-backend com bancos de verdade
+  integration:
+    name: gobarber-backend with real databases
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:
@@ -78,7 +78,7 @@ jobs:
     env:
       POSTGRES_HOST: 127.0.0.1
       POSTGRES_USER: postgres
-      # Banco descartável, criado e apagado dentro deste job.
+      # Disposable database, created and deleted within this job.
       POSTGRES_PASS: ci
       MONGO_HOST: 127.0.0.1
       REDIS_HOST: 127.0.0.1
@@ -88,7 +88,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          # Node 24: no 22 os testes do gobarber-app travam.
+          # Node 24: on 22 the gobarber-app tests hang.
           node-version-file: .nvmrc
           cache: yarn
           cache-dependency-path: gobarber-backend/yarn.lock

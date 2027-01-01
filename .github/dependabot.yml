@@ -7,7 +7,7 @@ updates:
       - /frontend
       - /mobile
       - /typescript
-      - /primeiro-projeto-react
+      - /first-react-project
       - /gobarber-backend
       - /gobarber-web
       - /gobarber-app
@@ -15,7 +15,7 @@ updates:
       interval: weekly
     open-pull-requests-limit: 5
     ignore:
-      # Nos apps, estes pacotes sobem juntos, seguindo o guia de upgrade do React Native.
+      # In the apps, these packages are upgraded together, following the React Native upgrade guide.
       - dependency-name: 'react-native'
       - dependency-name: '@react-native/*'
   - package-ecosystem: github-actions

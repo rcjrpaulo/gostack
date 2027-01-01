@@ -1,25 +1,25 @@
-# Guia: revisar uma mudança
+# Guide: reviewing a change
 
-Revise só o que o diff altera. Problema antigo entra apenas quando a mudança depende dele ou o piora.
+Review only what the diff changes. An old problem counts only when the change depends on it or makes it worse.
 
-## Como revisar
+## How to review
 
-1. Leia `AGENTS.md` e os arquivos de `docs/agents/` do que foi tocado.
-2. Leia primeiro os testes: eles dizem o que a mudança promete.
-3. Leia a implementação procurando onde ela descumpre a promessa: entrada vazia, erro, repetição, limite, concorrência.
-4. Confirme cada achado no código. Sem um exemplo concreto do que dá errado, não reporte.
+1. Read `AGENTS.md` and the `docs/agents/` files for what was touched.
+2. Read the tests first: they say what the change promises.
+3. Read the implementation looking for where it breaks that promise: empty input, error, repetition, limits, concurrency.
+4. Confirm each finding in the code. Without a concrete example of what goes wrong, do not report it.
 
 ## Checklist
 
-- **Comportamento:** faz o que diz? O que já funcionava continua funcionando?
-- **Arquitetura:** respeita as camadas e o sentido das dependências de `architecture.md`?
-- **Testes:** falhariam se o código estivesse errado? Cobrem erro e borda? Há teste pulado?
-- **Segurança:** entrada externa validada, saída escapada, nenhum segredo ou dado pessoal exposto?
-- **Legibilidade:** nomes claros, funções com um papel só, nada morto ou duplicado?
+- **Behavior:** does it do what it says? Does what already worked still work?
+- **Architecture:** does it respect the layers and the dependency direction in `architecture.md`?
+- **Tests:** would they fail if the code were wrong? Do they cover errors and edge cases? Is any test skipped?
+- **Security:** is external input validated, output escaped, and no secret or personal data exposed?
+- **Readability:** clear names, single-purpose functions, nothing dead or duplicated?
 
-## Classificação
+## Classification
 
-- **Bloqueante:** bug, regressão, falha de segurança, restrição absoluta violada, lógica nova sem teste.
-- **Sugestão:** melhora a leitura sem mudar comportamento. Não impede a entrega.
+- **Blocker:** bug, regression, security flaw, violated absolute restriction, new logic without a test.
+- **Suggestion:** improves readability without changing behavior. Does not hold up delivery.
 
-Para cada achado: arquivo e linha, o que está errado, em que situação aparece e como corrigir. Não achou nada? "Sem bloqueantes" é uma resposta completa.
+For each finding: file and line, what is wrong, when it happens and how to fix it. Found nothing? "No blockers" is a complete answer.

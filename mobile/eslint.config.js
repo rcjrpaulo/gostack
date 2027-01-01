@@ -2,11 +2,7 @@ const reactNativeConfig = require('@react-native/eslint-config/flat');
 const prettierRecommended = require('eslint-plugin-prettier/recommended');
 const reactHooks = require('eslint-plugin-react-hooks');
 
-const {
-  regrasComuns,
-  regrasDeTela,
-  regrasDeTeste,
-} = require('../eslint.regras.cjs');
+const { commonRules, screenRules, testRules } = require('../eslint.rules.cjs');
 
 module.exports = [
   {
@@ -15,8 +11,8 @@ module.exports = [
   ...reactNativeConfig,
   reactHooks.configs.flat.recommended,
   prettierRecommended,
-  { rules: { ...regrasComuns, ...regrasDeTela } },
-  { files: ['__tests__/**'], rules: regrasDeTeste },
+  { rules: { ...commonRules, ...screenRules } },
+  { files: ['__tests__/**'], rules: testRules },
   {
     files: ['jest.setup.js'],
     languageOptions: {

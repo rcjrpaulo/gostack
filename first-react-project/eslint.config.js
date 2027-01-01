@@ -5,7 +5,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
-import comuns from '../eslint.regras.cjs';
+import shared from '../eslint.rules.cjs';
 
 export default defineConfig([
   globalIgnores(['dist', 'build', 'coverage']),
@@ -22,11 +22,11 @@ export default defineConfig([
       parserOptions: { projectService: true },
     },
     rules: {
-      ...comuns.regrasComuns,
-      ...comuns.regrasDeTela,
+      ...shared.commonRules,
+      ...shared.screenRules,
       'prettier/prettier': 'error',
       'react-hooks/exhaustive-deps': 'error',
-      // onSubmit e onClick aceitam função async: o React ignora o retorno.
+      // onSubmit and onClick accept an async function: React ignores the return value.
       '@typescript-eslint/no-misused-promises': [
         'error',
         { checksVoidReturn: { attributes: false } },
@@ -39,5 +39,5 @@ export default defineConfig([
       ],
     },
   },
-  { files: ['**/*.test.{ts,tsx}'], rules: comuns.regrasDeTesteTipado },
+  { files: ['**/*.test.{ts,tsx}'], rules: shared.typedTestRules },
 ]);

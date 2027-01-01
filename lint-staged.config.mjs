@@ -1,5 +1,5 @@
-import { comandosParaArquivos } from './scripts/projetos.mjs';
+import { commandsForFiles } from './scripts/projects.mjs';
 
 export default {
-  '*': arquivos => comandosParaArquivos(arquivos),
+  '*': files => commandsForFiles(files),
 };

@@ -1,23 +1,23 @@
-# Guia: implementar uma mudança
+# Guide: implementing a change
 
-## Antes de escrever
+## Before writing
 
-1. Há um plano aprovado nesta conversa? Ele define o escopo. Descobriu que uma premissa estava errada? Pare e avise.
-2. Leia o `AGENTS.md` e os arquivos de `docs/agents/` do que será tocado.
-3. Rode os testes antes de mudar qualquer coisa, para conhecer o ponto de partida.
-4. Falta uma informação que muda o comportamento? Pergunte em vez de escolher por conta própria.
+1. Is there an approved plan in this conversation? It defines the scope. Found out that an assumption was wrong? Stop and say so.
+2. Read `AGENTS.md` and the `docs/agents/` files for what will be touched.
+3. Run the tests before changing anything, to know the starting point.
+4. Is a piece of information missing that would change the behavior? Ask instead of choosing on your own.
 
-## Durante
+## While writing
 
-- **Menor mudança que resolve.** Sem renomear, reorganizar ou atualizar dependência de carona. Problema achado no caminho é relatado, não consertado no mesmo commit.
-- Siga a estrutura e os nomes dos arquivos vizinhos.
-- Escreva o teste junto. Em correção de bug, o teste que reproduz o erro vem primeiro e precisa falhar antes do conserto.
-- Teste antigo quebrou? Descubra se quem está errado é o teste ou o código antes de mexer em qualquer um dos dois.
-- Comentário explica o porquê. O nome explica o quê.
+- **Smallest change that solves it.** No renaming, reorganizing or dependency upgrades along the way. A problem found in passing is reported, not fixed in the same commit.
+- Follow the structure and naming of the neighboring files.
+- Write the test alongside the code. For a bug fix, the test that reproduces the error comes first and must fail before the fix.
+- Did an old test break? Find out whether the test or the code is wrong before touching either.
+- Comments explain why. Names explain what.
 
-## Antes de entregar
+## Before delivering
 
-1. Rode os comandos de verificação do `AGENTS.md` (seção "Comandos").
-2. Use a mudança de verdade: abra a tela, chame a rota ou rode o comando. Teste verde não substitui isso.
-3. Revise o próprio diff com `code-review.md` e corrija os bloqueantes.
-4. Relate o que foi feito, o que foi verificado e o que **não** foi.
+1. Run the verification commands in `AGENTS.md` ("Commands" section).
+2. Use the change for real: open the screen, call the route or run the command. A green test does not replace that.
+3. Review your own diff with `code-review.md` and fix the blockers.
+4. Report what was done, what was verified and what was **not**.

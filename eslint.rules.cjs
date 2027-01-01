@@ -1,7 +1,7 @@
-// Regras comuns aos oito projetos. Este arquivo não importa nada de propósito:
-// cada projeto tem as próprias dependências (e a própria versão do ESLint), então
-// aqui só ficam regras do núcleo do ESLint. Plugins ficam no config de cada projeto.
-const limites = {
+// Rules shared by the eight projects. This file imports nothing on purpose:
+// each project has its own dependencies (and its own ESLint version), so only
+// ESLint core rules live here. Plugins live in the config of each project.
+const limits = {
   complexity: ['error', 15],
   'max-depth': ['error', 4],
   'max-lines': [
@@ -15,22 +15,22 @@ const limites = {
 };
 
 module.exports = {
-  // Entram depois das configurações recomendadas e antes do Prettier.
-  regrasComuns: {
+  // They come after the recommended configs and before Prettier.
+  commonRules: {
     'no-var': 'error',
     'prefer-const': 'error',
     eqeqeq: ['error', 'always', { null: 'ignore' }],
     'no-eval': 'error',
     'no-implied-eval': 'error',
     'no-new-func': 'error',
-    ...limites,
+    ...limits,
   },
-  // Só para código que roda no navegador ou no aparelho. Nas APIs o console é o log.
-  regrasDeTela: { 'no-console': 'error' },
-  // Testes descrevem muitos casos seguidos: o tamanho não vale para eles.
-  regrasDeTeste: { 'max-lines': 'off', 'max-lines-per-function': 'off' },
-  // Projetos com typescript-eslint: dublês e corpos de resposta não têm tipo exato nos testes.
-  regrasDeTesteTipado: {
+  // Only for code that runs in the browser or on the device. In the APIs the console is the log.
+  screenRules: { 'no-console': 'error' },
+  // Tests describe many cases in a row: size limits do not apply to them.
+  testRules: { 'max-lines': 'off', 'max-lines-per-function': 'off' },
+  // Projects with typescript-eslint: mocks and response bodies have no exact type in the tests.
+  typedTestRules: {
     'max-lines': 'off',
     'max-lines-per-function': 'off',
     '@typescript-eslint/no-unsafe-argument': 'off',

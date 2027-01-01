@@ -1,21 +1,21 @@
-# Guia: planejar uma mudança
+# Guide: planning a change
 
-O resultado deste guia é um plano curto, que a pessoa responsável aprova antes de existir código. Não escreva implementação aqui.
+The result of this guide is a short plan that the person in charge approves before any code exists. Do not write the implementation here.
 
-## Passos
+## Steps
 
-1. Leia o `AGENTS.md` inteiro e, pela tabela do topo, os arquivos de `docs/agents/` ligados ao pedido.
-2. Localize no código o que o pedido toca: quem chama, quem é chamado, quais testes descrevem o comportamento atual.
-3. Separe o que você **confirmou no código** do que está **supondo**. Suposição que muda o plano vira pergunta.
-4. Procure algo pronto antes de propor algo novo (função, componente, classe, fixture de teste).
+1. Read all of `AGENTS.md` and, using the table at the top, the `docs/agents/` files related to the request.
+2. Locate what the request touches in the code: who calls it, what it calls, which tests describe the current behavior.
+3. Separate what you **confirmed in the code** from what you are **assuming**. An assumption that changes the plan becomes a question.
+4. Look for something that already exists before proposing something new (function, component, class, test fixture).
 
-## Formato do plano
+## Plan format
 
-- **Objetivo:** uma ou duas frases.
-- **Fora do escopo:** o que alguém poderia esperar e não será feito.
-- **Mudanças por camada:** arquivo, o que muda e por quê, na ordem de execução.
-- **Testes:** cenários de sucesso, erro e borda, e em que nível (unidade, integração, ponta a ponta).
-- **Riscos:** contrato público, dados já gravados, publicação, compatibilidade.
-- **Perguntas em aberto:** se houver, o plano ainda não está pronto para ser aprovado.
+- **Goal:** one or two sentences.
+- **Out of scope:** what someone might expect and will not be done.
+- **Changes by layer:** file, what changes and why, in execution order.
+- **Tests:** success, error and edge scenarios, and at which level (unit, integration, end to end).
+- **Risks:** public contract, data already stored, publishing, compatibility.
+- **Open questions:** if there are any, the plan is not ready for approval yet.
 
-O tamanho acompanha a mudança: trocar um texto não precisa de todas as seções. Se o pedido exigir uma estrutura que o projeto ainda não tem, diga isso às claras: é decisão de quem aprova.
+The size follows the change: replacing a text does not need every section. If the request requires a structure the project does not have yet, say so plainly: the approver decides.

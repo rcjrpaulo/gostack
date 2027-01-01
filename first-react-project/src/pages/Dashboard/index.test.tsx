@@ -104,16 +104,16 @@ describe('Dashboard', () => {
     apiGet.mockRejectedValue(new Error('Request failed with status code 404'));
 
     render(<App />);
-    search('nao/existe');
+    search('does-not/exist');
 
     expect(
       await screen.findByText('Erro na busca por esse repositório.'),
     ).toBeInTheDocument();
-    expect(apiGet).toHaveBeenCalledWith('/repos/nao/existe');
+    expect(apiGet).toHaveBeenCalledWith('/repos/does-not/exist');
     expect(screen.getAllByRole('link')).toHaveLength(1);
     expect(
       screen.getByPlaceholderText('Digite o nome do repositório'),
-    ).toHaveValue('nao/existe');
+    ).toHaveValue('does-not/exist');
   });
 
   it('removes the error message after a successful search', async () => {

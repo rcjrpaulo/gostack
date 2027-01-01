@@ -1,12 +1,12 @@
-# Guia: testar código que já existe
+# Guide: testing existing code
 
-O objetivo é proteger comportamento, não aumentar um número. A implementação não muda aqui.
+The goal is to protect behavior, not to raise a number. The implementation does not change here.
 
-1. Leia `docs/agents/testing.md` e o código alvo. Liste os comportamentos: caminho feliz, erros, bordas.
-2. Veja no relatório de cobertura o que nenhum teste executa e, nos testes atuais, o que é executado sem ser verificado.
-3. Comece pelo que mais dói se quebrar: regra de negócio, dinheiro, dados gravados, permissão.
-4. Escreva um cenário por teste, com nome que diga o comportamento e a condição.
-5. Prove que o teste serve: estrague a implementação de propósito, veja falhar, desfaça.
-6. Achou um bug? Não escreva um teste que o oficialize. Relate com a reprodução e combine a correção.
+1. Read `docs/agents/testing.md` and the target code. List the behaviors: happy path, errors, edge cases.
+2. Check the coverage report for what no test runs and, in the current tests, for what runs without being verified.
+3. Start with what hurts most if it breaks: business rules, money, stored data, permissions.
+4. Write one scenario per test, with a name that states the behavior and the condition.
+5. Prove the test is useful: break the implementation on purpose, watch it fail, undo it.
+6. Found a bug? Do not write a test that makes it official. Report it with the reproduction and agree on the fix.
 
-Não use: teste sem verificação, simulação da própria unidade testada, espera por tempo fixo, comentário para excluir da cobertura sem o motivo escrito ao lado.
+Do not use: tests without assertions, mocks of the unit under test, fixed-time waits, or coverage-ignore comments without the reason written next to them.

@@ -1,8 +1,8 @@
 ---
 name: implement
-description: Implementa uma feature, correção ou refatoração seguindo o AGENTS.md, com testes junto do código. Use em pedidos como "implementa isso", "corrige o bug X", /implement ou depois de um plano aprovado.
+description: Implements a feature, fix or refactor following AGENTS.md, with tests alongside the code. Use for requests such as "implement this", "fix bug X", /implement or after an approved plan.
 ---
 
 # /implement
 
-Leia por completo `docs/agents/skills/code-builder.md` e siga o procedimento. O texto depois de `/implement` é o pedido. Se houver plano aprovado na conversa, ele é o escopo.
+Read `docs/agents/skills/code-builder.md` in full and follow the procedure. The text after `/implement` is the request. If the conversation has an approved plan, that plan is the scope.

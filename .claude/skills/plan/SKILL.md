@@ -1,8 +1,8 @@
 ---
 name: plan
-description: Planeja uma feature, correção ou refatoração deste projeto antes de escrever código, e entrega um plano para aprovação. Use em pedidos como "planeja isso", "como você faria X" ou /plan.
+description: Plans a feature, fix or refactor of this project before any code is written, and delivers a plan for approval. Use for requests such as "plan this", "how would you do X" or /plan.
 ---
 
 # /plan
 
-Leia por completo `docs/agents/skills/code-planner.md` e siga o procedimento. O texto depois de `/plan` é o pedido. Termine apresentando o plano e espere a aprovação: não implemente.
+Read `docs/agents/skills/code-planner.md` in full and follow the procedure. The text after `/plan` is the request. Finish by presenting the plan and wait for approval: do not implement.

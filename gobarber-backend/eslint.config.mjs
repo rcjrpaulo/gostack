@@ -2,7 +2,7 @@ import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 import prettierRecommended from 'eslint-plugin-prettier/recommended';
 
-import comuns from '../eslint.regras.cjs';
+import shared from '../eslint.rules.cjs';
 
 export default tseslint.config(
   { ignores: ['node_modules', 'dist', 'coverage', 'tmp', '*.js', '*.mjs'] },
@@ -12,7 +12,7 @@ export default tseslint.config(
   prettierRecommended,
   {
     rules: {
-      ...comuns.regrasComuns,
+      ...shared.commonRules,
       'prettier/prettier': 'error',
       'no-useless-constructor': 'off',
       '@typescript-eslint/no-explicit-any': 'off',
@@ -37,7 +37,7 @@ export default tseslint.config(
     rules: { '@typescript-eslint/naming-convention': 'off' },
   },
   {
-    // O corpo da requisição ainda não é validado (ver README, "Geral"): chega como any.
+    // The request body is not validated yet (see README, "General"): it arrives as any.
     files: ['**/http/controllers/**'],
     rules: {
       '@typescript-eslint/no-unsafe-argument': 'off',
@@ -45,17 +45,17 @@ export default tseslint.config(
     },
   },
   {
-    // Os métodos dos controllers não usam `this`: podem ser passados soltos ao Express.
+    // The controller methods do not use `this`: they can be passed to Express on their own.
     files: ['**/http/routes/**'],
     rules: { '@typescript-eslint/unbound-method': 'off' },
   },
   {
-    // Dublês em memória seguem a interface assíncrona sem precisar esperar nada.
+    // In-memory fakes follow the asynchronous interface without having to await anything.
     files: ['**/fakes/**'],
     rules: { '@typescript-eslint/require-await': 'off' },
   },
   {
     files: ['**/*.spec.ts', '**/*.integration.ts'],
-    rules: comuns.regrasDeTesteTipado,
+    rules: shared.typedTestRules,
   },
 );

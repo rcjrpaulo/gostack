@@ -1,15 +1,15 @@
-## O que muda e por quê
+## What changes and why
 
-<!-- O motivo importa mais do que a lista de arquivos: isso já está no diff. -->
+<!-- The reason matters more than the list of files: the diff already shows that. -->
 
-## Como foi testado
+## How it was tested
 
-<!-- Comandos rodados e resultado. Se a tela muda, coloque um print. -->
+<!-- Commands run and their results. If the UI changes, add a screenshot. -->
 
 ## Checklist
 
-- [ ] Li o `AGENTS.md` e nenhuma restrição absoluta foi violada
-- [ ] Lint e formatação passam
-- [ ] Os testes cobrem o comportamento novo (sucesso, erro e borda) e a cobertura mínima foi mantida
-- [ ] Documentação atualizada (`README.md`, `docs/agents/`) quando a regra ou a estrutura mudou
-- [ ] Nenhum segredo ou dado pessoal no código, nos logs ou nos testes
+- [ ] I read `AGENTS.md` and no absolute restriction was violated
+- [ ] Lint and formatting pass
+- [ ] Tests cover the new behavior (success, error and edge cases) and the coverage threshold is met
+- [ ] Documentation updated (`README.md`, `docs/agents/`) when a rule or the structure changed
+- [ ] No secrets or personal data in the code, logs or tests

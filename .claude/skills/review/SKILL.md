@@ -1,8 +1,8 @@
 ---
 name: review
-description: Revisa um diff, branch ou PR deste projeto contra o AGENTS.md e separa bloqueante de sugestão. Use em pedidos como "revisa isso", "olha esse PR" ou /review.
+description: Reviews a diff, branch or PR of this project against AGENTS.md and separates blockers from suggestions. Use for requests such as "review this", "look at this PR" or /review.
 ---
 
 # /review
 
-Leia por completo `docs/agents/skills/code-review.md` e siga o procedimento. Sem alvo informado, revise as mudanças locais; se não houver, o branch atual contra o principal. Não altere arquivos.
+Read `docs/agents/skills/code-review.md` in full and follow the procedure. Without a target, review the local changes; if there are none, the current branch against the main one. Do not change files.
