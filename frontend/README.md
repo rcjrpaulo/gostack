@@ -1,56 +1,56 @@
 # frontend
 
-Primeiro exercício de React do GoStack: uma página que lista projetos e cria
-projetos novos. Ela conversa com a API do exercício `backend/` desta mesma
-pasta, em `http://localhost:3333`.
+First React exercise of GoStack: a page that lists projects and creates new
+ones. It talks to the API of the `backend/` exercise in this same repository, at
+`http://localhost:3333`.
 
-Feito com React 19 e Vite 8 (JavaScript).
+Made with React 19 and Vite 8 (JavaScript).
 
-## Tela
+## Screen
 
-Prints do projeto rodando localmente, com dados fictícios.
+Screenshot of the project running locally, with fictional data.
 
-<img src="docs/prints/lista.png" alt="Lista de projetos com o botão de adicionar" width="800">
+<img src="docs/screenshots/list.png" alt="List of projects with the add button" width="800">
 
-## Como rodar
+## How to run
 
-Precisa de Node 24 (ou 22.22 em diante) e Yarn 1.
+It needs Node 24 (or 22.22 onwards) and Yarn 1.
 
 ```bash
-yarn            # instala
-yarn dev        # abre em modo de desenvolvimento
-yarn build      # gera a versão final na pasta dist/
-yarn preview    # serve a pasta dist/
-yarn lint       # confere o código com ESLint e Prettier
+yarn            # installs
+yarn dev        # opens in development mode
+yarn build      # generates the final version in the dist/ folder
+yarn preview    # serves the dist/ folder
+yarn lint       # checks the code with ESLint and Prettier
 ```
 
-Para a lista aparecer, a API do `backend/` precisa estar no ar na porta 3333.
+For the list to show up, the API in `backend/` has to be running on port 3333.
 
-## Regras de negócio
+## Business rules
 
-| Regra | Onde está no código |
+| Rule | Where it is in the code |
 | --- | --- |
-| Ao abrir, a página busca os projetos na API (`GET /projects`) e mostra o título de cada um. | `src/App.jsx` (`loadProjects`) |
-| O botão "Adicionar Projeto" cria um projeto na API (`POST /projects`) com o título `Project <hora atual em milissegundos>` e o dono `Guilherme Peixoto`. | `src/App.jsx` (`handleAddProject`) |
-| O projeto criado entra no fim da lista, com os dados que a API devolveu, sem buscar a lista de novo. | `src/App.jsx` (`handleAddProject`) |
-| A página tem dois cabeçalhos: "Homepage", com um menu de três itens, e "Projects", sem menu. | `src/App.jsx` |
-| O cabeçalho mostra o título e, embaixo dele, o que for colocado dentro dele. | `src/components/Header.jsx` |
-| A API fica em `http://localhost:3333`. | `src/services/api.js` |
+| On opening, the page fetches the projects from the API (`GET /projects`) and shows the title of each one. | `src/App.jsx` (`loadProjects`) |
+| The "Adicionar Projeto" button creates a project on the API (`POST /projects`) with the title `Project <current time in milliseconds>` and the owner `Guilherme Peixoto`. | `src/App.jsx` (`handleAddProject`) |
+| The created project goes to the end of the list, with the data the API returned, without fetching the list again. | `src/App.jsx` (`handleAddProject`) |
+| The page has two headers: "Homepage", with a three-item menu, and "Projects", without a menu. | `src/App.jsx` |
+| The header shows the title and, below it, whatever is placed inside it. | `src/components/Header.jsx` |
+| The API is at `http://localhost:3333`. | `src/services/api.js` |
 
-## Testes e cobertura
+## Tests and coverage
 
 ```bash
-yarn test         # roda os testes uma vez, com cobertura
-yarn coverage     # o mesmo que yarn test
-yarn test:watch   # fica rodando enquanto você mexe no código
+yarn test         # runs the tests once, with coverage
+yarn coverage     # same as yarn test
+yarn test:watch   # keeps running while you change the code
 ```
 
-Os testes usam Vitest, jsdom e Testing Library, com a API trocada por um dublê.
-A cobertura mínima é de 99% em linhas, funções, desvios e comandos: abaixo
-disso o `yarn test` falha (limites em `vite.config.js`). O relatório completo
-fica em `coverage/index.html`.
+The tests use Vitest, jsdom and Testing Library, with the API replaced by a mock.
+The minimum coverage is 99% in lines, functions, branches and statements: below
+that, `yarn test` fails (thresholds in `vite.config.js`). The full report is in
+`coverage/index.html`.
 
-Ficam fora da conta da cobertura, por não serem código do app:
+Left out of the coverage, because they are not app code:
 
-- `src/setupTests.js`: preparação dos testes.
-- `src/**/*.test.{js,jsx}`: os próprios testes.
+- `src/setupTests.js`: test setup.
+- `src/**/*.test.{js,jsx}`: the tests themselves.

@@ -2,91 +2,94 @@
 
 [![CI](https://github.com/rcjrpaulo/gostack/actions/workflows/ci.yml/badge.svg)](https://github.com/rcjrpaulo/gostack/actions/workflows/ci.yml)
 
-Projetos do bootcamp GoStack, da Rocketseat: feitos em 2020 e atualizados em dezembro de 2026. São **projetos de estudo**.
-O principal é o **GoBarber**, um sistema de agendamento de barbearia completo: API, site do barbeiro e app do cliente.
+Projects from Rocketseat's GoStack bootcamp: built in 2020 and upgraded in December 2026. They are **study projects**.
+The main one is **GoBarber**, a complete barbershop booking system: API, the barber's site and the client's app.
 
-## Telas
+The code, comments and docs are in English. The text the user sees on the screens is in Portuguese.
 
-Prints dos projetos rodando na minha máquina, com dados fictícios. Há mais no README de cada pasta.
+## Screens
 
-<a href="gobarber-web"><img src="gobarber-web/docs/prints/agenda.png" alt="GoBarber: horários marcados no dia, com o calendário" width="800"></a>
+Screenshots of the projects running on my machine, with fictional data. There are more in the README of each folder.
+
+<a href="gobarber-web"><img src="gobarber-web/docs/screenshots/schedule.png" alt="GoBarber: appointments of the day, with the calendar" width="800"></a>
 
 | GoBarber web: login | GitHub Explorer |
 | --- | --- |
-| <a href="gobarber-web"><img src="gobarber-web/docs/prints/login.png" alt="GoBarber: tela de login" height="300"></a> | <a href="primeiro-projeto-react"><img src="primeiro-projeto-react/docs/prints/busca.png" alt="GitHub Explorer: busca de repositórios" height="300"></a> |
+| <a href="gobarber-web"><img src="gobarber-web/docs/screenshots/login.png" alt="GoBarber: login screen" height="300"></a> | <a href="first-react-project"><img src="first-react-project/docs/screenshots/search.png" alt="GitHub Explorer: repository search" height="300"></a> |
 
-| GoBarber app: login | Cabeleireiros | Agendamento | App de exercício |
+| GoBarber app: login | Hairdressers | Booking | Exercise app |
 | --- | --- | --- | --- |
-| <a href="gobarber-app"><img src="gobarber-app/docs/prints/login.png" alt="App GoBarber: login" height="420"></a> | <a href="gobarber-app"><img src="gobarber-app/docs/prints/painel.png" alt="App GoBarber: lista de cabeleireiros" height="420"></a> | <a href="gobarber-app"><img src="gobarber-app/docs/prints/agendar.png" alt="App GoBarber: escolha do horário" height="420"></a> | <a href="mobile"><img src="mobile/docs/prints/lista.png" alt="App de exercício: lista de projetos" height="420"></a> |
+| <a href="gobarber-app"><img src="gobarber-app/docs/screenshots/login.png" alt="GoBarber app: login" height="420"></a> | <a href="gobarber-app"><img src="gobarber-app/docs/screenshots/dashboard.png" alt="GoBarber app: list of hairdressers" height="420"></a> | <a href="gobarber-app"><img src="gobarber-app/docs/screenshots/book.png" alt="GoBarber app: choosing the hour" height="420"></a> | <a href="mobile"><img src="mobile/docs/screenshots/list.png" alt="Exercise app: list of projects" height="420"></a> |
 
-## GoBarber (projeto principal)
+## GoBarber (main project)
 
-| Pasta | O que é | Stack |
+| Folder | What it is | Stack |
 | --- | --- | --- |
-| [`gobarber-backend`](gobarber-backend) | API de agendamento | Node 24, TypeScript, Express 5, TypeORM, Postgres, MongoDB, Redis |
-| [`gobarber-web`](gobarber-web) | Site usado pelo barbeiro | React 19, TypeScript, Vite 8, styled-components |
-| [`gobarber-app`](gobarber-app) | App usado pelo cliente | React Native 0.89, TypeScript, React Navigation 7 |
+| [`gobarber-backend`](gobarber-backend) | Booking API | Node 24, TypeScript, Express 5, TypeORM, Postgres, MongoDB, Redis |
+| [`gobarber-web`](gobarber-web) | Site used by the barber | React 19, TypeScript, Vite 8, styled-components |
+| [`gobarber-app`](gobarber-app) | App used by the client | React Native 0.89, TypeScript, React Navigation 7 |
 
-O que vale a pena olhar:
+What is worth looking at:
 
-- **Regras isoladas na API.** Cada caso de uso é uma classe que só conhece interfaces
-  ([`CreateAppointmentService`](gobarber-backend/src/modules/appointments/services/CreateAppointmentService.ts)). Os testes
-  de unidade usam repositórios em memória, e um teste à parte usa Postgres, MongoDB e Redis de verdade.
-- **Telas separadas da busca de dados.** Hooks pequenos fazem os pedidos e aplicam as regras
+- **Isolated rules in the API.** Each use case is a class that only knows interfaces
+  ([`CreateAppointmentService`](gobarber-backend/src/modules/appointments/services/CreateAppointmentService.ts)). The
+  unit tests use in-memory repositories, and a separate test uses real Postgres, MongoDB and Redis.
+- **Screens separated from data fetching.** Small hooks make the requests and apply the rules
   ([`useDayAppointments`](gobarber-web/src/pages/Dashboard/useDayAppointments.ts),
-  [`useDayAvailability`](gobarber-app/src/pages/CreateAppointment/useDayAvailability.ts)) e descartam a resposta que chega
-  fora de ordem.
-- **Testes pelo que a pessoa vê.** O site e o app são abertos inteiros no teste, com só a API trocada.
-- **Regras de negócio escritas.** O README de cada projeto lista as regras e o arquivo onde cada uma está, inclusive as
-  limitações conhecidas.
+  [`useDayAvailability`](gobarber-app/src/pages/CreateAppointment/useDayAvailability.ts)) and discard an answer that
+  arrives out of order.
+- **Tests based on what the person sees.** The site and the app are opened whole in the test, with only the API replaced.
+- **Written business rules.** The README of each project lists the rules and the file where each one lives, including the
+  known limitations.
 
-## Exercícios
+## Exercises
 
-Pequenos de propósito: são as primeiras aulas.
+Small on purpose: they are the first classes.
 
-| Pasta | O que é |
+| Folder | What it is |
 | --- | --- |
-| [`backend`](backend) | API de projetos em Express |
-| [`frontend`](frontend) | Página React que lista e cria projetos |
-| [`mobile`](mobile) | App React Native que lista e cria projetos |
-| [`typescript`](typescript) | Introdução ao TypeScript com Express |
-| [`primeiro-projeto-react`](primeiro-projeto-react) | Busca de repositórios do GitHub em React |
+| [`backend`](backend) | Projects API in Express |
+| [`frontend`](frontend) | React page that lists and creates projects |
+| [`mobile`](mobile) | React Native app that lists and creates projects |
+| [`typescript`](typescript) | Introduction to TypeScript with Express |
+| [`first-react-project`](first-react-project) | GitHub repository search in React |
 
-## Como rodar
+## How to run
 
-Precisa de Node 24 e Yarn 1. Para o GoBarber, também do Docker.
-O `nvm` separa os programas globais por versão do Node: se `yarn` não for encontrado no Node 24, rode `corepack enable`
-(ou `npm install -g yarn`). Os hooks de commit e push também usam o Yarn.
+It needs Node 24 and Yarn 1. For GoBarber, Docker as well.
+`nvm` keeps global programs separate per Node version: if `yarn` is not found in Node 24, run `corepack enable`
+(or `npm install -g yarn`). The commit and push hooks use Yarn too.
 
 ```bash
-yarn && yarn instalar              # ferramentas da raiz e dependências dos oito projetos
+yarn && yarn install:all           # root tools and dependencies of the eight projects
 
 cd gobarber-backend
-cp .env.example .env               # preencha APP_SECRET e POSTGRES_PASS
-docker compose up -d --wait        # Postgres, MongoDB e Redis
+cp .env.example .env               # fill in APP_SECRET and POSTGRES_PASS
+docker compose up -d --wait        # Postgres, MongoDB and Redis
 yarn migration:run && yarn dev:server
 
-cd ../gobarber-web                 # em outro terminal
+cd ../gobarber-web                 # in another terminal
 yarn dev
 ```
 
-Para um projeto só, entre na pasta, rode `yarn` e siga o README dela.
+For a single project, go into its folder, run `yarn` and follow its README.
 
-## Desenvolvimento
+## Development
 
 ```bash
-yarn lint             # ESLint nos oito projetos (yarn lint:fix corrige)
-yarn format:check     # Prettier (yarn format corrige)
-yarn typecheck        # projetos em TypeScript
-yarn test             # falha se a cobertura ficar abaixo de 99%
-yarn build            # build das APIs e dos sites; nos apps, o pacote JavaScript do Android
-yarn verificar        # tudo isso de uma vez
+yarn lint             # ESLint on the eight projects (yarn lint:fix fixes)
+yarn format:check     # Prettier (yarn format fixes)
+yarn typecheck        # TypeScript projects
+yarn test             # fails if coverage drops below 99%
+yarn build            # builds the APIs and the sites; in the apps, the Android JavaScript bundle
+yarn check:all        # all of that at once
 
-yarn projetos test --so=gobarber-web,gobarber-app    # só alguns projetos
+yarn projects test --only=gobarber-web,gobarber-app    # only some projects
 ```
 
-O `yarn` da raiz liga os hooks: formatação e lint no commit, mensagem em Conventional Commits, lint e cobertura no push.
+Running `yarn` at the root turns the hooks on: formatting and lint on commit, Conventional Commits messages, lint and
+coverage on push.
 
-Cada projeto tem as próprias dependências, sem workspaces, para que atualizar um site não mexa nos apps. As outras decisões
-estão em [`docs/agents/architecture.md`](docs/agents/architecture.md), e as regras para contribuir, com ou sem um agente de
-IA, em [`AGENTS.md`](AGENTS.md).
+Each project has its own dependencies, with no workspaces, so that upgrading a site does not touch the apps. The other
+decisions are in [`docs/agents/architecture.md`](docs/agents/architecture.md), and the rules for contributing, with or
+without an AI agent, in [`AGENTS.md`](AGENTS.md).

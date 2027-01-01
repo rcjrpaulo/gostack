@@ -1,55 +1,55 @@
 # mobile
 
-App de estudo do bootcamp GoStack (primeiros conceitos de React Native).
-Mostra a lista de projetos de uma API e deixa adicionar projetos novos.
+Study app from the GoStack bootcamp (first concepts of React Native).
+It shows the list of projects of an API and lets you add new ones.
 
 - React Native 0.89 (JavaScript), React 19, axios.
-- A API é o exercício `../backend`, na porta 3333.
+- The API is the `../backend` exercise, on port 3333.
 
-## Tela
+## Screen
 
-Prints do app rodando no emulador Android, com dados fictícios.
+Screenshot of the app running on the Android emulator, with fictional data.
 
-<img src="docs/prints/lista.png" alt="Lista de projetos com o botão de adicionar" height="420">
+<img src="docs/screenshots/list.png" alt="List of projects with the add button" height="420">
 
-## Como rodar
+## How to run
 
 ```sh
-yarn                 # instala as dependências
-yarn start           # sobe o Metro
-yarn android         # abre no emulador ou aparelho Android
-yarn ios             # abre no simulador iOS (antes: instalar os pods na pasta ios)
+yarn                 # installs the dependencies
+yarn start           # starts Metro
+yarn android         # opens on the Android emulator or device
+yarn ios             # opens on the iOS simulator (first: install the pods in the ios folder)
 ```
 
-O endereço da API está fixo em `src/services/api.js` (`http://localhost:3333`).
-No emulador Android, rode `adb reverse tcp:3333 tcp:3333` para o `localhost` do app chegar na API do computador.
+The API address is hardcoded in `src/services/api.js` (`http://localhost:3333`).
+On the Android emulator, run `adb reverse tcp:3333 tcp:3333` so the app's `localhost` reaches the API on the computer.
 
-## Regras de negócio
+## Business rules
 
-Todo o código do app está em `src/index.js` (tela) e `src/services/api.js` (API).
+All the code of the app is in `src/index.js` (screen) and `src/services/api.js` (API).
 
-1. **Listar projetos.** Ao abrir, o app busca `GET /projects` e mostra o título de cada projeto, na ordem que a API devolve (`loadProjects`, chamado no `useEffect`).
-2. **Adicionar projeto.** O botão "Adicionar Opacity" envia `POST /projects` com o título `Novo Project <hora atual em milissegundos>` e o dono `Guilherme Peixoto` (`handleAddProjects`).
-3. **Projeto novo vai para o fim da lista.** O app mostra o projeto que a API devolveu, sem buscar a lista de novo (`setProjects` em `handleAddProjects`).
-4. **Vários toques seguidos.** Cada toque cria um projeto e todos aparecem na lista, mesmo que as respostas cheguem depois (`setProjects(state => [...state, ...])`).
-5. **Sem tratamento de erro.** Se a API estiver fora do ar, a lista fica vazia e o botão não adiciona nada. O app não mostra aviso.
+1. **List projects.** On opening, the app fetches `GET /projects` and shows the title of each project, in the order the API returns them (`loadProjects`, called in the `useEffect`).
+2. **Add a project.** The "Adicionar Opacity" button sends `POST /projects` with the title `Novo Project <current time in milliseconds>` and the owner `Guilherme Peixoto` (`handleAddProjects`).
+3. **A new project goes to the end of the list.** The app shows the project the API returned, without fetching the list again (`setProjects` in `handleAddProjects`).
+4. **Several taps in a row.** Each tap creates a project and all of them show up in the list, even if the answers arrive later (`setProjects(state => [...state, ...])`).
+5. **No error handling.** If the API is down, the list stays empty and the button adds nothing. The app shows no warning.
 
-## Testes
+## Tests
 
 ```sh
-yarn test    # roda os testes e mede a cobertura
+yarn test    # runs the tests and measures the coverage
 yarn lint            # ESLint + Prettier
-yarn bundle:android  # prova que o Metro resolve todos os módulos (não gera APK)
+yarn bundle:android  # proves that Metro resolves every module (does not generate an APK)
 ```
 
-`yarn test` falha se a cobertura de `src/` ficar abaixo de 99% em linhas, funções, ramos ou comandos (`coverageThreshold` em `jest.config.js`).
+`yarn test` fails if the coverage of `src/` drops below 99% in lines, functions, branches or statements (`coverageThreshold` in `jest.config.js`).
 
-Os testes ficam em `__tests__/App-test.js`. Eles abrem a tela de verdade com `@testing-library/react-native` e trocam só as chamadas `get` e `post` da API por respostas de mentira.
+The tests are in `__tests__/App-test.js`. They open the real screen with `@testing-library/react-native` and only replace the API's `get` and `post` calls with fake answers.
 
-Fora da cobertura, por não serem lógica do app:
+Left out of the coverage, because they are not app logic:
 
-| Arquivo | Motivo |
+| File | Reason |
 | --- | --- |
-| `index.js` | Só registra o app no React Native. |
-| `babel.config.js`, `metro.config.js`, `jest.config.js`, `jest.setup.js`, `jest.setupAfterEnv.js`, `eslint.config.js` | Configuração. |
-| `android/`, `ios/` | Projetos nativos gerados pelo template. |
+| `index.js` | Only registers the app in React Native. |
+| `babel.config.js`, `metro.config.js`, `jest.config.js`, `jest.setup.js`, `jest.setupAfterEnv.js`, `eslint.config.js` | Configuration. |
+| `android/`, `ios/` | Native projects generated by the template. |

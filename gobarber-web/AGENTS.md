@@ -1,39 +1,40 @@
 # gobarber-web
 
-Site do barbeiro em React 19 e Vite. Regras gerais em [`../AGENTS.md`](../AGENTS.md); regras de negócio, com o arquivo de
-cada uma, no [`README.md`](README.md).
+The barber's site in React 19 and Vite. General rules in [`../AGENTS.md`](../AGENTS.md); business rules, with the file of
+each one, in the [`README.md`](README.md).
 
-## Pastas
+## Folders
 
 ```
-src/pages/<Pagina>/     index.tsx monta a tela; styles.ts; hooks e componentes que só ela usa ficam ao lado
-src/components/         componentes usados por mais de uma página (Button, Input, Tooltip, ToastContainer)
-src/hooks/              contextos do site inteiro: sessão (auth) e avisos (toast)
-src/routes/             páginas abertas e fechadas (Route.tsx decide o redirecionamento)
-src/services/api.ts     único axios; __mocks__/api.ts é o dublê dos testes
-src/utils/              funções puras
+src/pages/<Page>/       index.tsx builds the screen; styles.ts; hooks and components only it uses sit next to it
+src/components/         components used by more than one page (Button, Input, Tooltip, ToastContainer)
+src/hooks/              contexts of the whole site: session (auth) and toasts (toast)
+src/routes/             open and closed pages (Route.tsx decides the redirect)
+src/services/api.ts     the only axios; __mocks__/api.ts is the mock for the tests
+src/utils/              pure functions
 ```
 
-A página importa componentes, hooks e serviços. O contrário não acontece.
+A page imports components, hooks and services. The opposite does not happen.
 
-## O exemplo a seguir: `pages/Dashboard`
+## The example to follow: `pages/Dashboard`
 
-- `useDayAppointments.ts` e `useUnavailableDays.ts` buscam os dados e aplicam a regra (manhã, tarde, próximo horário,
-  dias bloqueados).
-- `AppointmentsCalendar.tsx`, `AppointmentsSection.tsx` e `DashboardHeader.tsx` desenham.
-- `index.tsx` só guarda o dia escolhido e junta as partes.
+- `useDayAppointments.ts` and `useUnavailableDays.ts` fetch the data and apply the rules (morning, afternoon, next
+  appointment, blocked days).
+- `AppointmentsCalendar.tsx`, `AppointmentsSection.tsx` and `DashboardHeader.tsx` draw.
+- `index.tsx` only keeps the chosen day and puts the parts together.
 
-## Regras deste projeto
+## Rules of this project
 
-- Efeito que busca dados e pode se repetir usa a variável `ignore` na limpeza, como em `useDayAppointments.ts`. Sem ela,
-  a resposta atrasada de um dia cobre a do dia atual.
-- O que dá para calcular a partir do estado não vira estado.
-- Formulário: Unform, schema do Yup e `getValidationErrors`. O erro aparece no campo e nada é enviado.
-- Função em contexto é declarada como propriedade (`signOut: () => void`), porque é usada solta depois do `useAuth()`.
-- Propriedade só de estilo no styled-components leva `$` (`$isErrored`), para não ir parar no HTML.
-- `src/@types/unform-web.d.ts` corrige os tipos do Unform com o React 19. Leia o fim do README antes de mexer.
+- An effect that fetches data and can run again uses the `ignore` variable in the cleanup, as in `useDayAppointments.ts`.
+  Without it, the late answer of one day overwrites that of the current one.
+- What can be computed from the state does not become state.
+- Form: Unform, a Yup schema and `getValidationErrors`. The error shows up on the field and nothing is sent.
+- A function in a context is declared as a property (`signOut: () => void`), because it is used on its own after
+  `useAuth()`.
+- A style-only property in styled-components takes a `$` (`$isErrored`), so it does not end up in the HTML.
+- `src/@types/unform-web.d.ts` fixes the Unform types for React 19. Read the end of the README before touching it.
 
-## Testes
+## Tests
 
-`*.test.tsx` ao lado do código. O padrão é abrir o site inteiro em um endereço com `renderApp('/dashboard')`
-(`testUtils.tsx`), com `vi.mock('../../services/api')`, e verificar o que a pessoa vê.
+`*.test.tsx` next to the code. The pattern is to open the whole site at an address with `renderApp('/dashboard')`
+(`testUtils.tsx`), with `vi.mock('../../services/api')`, and check what the person sees.

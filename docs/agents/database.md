@@ -1,41 +1,41 @@
-# Dados do gobarber-backend
+# gobarber-backend data
 
 ## Postgres (TypeORM)
 
-| Tabela | O que guarda | Atenção |
+| Table | What it stores | Watch out for |
 | --- | --- | --- |
-| `users` | Conta de cliente e de barbeiro (não há distinção) | `email` é único no banco |
-| `appointments` | `provider_id`, `user_id` e `date` com fuso | Não há índice único de prestador e hora: pedidos simultâneos ocupam o mesmo horário |
-| `user_tokens` | Token de recuperação de senha | Vale 2 horas a partir de `created_at` |
+| `users` | Account of both clients and barbers (there is no distinction) | `email` is unique in the database |
+| `appointments` | `provider_id`, `user_id` and `date` with time zone | Unique index `AppointmentProviderDate` on provider and hour: of two simultaneous requests, only one gets the hour |
+| `user_tokens` | Password recovery token | Valid for 2 hours from `created_at` |
 
-- Conexão em `src/shared/infra/typeorm/dataSource.ts`. A sessão do banco usa o fuso da API, porque `created_at` e
-  `updated_at` não guardam fuso.
-- Entidade nova entra na lista `entities` da conexão; não há busca por pasta.
-- `synchronize` fica desligado: o banco só muda por migration.
+- Connection in `src/shared/infra/typeorm/dataSource.ts`. The database session uses the API's time zone, because
+  `created_at` and `updated_at` do not store one.
+- A new entity goes into the `entities` list of the connection; there is no lookup by folder.
+- `synchronize` stays off: the database only changes through migrations.
 
-### Migration nova
+### New migration
 
 ```bash
-yarn typeorm migration:create src/shared/infra/typeorm/migrations/NomeDaMudanca
+yarn typeorm migration:create src/shared/infra/typeorm/migrations/NameOfTheChange
 yarn migration:run
-yarn migration:revert     # confira que o down funciona
-yarn test:integration     # aplica todas em um banco de teste
+yarn migration:revert     # check that the down works
+yarn test:integration     # applies all of them to a test database
 ```
 
-Migration que já está na `master` não é editada.
+A migration that is already on `master` is not edited.
 
 ## MongoDB
 
-Coleção `notifications`: texto, destinatário e `read`. Só o `CreateAppointmentService` grava, e ainda não há rota de
-leitura. Conexão em `mongoDataSource.ts`.
+`notifications` collection: text, recipient and `read`. Only `CreateAppointmentService` writes to it, and there is no route
+to read it yet. Connection in `mongoDataSource.ts`.
 
 ## Redis
 
-| Chave | Conteúdo | Quem limpa |
+| Key | Content | Who clears it |
 | --- | --- | --- |
-| `providers-list:<usuário>` | Prestadores, sem o próprio usuário | `CreateUserService` (todas) |
-| `provider-appointments:<prestador>:<ano-mês-dia>` | Agenda do dia | `CreateAppointmentService` (aquele dia) |
-| `ratelimit:*` | Limite de 5 requisições por segundo por IP | Expira sozinha |
+| `providers-list:<user>` | Providers, without the user itself | `CreateUserService` (all of them) |
+| `provider-appointments:<provider>:<year-month-day>` | Schedule of the day | `CreateAppointmentService` (that day) |
+| `ratelimit:*` | Limit of 5 requests per second per IP | Expires by itself |
 
-As duas primeiras não expiram, e a troca de nome ou foto no perfil não limpa nenhuma delas (limitação conhecida). O dia e o mês vão sem zero à esquerda (`2027-1-4`) nos dois lados; se um mudar, a agenda
-fica velha.
+The first two do not expire, and changing the name or photo in the profile clears neither of them (known limitation). The
+day and the month have no leading zero (`2027-1-4`) on both sides; if one changes, the schedule goes stale.

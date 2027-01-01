@@ -1,66 +1,68 @@
-# Arquitetura
+# Architecture
 
-A arquitetura de cada `gobarber-*` está no `AGENTS.md` da pasta. Aqui fica o que é comum e o que é dos exercícios.
+The architecture of each `gobarber-*` is in the `AGENTS.md` of its folder. This file has what is shared and what belongs to
+the exercises.
 
-## Como os projetos conversam
+## How the projects talk to each other
 
 ```
-gobarber-web (barbeiro) ─┐
-                         ├─ HTTP, porta 3333 ─> gobarber-backend ─> Postgres, MongoDB, Redis
-gobarber-app (cliente)  ─┘
+gobarber-web (barber)  ─┐
+                        ├─ HTTP, port 3333 ─> gobarber-backend ─> Postgres, MongoDB, Redis
+gobarber-app (client)  ─┘
 
-frontend, mobile ─ HTTP, porta 3333 ─> backend (dados só em memória)
-primeiro-projeto-react ─> API pública do GitHub
-typescript: sozinho
+frontend, mobile ─ HTTP, port 3333 ─> backend (data in memory only)
+first-react-project ─> public GitHub API
+typescript: on its own
 ```
 
-Nenhum projeto importa código de outro. O que une os três do GoBarber é o contrato da API, descrito no README do
-`gobarber-backend`. `backend`, `gobarber-backend` e `typescript` usam a mesma porta: suba um por vez ou troque com `PORT`.
+No project imports code from another. What ties the three GoBarber projects together is the API contract, described in the
+README of `gobarber-backend`. `backend`, `gobarber-backend` and `typescript` use the same port: start one at a time or
+change it with `PORT`.
 
-## Onde colocar código novo
+## Where to put new code
 
-| Preciso de | Vai em | Exemplo |
+| I need | It goes in | Example |
 | --- | --- | --- |
-| Regra de negócio da API | `gobarber-backend/src/modules/<assunto>/services/` | `CreateAppointmentService.ts` |
-| Serviço externo na API | `gobarber-backend/src/shared/container/providers/` | `MailProvider/` com Ethereal e SES |
-| Busca de dados e regra de uma tela só | hook ao lado da tela | `gobarber-web/src/pages/Dashboard/useDayAppointments.ts` |
-| Busca usada por duas telas | `src/hooks/` | `gobarber-app/src/hooks/providers.ts` |
-| Moldura visual repetida | `src/components/` | `gobarber-app/src/components/AuthLayout/` |
-| Regra comum de lint | `eslint.regras.cjs`, só regra do núcleo do ESLint | `max-lines-per-function` |
-| Regra que depende de plugin | `eslint.config.*` do projeto | `naming-convention` no `gobarber-backend` |
+| An API business rule | `gobarber-backend/src/modules/<subject>/services/` | `CreateAppointmentService.ts` |
+| An external service in the API | `gobarber-backend/src/shared/container/providers/` | `MailProvider/` with Ethereal and SES |
+| Data fetching and a rule of a single screen | a hook next to the screen | `gobarber-web/src/pages/Dashboard/useDayAppointments.ts` |
+| Fetching used by two screens | `src/hooks/` | `gobarber-app/src/hooks/providers.ts` |
+| A repeated visual frame | `src/components/` | `gobarber-app/src/components/AuthLayout/` |
+| A shared lint rule | `eslint.rules.cjs`, ESLint core rules only | `max-lines-per-function` |
+| A rule that depends on a plugin | `eslint.config.*` of the project | `naming-convention` in `gobarber-backend` |
 
-## Exercícios
+## Exercises
 
-São exemplos de aula e ficam do tamanho que têm. Não crie camadas neles.
+They are class examples and stay the size they are. Do not create layers in them.
 
-- `backend`: `src/app.js` tem tudo (rotas, filtro, validação do id); `src/index.js` só sobe o servidor, para o teste
-  importar o `app` sem abrir porta.
-- `typescript`: a mesma divisão, com uma rota e uma função tipada.
-- `frontend` e `mobile`: uma tela que lista e cria projetos do `backend`.
-- `primeiro-projeto-react`: duas páginas (`Dashboard` e `Repository`) e um cliente da API do GitHub.
+- `backend`: `src/app.js` has everything (routes, filter, id validation); `src/index.js` only starts the server, so the
+  test can import `app` without opening a port.
+- `typescript`: the same split, with one route and one typed function.
+- `frontend` and `mobile`: one screen that lists and creates projects of `backend`.
+- `first-react-project`: two pages (`Dashboard` and `Repository`) and a GitHub API client.
 
-## Decisões
+## Decisions
 
-- **Sem workspaces.** Os apps React Native e os sites usam versões diferentes de React, ESLint e Jest. Com instalações
-  separadas, atualizar um não mexe no outro. O custo são nove `yarn.lock`.
-- **Regras de lint sem dependência.** `eslint.regras.cjs` não importa nada, por isso funciona com o ESLint 9 dos apps e o
-  10 dos demais.
-- **Injeção de dependência só no `gobarber-backend`.** Lá ela existe para os testes usarem repositórios em memória. Nos
-  sites e apps, hooks e o dublê de `services/api` já resolvem.
-- **`ignore` nos efeitos, sem biblioteca de cache.** Resolve a resposta fora de ordem, que era o problema real daqui.
+- **No workspaces.** The React Native apps and the sites use different versions of React, ESLint and Jest. With separate
+  installs, upgrading one does not touch the other. The cost is nine `yarn.lock` files.
+- **Lint rules with no dependency.** `eslint.rules.cjs` imports nothing, which is why it works with the ESLint 9 of the
+  apps and the 10 of the others.
+- **Dependency injection only in `gobarber-backend`.** It exists there so the tests can use in-memory repositories. In the
+  sites and apps, hooks and the `services/api` mock already do the job.
+- **`ignore` in the effects, with no cache library.** It solves the out-of-order answer, which was the real problem here.
 
-## Referências
+## References
 
 - React: [You Might Not Need an Effect](https://react.dev/learn/you-might-not-need-an-effect),
-  [Reusing Logic with Custom Hooks](https://react.dev/learn/reusing-logic-with-custom-hooks) e
+  [Reusing Logic with Custom Hooks](https://react.dev/learn/reusing-logic-with-custom-hooks) and
   [eslint-plugin-react-hooks](https://react.dev/reference/eslint-plugin-react-hooks)
 - React Native: [Testing](https://reactnative.dev/docs/testing-overview)
-- Testing Library: [prioridade das buscas](https://testing-library.com/docs/queries/about)
-- typescript-eslint: [configurações prontas](https://typescript-eslint.io/users/configs) e
-  [lint com tipos](https://typescript-eslint.io/getting-started/typed-linting)
-- Express: [migração para o 5](https://expressjs.com/en/guide/migrating-5.html),
-  [segurança](https://expressjs.com/en/security) e
-  [desempenho em produção](https://expressjs.com/en/advanced/best-practice-performance.html)
-- TypeORM: [por que migrations](https://typeorm.io/docs/migrations/why) e
-  [opções da conexão](https://typeorm.io/docs/data-source/data-source-options)
-- Vite: [variáveis de ambiente](https://vite.dev/guide/env-and-mode). Vitest: [cobertura](https://vitest.dev/guide/coverage)
+- Testing Library: [query priority](https://testing-library.com/docs/queries/about)
+- typescript-eslint: [shared configs](https://typescript-eslint.io/users/configs) and
+  [typed linting](https://typescript-eslint.io/getting-started/typed-linting)
+- Express: [migrating to 5](https://expressjs.com/en/guide/migrating-5.html),
+  [security](https://expressjs.com/en/security) and
+  [performance in production](https://expressjs.com/en/advanced/best-practice-performance.html)
+- TypeORM: [why migrations](https://typeorm.io/docs/migrations/why) and
+  [data source options](https://typeorm.io/docs/data-source/data-source-options)
+- Vite: [environment variables](https://vite.dev/guide/env-and-mode). Vitest: [coverage](https://vitest.dev/guide/coverage)

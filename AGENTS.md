@@ -1,109 +1,120 @@
 # AGENTS.md
 
-Coleção de oito projetos do bootcamp GoStack (Rocketseat, 2020), atualizados em dezembro de 2026. Cada pasta é um
-projeto independente. O GoBarber (`gobarber-backend`, `gobarber-web`, `gobarber-app`) é o produto: agendamento com
-barbeiros. Os outros cinco são exercícios e devem continuar pequenos.
+Collection of eight projects from the GoStack bootcamp (Rocketseat, 2020), upgraded in December 2026. Each folder is an
+independent project. GoBarber (`gobarber-backend`, `gobarber-web`, `gobarber-app`) is the product: booking appointments
+with barbers. The other five are exercises and should stay small.
 
-Este arquivo vale para o repositório inteiro. Nos três `gobarber-*` há também um `AGENTS.md` com a arquitetura do
-projeto: leia os dois antes de mexer.
+This file applies to the whole repository. The three `gobarber-*` folders also have an `AGENTS.md` with the architecture
+of the project: read both before changing anything.
 
-## Onde ler
+## Where to read
 
-| Arquivo | Quando ler |
+| File | When to read it |
 | --- | --- |
-| [`gobarber-backend/AGENTS.md`](gobarber-backend/AGENTS.md) | Vai mexer na API |
-| [`gobarber-web/AGENTS.md`](gobarber-web/AGENTS.md) | Vai mexer no site do barbeiro |
-| [`gobarber-app/AGENTS.md`](gobarber-app/AGENTS.md) | Vai mexer no app do cliente |
-| [`docs/agents/architecture.md`](docs/agents/architecture.md) | Quer saber onde colocar código, como os projetos conversam ou como são os exercícios |
-| [`docs/agents/testing.md`](docs/agents/testing.md) | Vai escrever ou rodar testes |
-| [`docs/agents/database.md`](docs/agents/database.md) | Vai mexer em tabela, migration, cache ou notificação |
-| `README.md` de cada pasta | Regras de negócio, com o arquivo onde cada uma está |
-| `docs/agents/skills/` | Guias de planejar, implementar, revisar, testar e simplificar (também como `/plan`, `/implement`...) |
+| [`gobarber-backend/AGENTS.md`](gobarber-backend/AGENTS.md) | Going to change the API |
+| [`gobarber-web/AGENTS.md`](gobarber-web/AGENTS.md) | Going to change the barber's site |
+| [`gobarber-app/AGENTS.md`](gobarber-app/AGENTS.md) | Going to change the client's app |
+| [`docs/agents/architecture.md`](docs/agents/architecture.md) | Want to know where to put code, how the projects talk to each other or what the exercises are like |
+| [`docs/agents/testing.md`](docs/agents/testing.md) | Going to write or run tests |
+| [`docs/agents/database.md`](docs/agents/database.md) | Going to change a table, migration, cache or notification |
+| `README.md` of each folder | Business rules, with the file where each one lives |
+| `docs/agents/skills/` | Guides to plan, implement, review, test and simplify (also as `/plan`, `/implement`...) |
 
-## Restrições absolutas
+## Language
 
-1. **Nada de workspaces do Yarn na raiz.** Cada projeto tem o seu `yarn.lock`. Juntar as dependências mudaria a
-   resolução dos apps React Native. A raiz tem só ferramentas.
-2. **O contrato da API é compartilhado.** Rota, campo ou mensagem que muda no `gobarber-backend` quebra o
-   `gobarber-web` e o `gobarber-app`. A mudança só está pronta quando os três foram conferidos.
-3. **Não mude as chaves gravadas:** `@GoBarber:token` e `@GoBarber:user` (navegador e aparelho) e
-   `@GithubExplorer:repositories`. Quem já usa perderia a sessão ou a lista.
-4. **Migration que já existe não é editada.** Mudança de tabela é uma migration nova, e `synchronize` nunca é ligado.
-5. **Limite de cobertura não desce** (99% em todos os projetos) e arquivo novo não entra na lista de exclusão para passar.
-6. **Regra do linter não é desligada no projeto inteiro.** Exceção é por pasta, com o motivo escrito no config.
-7. **React Native sobe em bloco.** `react`, `react-native` e `@react-native/*` seguem o guia de upgrade; não atualize um só.
+- **Everything in the repository is in English:** code, comments, file names, tables and columns, API routes and
+  fields, tests, docs, commits and PRs.
+- **What the user reads is in Portuguese:** screen text, labels, placeholders, alerts, form messages, the e-mail and the
+  notification text. Tests that check visible text expect it in Portuguese.
+
+## Absolute constraints
+
+1. **No Yarn workspaces at the root.** Each project has its own `yarn.lock`. Joining the dependencies would change how
+   the React Native apps resolve theirs. The root only has tools.
+2. **The API contract is shared.** A route, field or message that changes in `gobarber-backend` breaks `gobarber-web` and
+   `gobarber-app`. The change is only done when all three have been checked.
+3. **Do not change the stored keys:** `@GoBarber:token` and `@GoBarber:user` (browser and device) and
+   `@GithubExplorer:repositories`. Whoever already uses them would lose the session or the list.
+4. **An existing migration is not edited.** A table change is a new migration, and `synchronize` is never turned on.
+5. **The coverage threshold does not go down** (99% in every project) and a new file does not go on the exclusion list
+   just to pass.
+6. **A linter rule is not turned off for a whole project.** Exceptions are per folder, with the reason written in the
+   config.
+7. **React Native is upgraded as a block.** `react`, `react-native` and `@react-native/*` follow the upgrade guide; do not
+   upgrade just one.
 
 ## Stack
 
-| Projeto | Linguagem | Principais | Testes |
+| Project | Language | Main pieces | Tests |
 | --- | --- | --- | --- |
-| `gobarber-backend` | TypeScript 6 | Express 5, TypeORM (Postgres e MongoDB), Redis, tsyringe | Jest, ts-jest, supertest |
+| `gobarber-backend` | TypeScript 6 | Express 5, TypeORM (Postgres and MongoDB), Redis, tsyringe | Jest, ts-jest, supertest |
 | `gobarber-web` | TypeScript 7 | React 19, Vite 8, React Router 8, styled-components, Unform | Vitest, Testing Library |
 | `gobarber-app` | TypeScript 6 | React Native 0.89, React Navigation 7, styled-components, Unform | Jest, Testing Library |
 | `backend` | JavaScript | Express 5 | `node --test`, c8 |
 | `frontend` | JavaScript | React 19, Vite 8 | Vitest, Testing Library |
 | `mobile` | JavaScript | React Native 0.89 | Jest, Testing Library |
 | `typescript` | TypeScript 7 | Express 5 | Jest, SWC |
-| `primeiro-projeto-react` | TypeScript 7 | React 19, Vite 8, API do GitHub | Vitest, Testing Library |
+| `first-react-project` | TypeScript 7 | React 19, Vite 8, GitHub API | Vitest, Testing Library |
 
-Node 24 (`.nvmrc`) e Yarn 1. No Node 22 os testes do `gobarber-app` travam sem mensagem de erro.
+Node 24 (`.nvmrc`) and Yarn 1. On Node 22 the `gobarber-app` tests hang with no error message.
 
-Nos projetos marcados com TypeScript 7, o `tsc` é o 7 (`@typescript/native`) e o pacote `typescript` aponta para o 6,
-porque o typescript-eslint ainda usa a API antiga. Não "corrija" essa duplicidade.
+In the projects marked with TypeScript 7, `tsc` is version 7 (`@typescript/native`) and the `typescript` package points to
+version 6, because typescript-eslint still uses the old API. Do not "fix" that duplication.
 
-## Pastas da raiz
+## Root folders
 
 ```
-backend/ frontend/ mobile/ typescript/ primeiro-projeto-react/   exercícios
-gobarber-backend/ gobarber-web/ gobarber-app/                    o produto
-scripts/            lista dos projetos e execução de um script em cada um
-eslint.regras.cjs   limites e regras comuns do ESLint (sem dependências)
-.prettierrc .editorconfig .prettierignore   valem para todas as pastas
-docs/agents/        documentação para agentes
+backend/ frontend/ mobile/ typescript/ first-react-project/   exercises
+gobarber-backend/ gobarber-web/ gobarber-app/                 the product
+scripts/            list of the projects and running a script in each one
+eslint.rules.cjs    shared ESLint limits and rules (no dependencies)
+.prettierrc .editorconfig .prettierignore   apply to every folder
+docs/agents/        documentation for agents
 ```
 
-## Comandos
+## Commands
 
-Na raiz:
+At the root:
 
 ```bash
-yarn && yarn instalar          # ferramentas da raiz e dependências dos oito projetos
-yarn lint                      # também: format:check, typecheck, coverage, build
-yarn projetos lint --so=gobarber-web,gobarber-app
-yarn verificar                 # tudo o que o CI roda, menos os testes com banco
+yarn && yarn install:all       # root tools and dependencies of the eight projects
+yarn lint                      # also: format:check, typecheck, coverage, build
+yarn projects lint --only=gobarber-web,gobarber-app
+yarn check:all                 # everything CI runs, except the tests with databases
 ```
 
-Dentro de cada projeto valem os mesmos nomes: `yarn lint`, `lint:fix`, `format`, `format:check`, `test`, `coverage`, e
-`typecheck` e `build` onde existem. Nos apps, `yarn bundle:android` prova que o Metro resolve todos os módulos; não gera
-APK. Os testes com banco de verdade são `yarn test:integration` no `gobarber-backend`.
+Inside each project the same names apply: `yarn lint`, `lint:fix`, `format`, `format:check`, `test`, `coverage`, and
+`typecheck` and `build` where they exist. In the apps, `yarn bundle:android` proves that Metro resolves every module; it
+does not generate an APK. The tests with real databases are `yarn test:integration` in `gobarber-backend`.
 
-## Lint, formatação e hooks
+## Lint, formatting and hooks
 
-- Prettier: um `.prettierrc` na raiz. Markdown, `android/`, `ios/` e templates ficam de fora (`.prettierignore`).
-- ESLint: cada projeto tem o próprio config, com os presets recomendados da sua tecnologia, e soma as regras de
-  `eslint.regras.cjs`: até 400 linhas por arquivo, 80 por função, complexidade 15.
-- `pre-commit`: Prettier e ESLint só nos arquivos alterados, com as ferramentas do projeto de cada arquivo.
-- `commit-msg`: Conventional Commits. `pre-push`: lint e cobertura dos oito projetos.
-- Projeto novo: entre na lista de `scripts/projetos.mjs`, na matriz do CI e no `dependabot.yml`. Um teste cobra a primeira.
+- Prettier: one `.prettierrc` at the root. Markdown, `android/`, `ios/` and templates are left out (`.prettierignore`).
+- ESLint: each project has its own config, with the recommended presets of its technology, and adds the rules from
+  `eslint.rules.cjs`: up to 400 lines per file, 80 per function, complexity 15.
+- `pre-commit`: Prettier and ESLint on the changed files only, with the tools of each file's project.
+- `commit-msg`: Conventional Commits. `pre-push`: lint and coverage of the eight projects.
+- New project: add it to the list in `scripts/projects.mjs`, to the CI matrix and to `dependabot.yml`. A test enforces the
+  first one.
 
-## Git e publicação
+## Git and publishing
 
-- Branch a partir da `master`, PR com o modelo de `.github/`. Mensagens em português, com escopo da pasta:
+- Branch off `master`, PR with the template from `.github/`. Messages in English, with the folder as scope:
   `fix(gobarber-web): ...`.
-- Commit só de formatação entra em `.git-blame-ignore-revs`.
-- Não há publicação automática: nada deste repositório está no ar.
+- A formatting-only commit goes into `.git-blame-ignore-revs`.
+- There is no automatic publishing: nothing in this repository is online.
 
-## Segurança
+## Security
 
-- `.env` nunca é versionado; variável nova entra em `gobarber-backend/.env.example` sem valor real.
-- Nos apps e nos sites tudo é público: não existe lugar para segredo em `gobarber-web` nem em `gobarber-app`.
-- Usuário só sai da API por `instanceToInstance`, que esconde a senha e monta `avatar_url`.
-- As limitações conhecidas da API estão no README do `gobarber-backend`. Não prometa o contrário na documentação.
+- `.env` is never versioned; a new variable goes into `gobarber-backend/.env.example` without a real value.
+- In the apps and the sites everything is public: there is no place for a secret in `gobarber-web` or `gobarber-app`.
+- A user only leaves the API through `instanceToInstance`, which hides the password and builds `avatar_url`.
+- The known limitations of the API are in the README of `gobarber-backend`. Do not promise otherwise in the docs.
 
 ## Definition of Done
 
-- [ ] `yarn verificar` passa; mexeu em repositório, migration ou rota da API, `yarn test:integration` também
-- [ ] O teste novo falha sem a mudança
-- [ ] Mudou o contrato da API? `gobarber-web` e `gobarber-app` foram conferidos
-- [ ] A tela foi aberta. Sem aparelho ou emulador para o app, diga isso no PR
-- [ ] A tabela de regras do README do projeto aponta para o arquivo certo
+- [ ] `yarn check:all` passes; if a repository, migration or API route changed, so does `yarn test:integration`
+- [ ] The new test fails without the change
+- [ ] Changed the API contract? `gobarber-web` and `gobarber-app` were checked
+- [ ] The screen was opened. With no device or emulator for the app, say so in the PR
+- [ ] The rules table in the project's README points to the right file

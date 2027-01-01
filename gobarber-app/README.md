@@ -1,117 +1,117 @@
 # gobarber-app
 
-App mobile do GoBarber, do bootcamp GoStack. O cliente entra na conta, escolhe um cabeleireiro e marca um horário.
+GoBarber's mobile app, from the GoStack bootcamp. The client logs in, chooses a hairdresser and books an appointment.
 
 - React Native 0.89 (TypeScript), React 19, React Navigation 7, styled-components 6, Unform, Yup, axios.
-- A API é o exercício `../gobarber-backend`, na porta 3333.
+- The API is the `../gobarber-backend` exercise, on port 3333.
 
-## Telas
+## Screens
 
-Prints do app rodando no emulador Android, com dados fictícios.
+Screenshots of the app running on the Android emulator, with fictional data.
 
-| Login | Cadastro | Cabeleireiros | Agendamento | Concluído |
+| Login | Sign-up | Hairdressers | Booking | Done |
 | --- | --- | --- | --- | --- |
-| <img src="docs/prints/login.png" alt="Tela de login" height="420"> | <img src="docs/prints/cadastro.png" alt="Tela de cadastro" height="420"> | <img src="docs/prints/painel.png" alt="Lista de cabeleireiros" height="420"> | <img src="docs/prints/agendar.png" alt="Escolha da data e do horário" height="420"> | <img src="docs/prints/criado.png" alt="Agendamento concluído" height="420"> |
+| <img src="docs/screenshots/login.png" alt="Login screen" height="420"> | <img src="docs/screenshots/sign-up.png" alt="Sign-up screen" height="420"> | <img src="docs/screenshots/dashboard.png" alt="List of hairdressers" height="420"> | <img src="docs/screenshots/book.png" alt="Choosing the date and the hour" height="420"> | <img src="docs/screenshots/created.png" alt="Appointment booked" height="420"> |
 
-## Como rodar
+## How to run
 
-Precisa de Node 24 (`.nvmrc`; no Node 22 os testes travam) e Yarn 1.
+It needs Node 24 (`.nvmrc`; on Node 22 the tests hang) and Yarn 1.
 
 ```sh
-yarn                 # instala as dependências
-yarn start           # sobe o Metro
-yarn android         # abre no emulador ou aparelho Android
-yarn ios             # abre no simulador iOS (antes: instalar os pods na pasta ios)
+yarn                 # installs the dependencies
+yarn start           # starts Metro
+yarn android         # opens on the Android emulator or device
+yarn ios             # opens on the iOS simulator (first: install the pods in the ios folder)
 ```
 
-O endereço da API está fixo em `src/services/api.ts` (`http://192.168.100.94:3333`). Troque pelo IP do computador que roda a API.
+The API address is hardcoded in `src/services/api.ts` (`http://192.168.100.94:3333`). Replace it with the IP of the computer running the API.
 
-As fontes Roboto Slab ficam em `assets/fonts`. Se trocar as fontes, rode `npx react-native-asset` para copiar para o Android e o iOS.
+The Roboto Slab fonts are in `assets/fonts`. If you change the fonts, run `npx react-native-asset` to copy them to Android and iOS.
 
-## Arquitetura em poucas linhas
+## Architecture in a few lines
 
-- Cada tela fica na sua pasta, com o hook e os componentes que só ela usa (veja `src/pages/CreateAppointment`).
-- Duas pilhas de navegação, com e sem login. A sessão fica em um contexto (`src/hooks/auth.tsx`).
+- Each screen has its own folder, with the hook and the components only it uses (see `src/pages/CreateAppointment`).
+- Two navigation stacks, logged in and logged out. The session lives in a context (`src/hooks/auth.tsx`).
 
-Detalhes em [`AGENTS.md`](AGENTS.md).
+Details in [`AGENTS.md`](AGENTS.md).
 
-## Regras de negócio
+## Business rules
 
-### Sessão (`src/hooks/auth.tsx`)
+### Session (`src/hooks/auth.tsx`)
 
-1. **Entrar.** `signIn` envia e-mail e senha para `POST /sessions`. A API devolve o token e o usuário.
-2. **Sessão guardada no aparelho.** O token e o usuário ficam no AsyncStorage, nas chaves `@GoBarber:token` e `@GoBarber:user`.
-3. **Token em toda chamada.** Depois de entrar, toda chamada da API leva o cabeçalho `Authorization: Bearer <token>`.
-4. **Abrir o app já logado.** Ao abrir, o app lê o AsyncStorage. Se achar token e usuário, a pessoa já entra logada. Se faltar um dos dois, entra deslogada.
-5. **Sair.** `signOut` apaga as duas chaves e a pessoa volta para o login.
-6. **Só dentro do `AuthProvider`.** `useAuth` fora do `AuthProvider` dá erro.
+1. **Log in.** `signIn` sends e-mail and password to `POST /sessions`. The API returns the token and the user.
+2. **Session kept on the device.** The token and the user are stored in AsyncStorage, under the `@GoBarber:token` and `@GoBarber:user` keys.
+3. **Token on every call.** After logging in, every API call carries the `Authorization: Bearer <token>` header.
+4. **Opening the app already logged in.** On opening, the app reads AsyncStorage. If it finds the token and the user, the person starts logged in. If either is missing, they start logged out.
+5. **Log out.** `signOut` deletes both keys and the person goes back to the login.
+6. **Only inside `AuthProvider`.** `useAuth` outside `AuthProvider` throws an error.
 
-### Navegação (`src/routes`)
+### Navigation (`src/routes`)
 
-7. **Carregando.** Enquanto o app lê o AsyncStorage, mostra só um indicador de carregamento (`routes/index.tsx`).
-8. **Sem usuário:** telas de login e de cadastro (`auth.routes.tsx`).
-9. **Com usuário:** painel, novo agendamento, agendamento criado e perfil (`app.routes.tsx`).
+7. **Loading.** While the app reads AsyncStorage, it only shows a loading indicator (`routes/index.tsx`).
+8. **Without a user:** login and sign-up screens (`auth.routes.tsx`).
+9. **With a user:** dashboard, new appointment, appointment created and profile (`app.routes.tsx`).
 
 ### Login (`src/pages/SignIn`)
 
-10. E-mail é obrigatório e precisa ter formato de e-mail. Senha é obrigatória.
-11. Campo inválido fica com a borda vermelha e nada é enviado para a API (`getValidationErrors` + `Input`).
-12. Se a API recusar, aparece o alerta "Erro na autenticação".
-13. No teclado, "próximo" no e-mail leva para a senha, e "enviar" na senha faz o login.
-14. "Esqueci minha senha" ainda não faz nada.
+10. The e-mail is required and has to be in e-mail format. The password is required.
+11. An invalid field gets a red border and nothing is sent to the API (`getValidationErrors` + `Input`).
+12. If the API refuses, the "Erro na autenticação" alert shows up.
+13. On the keyboard, "next" on the e-mail leads to the password, and "send" on the password logs in.
+14. "Esqueci minha senha" does nothing yet.
 
-### Cadastro (`src/pages/SignUp`)
+### Sign-up (`src/pages/SignUp`)
 
-15. Nome é obrigatório. E-mail é obrigatório e precisa ter formato de e-mail. Senha precisa ter no mínimo 6 caracteres.
-16. Com tudo válido, envia nome, e-mail e senha para `POST /users`.
-17. Se a API aceitar, aparece o alerta "Cadastro realizado com sucesso." e o app volta para o login.
-18. Se a API recusar, aparece só o alerta "Error ao se cadastrar." e a pessoa continua no cadastro.
+15. The name is required. The e-mail is required and has to be in e-mail format. The password needs at least 6 characters.
+16. With everything valid, it sends name, e-mail and password to `POST /users`.
+17. If the API accepts, the "Cadastro realizado com sucesso." alert shows up and the app goes back to the login.
+18. If the API refuses, only the "Error ao se cadastrar." alert shows up and the person stays on the sign-up.
 
-### Painel (`src/pages/Dashboard`)
+### Dashboard (`src/pages/Dashboard`)
 
-19. Mostra o nome e a foto do usuário logado.
-20. Lista os cabeleireiros de `GET /providers` (`src/hooks/providers.ts`). O texto "Segunda à Sexta, 8h às 18h" é fixo na tela.
-21. Tocar em um cabeleireiro abre o agendamento com ele já escolhido.
-22. Tocar na foto abre o perfil (tela ainda vazia). "Logout" sai da conta.
+19. Shows the name and the photo of the logged-in user.
+20. Lists the hairdressers from `GET /providers` (`src/hooks/providers.ts`). The text "Segunda à Sexta, 8h às 18h" is fixed on the screen.
+21. Tapping a hairdresser opens the booking with them already chosen.
+22. Tapping the photo opens the profile (the screen is still empty). "Logout" logs out.
 
-### Novo agendamento (`src/pages/CreateAppointment`)
+### New appointment (`src/pages/CreateAppointment`)
 
-23. Mostra todos os cabeleireiros. O escolhido fica laranja e pode ser trocado.
-24. Busca os horários em `GET /providers/:id/day-availability`, com ano, mês e dia. Começa no dia de hoje. Busca de novo ao trocar o cabeleireiro ou a data (`useDayAvailability.ts`).
-25. Horários antes das 12h ficam em "Manhã". Os outros ficam em "Tarde" (`useDayAvailability.ts`).
-26. Horário ocupado fica apagado e não pode ser escolhido.
-27. "Selecionar data" abre e fecha o calendário. No Android o calendário fecha sozinho ao escolher a data (`DateField.tsx`).
-28. "Agendar" envia `POST /appointments` com o cabeleireiro e a data na hora escolhida, com minutos zerados.
-29. Se a API aceitar, abre a tela de agendamento criado. Se recusar, aparece o alerta "Erro ao criar agendamento".
-30. O app não obriga a escolher um horário. Sem escolha, envia 00:00 e quem recusa é a API.
+23. Shows every hairdresser. The chosen one turns orange and can be changed.
+24. Fetches the hours from `GET /providers/:id/day-availability`, with year, month and day. It starts on today. It fetches again when the hairdresser or the date changes (`useDayAvailability.ts`).
+25. Hours before 12:00 go under "Manhã". The others go under "Tarde" (`useDayAvailability.ts`).
+26. A booked hour is dimmed and cannot be chosen.
+27. "Selecionar data" opens and closes the calendar. On Android the calendar closes by itself when the date is chosen (`DateField.tsx`).
+28. "Agendar" sends `POST /appointments` with the hairdresser and the date at the chosen hour, with the minutes set to zero.
+29. If the API accepts, the appointment created screen opens. If it refuses, the "Erro ao criar agendamento" alert shows up.
+30. The app does not force an hour to be chosen. Without a choice, it sends 00:00 and it is the API that refuses.
 
-### Agendamento criado (`src/pages/AppointmentCreated`)
+### Appointment created (`src/pages/AppointmentCreated`)
 
-31. Mostra a data marcada por extenso, em português. Exemplo: "segunda-feira, dia 04 de janeiro de 2027 às 15:00h".
-32. "Ok" volta para o painel e apaga o histórico de telas. O botão de voltar não retorna ao agendamento.
+31. Shows the booked date written out, in Portuguese. Example: "segunda-feira, dia 04 de janeiro de 2027 às 15:00h".
+32. "Ok" goes back to the dashboard and clears the screen history. The back button does not return to the appointment.
 
-## Testes
+## Tests
 
 ```sh
-yarn test        # roda os testes e mede a cobertura
+yarn test        # runs the tests and measures the coverage
 yarn lint            # ESLint + Prettier
-yarn bundle:android  # prova que o Metro resolve todos os módulos (não gera APK)
+yarn bundle:android  # proves that Metro resolves every module (does not generate an APK)
 yarn typecheck
 ```
 
-`yarn test` falha se a cobertura de `src/` ficar abaixo de 99% em linhas, funções, ramos ou comandos (`coverageThreshold` em `jest.config.js`).
+`yarn test` fails if the coverage of `src/` drops below 99% in lines, functions, branches or statements (`coverageThreshold` in `jest.config.js`).
 
-Os testes ficam em `__tests__`. Eles abrem o app inteiro com `@testing-library/react-native`, com a navegação, os formulários e os estilos de verdade. São de mentira:
+The tests are in `__tests__`. They open the whole app with `@testing-library/react-native`, with the real navigation, forms and styles. These are fake:
 
-- a API: `__tests__/helpers/api.ts` responde no lugar do servidor;
-- o AsyncStorage: guarda os dados na memória;
-- as partes nativas que só existem no aparelho: área segura da tela, botão `RectButton` e calendário (`jest.setup.js`).
+- the API: `__tests__/helpers/api.ts` answers in place of the server;
+- AsyncStorage: keeps the data in memory;
+- the native parts that only exist on the device: safe area of the screen, `RectButton` and calendar (`jest.setup.js`).
 
-Fora da cobertura, por não serem lógica do app:
+Left out of the coverage, because they are not app logic:
 
-| Arquivo | Motivo |
+| File | Reason |
 | --- | --- |
-| `src/@types/*.d.ts` | Só declarações de tipos. |
-| `index.js` | Só registra o app no React Native. |
-| `babel.config.js`, `metro.config.js`, `jest.config.js`, `jest.setup.js`, `jest.setupAfterEnv.js`, `eslint.config.js`, `react-native.config.js` | Configuração. |
-| `android/`, `ios/` | Projetos nativos gerados pelo template. |
+| `src/@types/*.d.ts` | Type declarations only. |
+| `index.js` | Only registers the app in React Native. |
+| `babel.config.js`, `metro.config.js`, `jest.config.js`, `jest.setup.js`, `jest.setupAfterEnv.js`, `eslint.config.js`, `react-native.config.js` | Configuration. |
+| `android/`, `ios/` | Native projects generated by the template. |

@@ -1,36 +1,36 @@
 # gobarber-app
 
-App do cliente em React Native 0.89 (sem Expo). Regras gerais em [`../AGENTS.md`](../AGENTS.md); regras de negócio no
+The client's app in React Native 0.89 (no Expo). General rules in [`../AGENTS.md`](../AGENTS.md); business rules in the
 [`README.md`](README.md).
 
-## Pastas
+## Folders
 
 ```
-src/pages/<Tela>/       index.tsx monta a tela; styles.ts; hook e componentes que só ela usa ficam ao lado
-src/components/         usados por mais de uma tela (AuthLayout, Button, Input)
-src/hooks/              sessão (auth.tsx) e lista de cabeleireiros (providers.ts)
-src/routes/             pilha sem login, pilha com login e a escolha entre as duas
-src/@types/             parâmetros de cada rota (navigation.d.ts)
-__tests__/              testes e, em helpers/, a API e o aparelho de mentira
-android/ ios/           projetos nativos do template: só mude por necessidade nativa
+src/pages/<Screen>/     index.tsx builds the screen; styles.ts; hooks and components only it uses sit next to it
+src/components/         used by more than one screen (AuthLayout, Button, Input)
+src/hooks/              session (auth.tsx) and list of hairdressers (providers.ts)
+src/routes/             logged-out stack, logged-in stack and the choice between the two
+src/@types/             parameters of each route (navigation.d.ts)
+__tests__/              tests and, in helpers/, the fake API and device
+android/ ios/           native projects from the template: only change them for a native need
 ```
 
-## O exemplo a seguir: `pages/CreateAppointment`
+## The example to follow: `pages/CreateAppointment`
 
-`useDayAvailability.ts` busca os horários e separa manhã e tarde. `ProviderPicker`, `DateField` e `HoursSection`
-desenham. `index.tsx` guarda as escolhas e envia o agendamento.
+`useDayAvailability.ts` fetches the hours and splits them into morning and afternoon. `ProviderPicker`, `DateField` and
+`HoursSection` draw. `index.tsx` keeps the choices and sends the appointment.
 
-## Regras deste projeto
+## Rules of this project
 
-- Efeito que busca dados e pode se repetir usa a variável `ignore` na limpeza, como em `useDayAvailability.ts`.
-- Rota nova entra em `src/@types/navigation.d.ts`, senão o `navigate` não compila.
-- Espaço da barra de status e da barra de baixo vem de `useSafeAreaInsets`, nunca de número fixo.
-- Botão é `RectButton` do gesture-handler. Nos testes ele vira um `Pressable` (`jest.setup.js`).
-- O endereço da API é o IP da rede local, fixo em `src/services/api.ts`.
-- Biblioteca com código nativo pede novo build do app e, quase sempre, um dublê em `jest.setup.js`.
+- An effect that fetches data and can run again uses the `ignore` variable in the cleanup, as in `useDayAvailability.ts`.
+- A new route goes into `src/@types/navigation.d.ts`, otherwise `navigate` does not compile.
+- The space for the status bar and the bottom bar comes from `useSafeAreaInsets`, never from a fixed number.
+- A button is a `RectButton` from gesture-handler. In the tests it becomes a `Pressable` (`jest.setup.js`).
+- The API address is the local network IP, hardcoded in `src/services/api.ts`.
+- A library with native code requires a new build of the app and, almost always, a mock in `jest.setup.js`.
 
-## Conferir
+## Checking
 
-- Node 24 (`.nvmrc`): no 22 o Jest trava.
-- `yarn lint && yarn typecheck && yarn test && yarn bundle:android`. O último prova que o Metro resolve os módulos.
-- Nada disso abre o app. Mudança visual ou nativa só está conferida em aparelho ou emulador.
+- Node 24 (`.nvmrc`): on 22 Jest hangs.
+- `yarn lint && yarn typecheck && yarn test && yarn bundle:android`. The last one proves that Metro resolves the modules.
+- None of that opens the app. A visual or native change is only checked on a device or emulator.

@@ -1,36 +1,36 @@
 # typescript
 
-Exercício de introdução ao TypeScript do GoStack: um servidor Express com uma rota e uma função tipada.
+Introductory TypeScript exercise of GoStack: an Express server with one route and one typed function.
 
-## Como rodar
+## How to run
 
-Precisa do Node 24 e do Yarn 1.
+It needs Node 24 and Yarn 1.
 
 ```bash
-yarn            # instala as dependências
-yarn dev        # compila e sobe em http://localhost:3333 a cada mudança
-yarn build      # compila para a pasta dist
-yarn start      # roda o que foi compilado
-yarn typecheck  # só confere os tipos
+yarn            # installs the dependencies
+yarn dev        # compiles and starts at http://localhost:3333 on every change
+yarn build      # compiles to the dist folder
+yarn start      # runs what was compiled
+yarn typecheck  # only checks the types
 yarn lint       # ESLint + Prettier
 ```
 
-A porta pode ser trocada com a variável `PORT`.
+The port can be changed with the `PORT` variable.
 
-## Regras de negócio
+## Business rules
 
-- `GET /` responde `Hello World` (`src/routes.ts`, função `helloWorld`). Antes de responder, a rota monta um usuário de exemplo com `createUser`; esse usuário não é salvo nem devolvido.
-- `createUser` devolve um objeto com `name`, `email`, `password` e `techs` (`src/services/CreateUser.service.ts`).
-- O `name` é opcional. Sem ele, o usuário fica com o nome vazio (`''`).
-- Cada item de `techs` pode ser um texto ou um objeto com `title` e `experience`. Essa regra é garantida pelos tipos, na compilação.
+- `GET /` answers `Hello World` (`src/routes.ts`, function `helloWorld`). Before answering, the route builds a sample user with `createUser`; that user is neither saved nor returned.
+- `createUser` returns an object with `name`, `email`, `password` and `techs` (`src/services/CreateUser.service.ts`).
+- `name` is optional. Without it, the user gets an empty name (`''`).
+- Each item of `techs` can be a text or an object with `title` and `experience`. That rule is enforced by the types, at compile time.
 
-## Testes
+## Tests
 
 ```bash
 yarn test
 ```
 
-Os testes ficam ao lado do código (`*.spec.ts`) e usam Jest com `@swc/jest` e `supertest`.
-O comando falha se statements, branches, functions ou lines ficarem abaixo de 99% (`jest.config.js`).
+The tests sit next to the code (`*.spec.ts`) and use Jest with `@swc/jest` and `supertest`.
+The command fails if statements, branches, functions or lines drop below 99% (`jest.config.js`).
 
-Fica fora da cobertura só o `src/index.ts`, que apenas sobe o servidor.
+Only `src/index.ts`, which just starts the server, is left out of the coverage.

@@ -1,46 +1,46 @@
 # gobarber-backend
 
-API do GoBarber em Express 5 e TypeScript. Regras gerais em [`../AGENTS.md`](../AGENTS.md); regras de negócio no
-[`README.md`](README.md); tabelas e cache em [`../docs/agents/database.md`](../docs/agents/database.md).
+GoBarber API in Express 5 and TypeScript. General rules in [`../AGENTS.md`](../AGENTS.md); business rules in the
+[`README.md`](README.md); tables and cache in [`../docs/agents/database.md`](../docs/agents/database.md).
 
-## Caminho de uma requisição
-
-```
-routes → middlewares → controller → service → interface do repositório/provider ← implementação
-```
-
-Exemplo, `POST /appointments`: `appointments.routes.ts` exige login, `AppointmentsController` lê o corpo e chama
-`CreateAppointmentService`, que aplica as regras e só conhece `IAppointmentsRepository`, `INotificationsRepository` e
-`ICacheProvider`.
-
-## Pastas
+## Path of a request
 
 ```
-src/modules/<assunto>/        appointments, notifications, users
-  dtos/                       entrada dos repositórios
+routes → middlewares → controller → service → repository/provider interface ← implementation
+```
+
+Example, `POST /appointments`: `appointments.routes.ts` requires a login, `AppointmentsController` reads the body and calls
+`CreateAppointmentService`, which applies the rules and only knows `IAppointmentsRepository`, `INotificationsRepository`
+and `ICacheProvider`.
+
+## Folders
+
+```
+src/modules/<subject>/        appointments, notifications, users
+  dtos/                       input of the repositories
   infra/http/                 routes, controllers, middlewares
-  infra/typeorm/              entities (ou schemas do Mongo) e repositórios de verdade
-  repositories/               interfaces; fakes/ tem as versões em memória dos testes
-  services/                   uma classe por caso de uso, com um método run()
-src/shared/container/         registro das implementações e dos providers (cache, e-mail, templates, arquivos)
-src/shared/infra/             app Express, conexões e migrations
-src/config/                   leitura das variáveis de ambiente
+  infra/typeorm/              entities (or Mongo schemas) and the real repositories
+  repositories/               interfaces; fakes/ has the in-memory versions for the tests
+  services/                   one class per use case, with a run() method
+src/shared/container/         registration of the implementations and providers (cache, e-mail, templates, files)
+src/shared/infra/             Express app, connections and migrations
+src/config/                   reading of the environment variables
 ```
 
-## Regras deste projeto
+## Rules of this project
 
-- Service não importa Express, TypeORM nem Redis. Recebe tudo no construtor, com `@inject('Nome')`.
-- Controller não tem regra: lê a requisição, resolve o service no contêiner e responde.
-- Erro de regra é `throw new AppError(mensagem, código)`. O tratador único fica em `shared/infra/http/app.ts`. No
-  Express 5 a promessa rejeitada já chega nele, então não há try/catch em controller.
-- Dependência nova de um service: interface em `repositories/` ou `models/`, implementação, fake e registro em
-  `shared/container/index.ts`. Sem o registro os testes de unidade passam e a rota quebra;
-  `shared/container/index.spec.ts` existe para pegar isso.
-- Quem cria agendamento limpa o cache daquele dia; quem cria usuário limpa `providers-list`. Escrita nova que mude uma
-  dessas listas precisa fazer o mesmo.
-- `date-fns` usa o fuso do servidor: as horas das 8h às 17h são as do fuso em que a API roda.
+- A service does not import Express, TypeORM or Redis. It receives everything in the constructor, with `@inject('Name')`.
+- A controller has no rules: it reads the request, resolves the service in the container and answers.
+- A rule error is `throw new AppError(message, code)`. The single handler is in `shared/infra/http/app.ts`. In Express 5 a
+  rejected promise already reaches it, so there is no try/catch in controllers.
+- A new dependency of a service: interface in `repositories/` or `models/`, implementation, fake and registration in
+  `shared/container/index.ts`. Without the registration the unit tests pass and the route breaks;
+  `shared/container/index.spec.ts` exists to catch that.
+- Whoever creates an appointment clears the cache of that day; whoever creates a user clears `providers-list`. A new write
+  that changes one of those lists has to do the same.
+- `date-fns` uses the server's time zone: the hours from 8:00 to 17:00 are those of the time zone the API runs in.
 
-## Testes
+## Tests
 
-`*.spec.ts` ao lado do código, com os fakes. `app.integration.ts` usa os três bancos: `docker compose up -d --wait`,
-depois `yarn test:integration`. Ele só toca nos bancos `gobarber_test`.
+`*.spec.ts` next to the code, with the fakes. `app.integration.ts` uses the three databases: `docker compose up -d --wait`,
+then `yarn test:integration`. It only touches the `gobarber_test` databases.

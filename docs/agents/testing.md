@@ -1,56 +1,56 @@
-# Testes
+# Tests
 
-## Níveis
+## Levels
 
-| Nível | Onde | O que é de mentira |
+| Level | Where | What is fake |
 | --- | --- | --- |
-| Unidade | `gobarber-backend/src/**/*.spec.ts` | Repositórios e providers (`fakes/`) |
-| Rotas | `gobarber-backend/src/shared/infra/http/app.spec.ts` | Os mesmos fakes, atrás do Express de verdade |
-| Integração | `gobarber-backend/src/shared/infra/http/app.integration.ts` | Só o envio de e-mail |
-| Tela | `*.test.tsx` nos sites e `__tests__/` nos apps | A API e, nos apps, as partes nativas |
-| Ferramentas | `scripts/projetos.test.mjs` | Nada |
+| Unit | `gobarber-backend/src/**/*.spec.ts` | Repositories and providers (`fakes/`) |
+| Routes | `gobarber-backend/src/shared/infra/http/app.spec.ts` | The same fakes, behind the real Express |
+| Integration | `gobarber-backend/src/shared/infra/http/app.integration.ts` | Only the sending of e-mail |
+| Screen | `*.test.tsx` in the sites and `__tests__/` in the apps | The API and, in the apps, the native parts |
+| Tools | `scripts/projects.test.mjs` | Nothing |
 
-Não há teste de ponta a ponta automático em navegador ou aparelho.
+There is no automated end-to-end test in a browser or on a device.
 
-## Comandos
+## Commands
 
 ```bash
-yarn test                                    # raiz: ferramentas e os oito projetos
-yarn projetos test --so=gobarber-web         # um projeto
-cd gobarber-web && npx vitest run src/pages/Dashboard     # um arquivo (Vitest)
-cd gobarber-app && npx jest CreateAppointment --coverage=false   # um arquivo (Jest)
+yarn test                                    # root: tools and the eight projects
+yarn projects test --only=gobarber-web       # one project
+cd gobarber-web && npx vitest run src/pages/Dashboard     # one file (Vitest)
+cd gobarber-app && npx jest CreateAppointment --coverage=false   # one file (Jest)
 ```
 
-Integração, no `gobarber-backend`, com `APP_SECRET` e `POSTGRES_PASS` no `.env`:
+Integration, in `gobarber-backend`, with `APP_SECRET` and `POSTGRES_PASS` in `.env`:
 
 ```bash
 docker compose up -d --wait
 yarn test:integration
 ```
 
-Porta ocupada? `POSTGRES_PORT`, `MONGO_PORT` e `REDIS_PORT` valem para o Compose e para os testes.
+Port already in use? `POSTGRES_PORT`, `MONGO_PORT` and `REDIS_PORT` apply to both Compose and the tests.
 
-## Convenções
+## Conventions
 
-- O teste descreve o que a pessoa vê ou o que a API responde. Nada de verificar estado interno de componente.
-- Nas telas, abra a aplicação inteira: `renderApp('/endereco')` no `gobarber-web`, `openApp()` no `gobarber-app`.
-- Busque por papel ou texto (`getByRole`, `getByText`). `testID` só para o que o aparelho desenha, como o calendário.
-- Regra de data fixa o relógio (`vi.setSystemTime`, `jest.useFakeTimers({ now })`, `Date.now` nos services). Teste que
-  depende do dia de hoje quebra sozinho.
-- Resposta fora de ordem se testa segurando a promessa: veja "ignores a late answer" no `Dashboard` e no
+- A test describes what the person sees or what the API answers. No checking of a component's internal state.
+- In the screens, open the whole application: `renderApp('/address')` in `gobarber-web`, `openApp()` in `gobarber-app`.
+- Query by role or text (`getByRole`, `getByText`). `testID` only for what the device draws, such as the calendar.
+- A date rule freezes the clock (`vi.setSystemTime`, `jest.useFakeTimers({ now })`, `Date.now` in the services). A test
+  that depends on today's date breaks by itself.
+- An out-of-order answer is tested by holding the promise: see "ignores a late answer" in `Dashboard` and in
   `CreateAppointment`.
-- Novo repositório ou provider na API: o fake segue a mesma interface, e a implementação de verdade ganha cobertura na
-  integração.
+- New repository or provider in the API: the fake follows the same interface, and the real implementation gets its coverage
+  in the integration test.
 
-## Cobertura
+## Coverage
 
-99% em linhas, funções, ramos e comandos nos oito projetos. Abaixo disso `yarn test` falha.
+99% in lines, functions, branches and statements in the eight projects. Below that, `yarn test` fails.
 
-| Projeto | Onde está o limite |
+| Project | Where the threshold is |
 | --- | --- |
-| `backend` | `c8` no `package.json` |
-| `frontend`, `primeiro-projeto-react`, `gobarber-web` | `thresholds` no `vite.config` |
-| `mobile`, `typescript`, `gobarber-backend`, `gobarber-app` | `coverageThreshold` no `jest.config.js` |
+| `backend` | `c8` in `package.json` |
+| `frontend`, `first-react-project`, `gobarber-web` | `thresholds` in `vite.config` |
+| `mobile`, `typescript`, `gobarber-backend`, `gobarber-app` | `coverageThreshold` in `jest.config.js` |
 
-Fica de fora só o que não tem regra: ponto de entrada, configuração, migrations e declaração de tipos. Cada README lista
-os arquivos e o motivo.
+Only what has no rules is left out: entry point, configuration, migrations and type declarations. Each README lists the
+files and the reason.
