@@ -93,3 +93,8 @@ coverage on push.
 Each project has its own dependencies, with no workspaces, so that upgrading a site does not touch the apps. The other
 decisions are in [`docs/agents/architecture.md`](docs/agents/architecture.md), and the rules for contributing, with or
 without an AI agent, in [`AGENTS.md`](AGENTS.md).
+
+## License
+
+[MIT](LICENSE). The images and the layout come from the Rocketseat course and the fonts belong to their authors: they are not
+covered by it.
