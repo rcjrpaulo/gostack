@@ -1,4 +1,4 @@
-/** Erro de regra de negócio: vira resposta HTTP com este código e esta mensagem. */
+/** Business rule error: it becomes an HTTP response with this code and this message. */
 class AppError extends Error {
   public readonly statusCode: number;
 

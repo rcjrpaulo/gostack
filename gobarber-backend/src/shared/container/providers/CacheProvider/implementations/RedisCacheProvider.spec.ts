@@ -3,7 +3,7 @@ import Redis from 'ioredis';
 import cacheConfig from '@config/cache';
 import RedisCacheProvider from './RedisCacheProvider';
 
-// Redis em memória, só com os comandos usados pelo provider
+// In-memory Redis, with only the commands the provider uses
 const mockStore = new Map<string, string>();
 
 const mockRedisClient = {

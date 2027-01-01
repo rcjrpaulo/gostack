@@ -8,7 +8,7 @@ export interface Provider {
   avatar_url: string;
 }
 
-/** Cabeleireiros cadastrados. A API já tira da lista quem está logado. */
+/** Registered hairdressers. The API already leaves out whoever is logged in. */
 export const useProviders = (): Provider[] => {
   const [providers, setProviders] = useState<Provider[]>([]);
 

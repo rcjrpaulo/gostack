@@ -18,7 +18,7 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   icon?: React.ComponentType<IconBaseProps>;
 }
 
-// O Unform devolve defaultValue como any; aqui os campos são sempre de texto.
+// Unform returns defaultValue as any; here the fields are always text.
 type TextField = Omit<ReturnType<typeof useField>, 'defaultValue'> & {
   defaultValue?: string;
 };

@@ -2,7 +2,7 @@ import '@testing-library/jest-dom/vitest';
 import { cleanup, configure } from '@testing-library/react';
 import { afterEach } from 'vitest';
 
-// Folga para máquinas lentas: o padrão (1s) falha à toa quando a máquina está ocupada.
+// Slack for slow machines: the default (1s) fails for no reason when the machine is busy.
 configure({ asyncUtilTimeout: 30000 });
 
 afterEach(() => {

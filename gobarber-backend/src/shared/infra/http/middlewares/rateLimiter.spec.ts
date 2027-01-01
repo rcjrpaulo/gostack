@@ -7,7 +7,7 @@ import AppError from '@shared/errors/AppError';
 import app from '../app';
 import rateLimiter from './rateLimiter';
 
-// O limite roda em memória (mesma regra do RateLimiterRedis, sem precisar do Redis)
+// The limit runs in memory (same rule as RateLimiterRedis, without needing Redis)
 jest.mock('redis', () => ({
   createClient: jest.fn(() => ({ on: jest.fn(), connect: jest.fn() })),
 }));
@@ -35,7 +35,7 @@ jest.mock('nodemailer', () => ({
   },
 }));
 
-// chamadas feitas quando o middleware foi carregado
+// calls made when the middleware was loaded
 const [[redisOptions]] = jest.mocked(createClient).mock.calls;
 const [{ value: redisClient }] = jest.mocked(createClient).mock.results;
 const [[rateLimiterOptions]] = jest.mocked(RateLimiterRedis).mock.calls;
@@ -56,7 +56,7 @@ describe('rateLimiter', () => {
   });
 
   afterEach(() => {
-    // zera as contagens que ficaram na janela de 1 segundo
+    // resets the counts left in the 1-second window
     jest.advanceTimersByTime(1000);
     jest.useRealTimers();
   });
@@ -179,7 +179,7 @@ describe('rateLimiter', () => {
 
     const blocked = await request(app).get('/profile');
 
-    // as 5 primeiras passam pelo limite e param na autenticação (401)
+    // the first 5 get through the limit and stop at the authentication (401)
     expect(statuses).toEqual([401, 401, 401, 401, 401]);
     expect(blocked.status).toBe(429);
     expect(blocked.body).toEqual({

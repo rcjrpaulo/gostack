@@ -41,7 +41,7 @@ describe('Profile', () => {
   it('asks for the name and a valid e-mail', async () => {
     renderApp('/profile');
     type('Nome', '');
-    type('E-mail', 'maria-sem-arroba');
+    type('E-mail', 'maria-without-at-sign');
     click('Confirmar mudanças');
 
     expect(await screen.findByText('Nome obrigatório')).toBeInTheDocument();
@@ -60,7 +60,7 @@ describe('Profile', () => {
 
   it('asks for the new password and its confirmation when the current password is typed', async () => {
     renderApp('/profile');
-    type('Senha atual', 'senha-antiga');
+    type('Senha atual', 'old-password');
     click('Confirmar mudanças');
 
     await waitFor(() =>
@@ -71,9 +71,9 @@ describe('Profile', () => {
 
   it('refuses a confirmation different from the new password', async () => {
     renderApp('/profile');
-    type('Senha atual', 'senha-antiga');
-    type('Nova senha', 'senha-nova');
-    type('Confirmar senha', 'outra-coisa');
+    type('Senha atual', 'old-password');
+    type('Nova senha', 'new-password');
+    type('Confirmar senha', 'something-else');
     click('Confirmar mudanças');
 
     expect(
@@ -85,7 +85,7 @@ describe('Profile', () => {
 
   it('refuses a new password typed without its confirmation, even without the current one', async () => {
     renderApp('/profile');
-    type('Nova senha', 'senha-nova');
+    type('Nova senha', 'new-password');
     click('Confirmar mudanças');
 
     expect(
@@ -146,9 +146,9 @@ describe('Profile', () => {
     vi.mocked(api.put).mockResolvedValue({ data: user });
 
     renderApp('/profile');
-    type('Senha atual', 'senha-antiga');
-    type('Nova senha', 'senha-nova');
-    type('Confirmar senha', 'senha-nova');
+    type('Senha atual', 'old-password');
+    type('Nova senha', 'new-password');
+    type('Confirmar senha', 'new-password');
     click('Confirmar mudanças');
 
     await screen.findByText('Perfil atualizado.');
@@ -156,9 +156,9 @@ describe('Profile', () => {
     expect(api.put).toHaveBeenCalledWith('/profile', {
       name: 'Maria Barbeira',
       email: 'maria@example.com',
-      old_password: 'senha-antiga',
-      password: 'senha-nova',
-      password_confirmation: 'senha-nova',
+      old_password: 'old-password',
+      password: 'new-password',
+      password_confirmation: 'new-password',
     });
   });
 

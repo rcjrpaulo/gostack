@@ -16,7 +16,7 @@ const createProject = async project => {
 
 describe('projects API', () => {
   beforeEach(t => {
-    // o log de cada requisição não precisa aparecer na saída dos testes
+    // the log of each request does not need to show up in the test output
     t.mock.method(console, 'time', () => {});
     t.mock.method(console, 'timeEnd', () => {});
   });

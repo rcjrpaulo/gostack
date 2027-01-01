@@ -23,7 +23,7 @@ const templateData = {
 const createProvider = async (): Promise<EtherealMailProvider> => {
   const mailProvider = new EtherealMailProvider(new FakeMailTemplateProvider());
 
-  // a conta de teste é criada em segundo plano no construtor
+  // the test account is created in the background by the constructor
   await new Promise(resolve => {
     setImmediate(resolve);
   });

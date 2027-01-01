@@ -3,7 +3,7 @@ import { DataSource } from 'typeorm';
 
 import Notification from '@modules/notifications/infra/typeorm/schemas/Notification';
 
-// Conexão do MongoDB (notificações)
+// MongoDB connection (notifications)
 export default new DataSource({
   type: 'mongodb',
   host: process.env.MONGO_HOST,

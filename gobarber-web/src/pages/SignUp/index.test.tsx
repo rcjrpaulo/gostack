@@ -26,7 +26,7 @@ describe('SignUp', () => {
   it('refuses a wrong e-mail and a password with 5 characters', async () => {
     renderApp('/signup');
     type('Nome', 'Maria');
-    type('E-mail', 'maria-sem-arroba');
+    type('E-mail', 'maria-without-at-sign');
     type('Senha', '12345');
     click('Cadastrar');
 

@@ -10,7 +10,7 @@ import IFindAllInDayFromProviderDTO from '@modules/appointments/dtos/IFindAllInD
 
 import Appointment from '../entities/Appointment';
 
-// código do Postgres para valor repetido em índice único
+// Postgres code for a duplicate value in a unique index
 const UNIQUE_VIOLATION = '23505';
 
 const isUniqueViolation = (error: unknown): boolean =>
@@ -38,7 +38,7 @@ class AppointmentsRepository implements IAppointmentsRepository {
     try {
       await this.ormRepository.save(appointment);
     } catch (error) {
-      // outra pessoa marcou o mesmo horário entre a consulta e a gravação
+      // someone else booked the same hour between the query and the insert
       if (isUniqueViolation(error)) {
         throw new AppError('This appointment is already booked');
       }

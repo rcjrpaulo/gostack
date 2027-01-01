@@ -6,8 +6,8 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import api from '../services/api';
 import { AuthProvider, useAuth } from './auth';
 
-// Aqui a API é a de verdade (axios); só a rede é trocada, para ver o que
-// seria enviado ao servidor.
+// Here the API is the real one (axios); only the network is replaced, to see what
+// would be sent to the server.
 
 const user = {
   id: 'user-1',
@@ -75,14 +75,14 @@ describe('auth and the requests', () => {
   });
 
   it('sends the token of a session restored from the browser', async () => {
-    localStorage.setItem('@GoBarber:token', 'token-salvo');
+    localStorage.setItem('@GoBarber:token', 'stored-token');
     localStorage.setItem('@GoBarber:user', JSON.stringify(user));
 
     renderHook(() => useAuth(), { wrapper });
     await api.get('/appointments/me');
 
     expect(sent).toEqual([
-      { url: '/appointments/me', authorization: 'Bearer token-salvo' },
+      { url: '/appointments/me', authorization: 'Bearer stored-token' },
     ]);
   });
 });

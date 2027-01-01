@@ -32,11 +32,11 @@ class Appointment {
   updated_at: Date;
 
   // Relationships
-  @ManyToOne(() => User) // indica a cardinalidade do relacionamento
+  @ManyToOne(() => User) // sets the cardinality of the relationship
   @JoinColumn({ name: 'provider_id' }) // informa qual coluna identfica o relacionamento
   provider: User;
 
-  @ManyToOne(() => User) // indica a cardinalidade do relacionamento
+  @ManyToOne(() => User) // sets the cardinality of the relationship
   @JoinColumn({ name: 'user_id' }) // informa qual coluna identfica o relacionamento
   user: User;
 }

@@ -9,8 +9,8 @@ import { vi } from 'vitest';
 import App from './App';
 import api from './services/api';
 
-// Ajuda para os testes: abre o app inteiro (rotas, login e avisos) em um
-// endereço. Os testes que usam este arquivo trocam a API por um dublê com
+// Helpers for the tests: open the whole app (routes, login and toasts) at an
+// address. The tests that use this file replace the API with a mock through
 // vi.mock('.../services/api').
 
 export const user = {

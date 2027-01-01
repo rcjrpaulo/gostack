@@ -23,7 +23,7 @@ const formatHour = ({ hour, available }: AvailabilityItem): FormattedHour => ({
   hourFormatted: format(new Date().setHours(hour), 'HH:00'),
 });
 
-/** Horários do cabeleireiro no dia escolhido, separados em manhã e tarde. */
+/** The hairdresser's hours on the chosen day, split into morning and afternoon. */
 export const useDayAvailability = (
   providerId: string,
   date: Date,
@@ -47,7 +47,7 @@ export const useDayAvailability = (
         }
       });
 
-    // Troca rápida de data ou cabeleireiro: a resposta antiga não pode cobrir a nova.
+    // Quick change of date or hairdresser: the old answer must not overwrite the new one.
     return () => {
       ignore = true;
     };

@@ -2,7 +2,7 @@ import * as Yup from 'yup';
 
 const isFilled = (value: string): boolean => !!value.length;
 
-/** A nova senha e a confirmação só são exigidas quando a senha atual é preenchida. */
+/** The new password and its confirmation are only required when the current password is filled in. */
 const profileSchema = Yup.object().shape({
   name: Yup.string().required('Nome obrigatório'),
   email: Yup.string()

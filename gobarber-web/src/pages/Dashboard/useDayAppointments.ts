@@ -22,7 +22,7 @@ interface IDayAppointments {
 const isMorning = ({ date }: IAppointment): boolean =>
   parseISO(date).getHours() < 12;
 
-/** Agenda do prestador logado no dia escolhido, separada em manhã e tarde. */
+/** The logged-in provider's schedule on the chosen day, split into morning and afternoon. */
 export const useDayAppointments = (selectedDate: Date): IDayAppointments => {
   const [appointments, setAppointments] = useState<IAppointment[]>([]);
 
@@ -50,7 +50,7 @@ export const useDayAppointments = (selectedDate: Date): IDayAppointments => {
         setAppointments(appointmentsFormatted);
       });
 
-    // Troca rápida de dia: a resposta do dia anterior não pode cobrir a do novo.
+    // Quick change of day: the answer for the previous day must not overwrite the new one.
     return () => {
       ignore = true;
     };

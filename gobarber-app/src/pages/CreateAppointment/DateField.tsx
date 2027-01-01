@@ -23,7 +23,7 @@ const DateField: React.FC<DateFieldProps> = ({ value, onChange }) => {
 
   const handleDateChanged = useCallback(
     (_: unknown, date: Date) => {
-      // No Android o calendário é um diálogo: fecha sozinho ao escolher a data.
+      // On Android the calendar is a dialog: it closes by itself when a date is chosen.
       if (Platform.OS === 'android') {
         setShowDatePicker(false);
       }

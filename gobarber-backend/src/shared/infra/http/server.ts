@@ -12,7 +12,7 @@ const port = Number(process.env.PORT || 3333);
 
 void Promise.all([dataSource.initialize(), mongoDataSource.initialize()]).then(
   () =>
-    // No Express 5 o erro de porta ocupada chega aqui, no callback do listen.
+    // In Express 5 the "port in use" error arrives here, in the listen callback.
     app.listen(port, error => {
       if (error) {
         throw error;

@@ -1,6 +1,6 @@
 const baseConfig = require('./jest.config');
 
-// Testes de integração: usam Postgres, MongoDB e Redis de verdade (yarn test:integration)
+// Integration tests: they use real Postgres, MongoDB and Redis (yarn test:integration)
 module.exports = {
   ...baseConfig,
   collectCoverage: false,

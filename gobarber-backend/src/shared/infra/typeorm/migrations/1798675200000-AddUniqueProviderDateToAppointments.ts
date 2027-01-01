@@ -1,8 +1,8 @@
 import { MigrationInterface, QueryRunner, TableIndex } from 'typeorm';
 
 /**
- * Um prestador atende uma pessoa por horário. Só o banco garante isso quando dois pedidos chegam juntos.
- * Se já houver horário repetido, a migration falha sem apagar nada: resolva os repetidos e rode de novo.
+ * A provider serves one person per hour. Only the database guarantees that when two requests arrive together.
+ * If there are duplicate hours already, the migration fails without deleting anything: resolve them and run it again.
  */
 export default class AddUniqueProviderDateToAppointments1798675200000 implements MigrationInterface {
   public async up(queryRunner: QueryRunner): Promise<void> {

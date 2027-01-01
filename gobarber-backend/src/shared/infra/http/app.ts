@@ -15,7 +15,7 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
-// No Express 5 o body fica undefined quando a requisição vem sem JSON
+// In Express 5 the body is undefined when the request comes without JSON
 app.use((request: Request, _: Response, next: NextFunction) => {
   request.body ??= {};
 

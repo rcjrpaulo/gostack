@@ -82,10 +82,10 @@ describe('routes', () => {
   it('shows no page for an address that does not exist', () => {
     const consoleWarn = vi.spyOn(console, 'warn').mockImplementation(() => {});
 
-    renderApp('/nao-existe');
+    renderApp('/does-not-exist');
 
     expect(screen.queryByRole('heading')).toBeNull();
-    expect(window.location.pathname).toBe('/nao-existe');
+    expect(window.location.pathname).toBe('/does-not-exist');
 
     consoleWarn.mockRestore();
   });

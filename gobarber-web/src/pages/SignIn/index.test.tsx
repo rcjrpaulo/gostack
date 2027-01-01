@@ -23,7 +23,7 @@ describe('SignIn', () => {
 
   it('refuses an e-mail in the wrong format', async () => {
     renderApp('/');
-    type('E-mail', 'maria-sem-arroba');
+    type('E-mail', 'maria-without-at-sign');
     type('Senha', '123456');
     click('Entrar');
 
@@ -60,7 +60,7 @@ describe('SignIn', () => {
 
     renderApp('/');
     type('E-mail', 'maria@example.com');
-    type('Senha', 'errada');
+    type('Senha', 'wrong');
     click('Entrar');
 
     expect(await screen.findByText('Erro na autenticação')).toBeInTheDocument();
@@ -84,7 +84,7 @@ describe('SignIn', () => {
     await screen.findByText('E-mail obrigatório');
 
     type('E-mail', 'maria@example.com');
-    type('Senha', 'errada');
+    type('Senha', 'wrong');
     click('Entrar');
 
     await waitFor(() =>

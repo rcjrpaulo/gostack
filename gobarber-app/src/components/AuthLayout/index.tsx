@@ -9,7 +9,7 @@ interface AuthLayoutProps {
   title: string;
 }
 
-/** Moldura das telas de login e cadastro: logo, título e formulário acima do teclado. */
+/** Frame of the login and sign-up screens: logo, title and form above the keyboard. */
 const AuthLayout: React.FC<React.PropsWithChildren<AuthLayoutProps>> = ({
   title,
   children,

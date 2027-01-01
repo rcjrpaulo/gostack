@@ -1,7 +1,7 @@
-// As tipagens publicadas do @unform/web 2.1.6 (última versão, de 2021) foram
-// geradas com os tipos do React 16 e não compilam com os tipos do React 19.
-// Este arquivo substitui só a tipagem (ver "paths" no tsconfig.json); o código
-// executado continua sendo o do pacote.
+// The published typings of @unform/web 2.1.6 (the latest version, from 2021) were
+// generated with the React 16 types and do not compile with the React 19 types.
+// This file replaces the typings only (see "paths" in tsconfig.json); the code
+// that runs is still the one from the package.
 import type { ForwardRefExoticComponent, RefAttributes } from 'react';
 import type { FormHandles, FormProps } from '@unform/core';
 

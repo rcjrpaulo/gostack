@@ -12,7 +12,7 @@ describe('ListProviderMonthAvailability', () => {
     listProviderMonthAvailabilityService =
       new ListProviderMonthAvailabilityService(fakeAppointmentsRepository);
 
-    // "Agora" é sempre 19/05/2020 às 12h
+    // "Now" is always 2020-05-19 at 12:00
     jest.useFakeTimers().setSystemTime(new Date(2020, 4, 19, 12));
   });
 
@@ -21,7 +21,7 @@ describe('ListProviderMonthAvailability', () => {
   });
 
   it('should be able to list the month availability from provider', async () => {
-    // dia 20 com os 10 horários ocupados (8h às 17h)
+    // the 20th with all 10 hours booked (8:00 to 17:00)
     const hours = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17];
 
     await Promise.all(

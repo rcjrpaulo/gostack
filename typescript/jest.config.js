@@ -8,7 +8,7 @@ module.exports = {
   collectCoverageFrom: [
     '<rootDir>/src/**/*.ts',
     '!<rootDir>/src/**/*.spec.ts',
-    // ponto de entrada: só sobe o servidor
+    // entry point: only starts the server
     '!<rootDir>/src/index.ts',
   ],
   coverageDirectory: 'coverage',

@@ -10,8 +10,8 @@ import Appointment from '@modules/appointments/infra/typeorm/entities/Appointmen
 import Notification from '@modules/notifications/infra/typeorm/schemas/Notification';
 import app from './app';
 
-// Teste de ponta a ponta com Postgres, MongoDB e Redis de verdade.
-// Só o envio de e-mail é falso (não sai nada para a internet).
+// End-to-end test with real Postgres, MongoDB and Redis.
+// Only the sending of e-mail is fake (nothing goes out to the internet).
 jest.mock('nodemailer', () => ({
   __esModule: true,
   default: {
@@ -32,7 +32,7 @@ const sleep = (ms: number): Promise<void> =>
     setTimeout(resolve, ms);
   });
 
-// A API aceita 5 requisições por segundo por IP: os testes esperam entre uma e outra.
+// The API accepts 5 requests per second per IP: the tests wait between them.
 const api = async (): Promise<ReturnType<typeof request>> => {
   await sleep(250);
 
@@ -63,7 +63,7 @@ const createDatabaseIfNeeded = async (): Promise<void> => {
   await adminDataSource.destroy();
 };
 
-// amanhã, em uma hora cheia dentro do horário de atendimento
+// tomorrow, on the hour, within opening hours
 const tomorrowAt = (hour: number): Date => {
   const date = new Date();
 
@@ -138,7 +138,7 @@ describe('API with real databases', () => {
       [client_id],
     );
 
-    // created_at é gravado pelo banco: precisa bater com o relógio da API
+    // created_at is written by the database: it has to match the API clock
     expect(Math.abs(Date.now() - new Date(created_at).getTime())).toBeLessThan(
       60 * 1000,
     );
@@ -222,7 +222,7 @@ describe('API with real databases', () => {
     const oldFile = await (await api()).get(firstUrl);
     const secondFile = await (await api()).get(secondUrl);
 
-    // apaga o arquivo que o teste criou na pasta de uploads
+    // deletes the file the test created in the uploads folder
     await fs.promises.unlink(
       path.resolve(uploadConfig.uploadsFolder, path.basename(secondUrl)),
     );
@@ -327,7 +327,7 @@ describe('API with real databases', () => {
         .set('Authorization', authorization)
         .send({ provider_id, date: date.toISOString() });
 
-    // abre as conexões antes: com uma só, os pedidos entrariam em fila e não disputariam o horário
+    // opens the connections first: with a single one, the requests would queue up and not compete for the hour
     await Promise.all(
       [1, 2, 3, 4].map(() => dataSource.query('SELECT pg_sleep(0.2)')),
     );
@@ -338,7 +338,7 @@ describe('API with real databases', () => {
 
     await sleep(1100);
 
-    // apaga o horário extra para os testes seguintes verem só o primeiro agendamento
+    // deletes the extra appointment so the next tests only see the first one
     const appointments = dataSource.getRepository(Appointment);
     const saved = await appointments.findBy({ provider_id, date });
 

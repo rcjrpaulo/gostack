@@ -115,7 +115,7 @@ describe('toast', () => {
       vi.advanceTimersByTime(1);
     });
 
-    // a animação de saída usa o relógio de verdade
+    // the leaving animation uses the real clock
     vi.useRealTimers();
 
     await waitFor(() => expect(screen.queryByText('Some sozinha')).toBeNull());
@@ -130,7 +130,7 @@ describe('toast', () => {
           <button type='button' onClick={() => addToast({ title: 'Aviso' })}>
             mostrar
           </button>
-          <button type='button' onClick={() => removeToast('nao-existe')}>
+          <button type='button' onClick={() => removeToast('does-not-exist')}>
             remover outro
           </button>
         </>

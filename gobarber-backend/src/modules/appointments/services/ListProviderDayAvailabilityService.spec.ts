@@ -13,7 +13,7 @@ describe('ListProviderDayAvailability', () => {
       fakeAppointmentsRepository,
     );
 
-    // "Agora" é sempre 20/05/2020 às 11h
+    // "Now" is always 2020-05-20 at 11:00
     jest
       .spyOn(Date, 'now')
       .mockImplementation(() => new Date(2020, 4, 20, 11).getTime());
@@ -49,7 +49,7 @@ describe('ListProviderDayAvailability', () => {
       year: 2020,
     });
 
-    // 8h às 17h; horas que já passaram (até 11h) e horas ocupadas ficam indisponíveis
+    // 8:00 to 17:00; hours that have passed (up to 11:00) and booked hours are unavailable
     expect(availability).toEqual([
       { hour: 8, available: false },
       { hour: 9, available: false },

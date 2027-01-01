@@ -6,16 +6,16 @@ module.exports = {
   collectCoverage: true,
   collectCoverageFrom: [
     '<rootDir>/src/**/*.ts',
-    // testes de integração (yarn test:integration)
+    // integration tests (yarn test:integration)
     '!<rootDir>/src/**/*.integration.ts',
-    // declarações de tipos
+    // type declarations
     '!<rootDir>/src/**/*.d.ts',
-    // arquivos só de configuração (leem variáveis de ambiente)
+    // configuration-only files (they read environment variables)
     '!<rootDir>/src/config/**',
     '!<rootDir>/src/shared/infra/typeorm/*.ts',
-    // migrations do banco
+    // database migrations
     '!<rootDir>/src/shared/infra/typeorm/migrations/**',
-    // ponto de entrada: só conecta nos bancos e sobe o servidor
+    // entry point: only connects to the databases and starts the server
     '!<rootDir>/src/shared/infra/http/server.ts',
   ],
   coverageDirectory: 'coverage',

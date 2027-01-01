@@ -22,7 +22,7 @@ describe('CreateAppointment', () => {
       fakeCacheProvider,
     );
 
-    // "Agora" é sempre 10/05/2020 às 12h
+    // "Now" is always 2020-05-10 at 12:00
     jest
       .spyOn(Date, 'now')
       .mockImplementation(() => new Date(2020, 4, 10, 12).getTime());

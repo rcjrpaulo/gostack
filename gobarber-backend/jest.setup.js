@@ -1,6 +1,6 @@
 require('reflect-metadata');
 
-// Valores usados somente nos testes (não são segredos reais).
+// Values used only in the tests (they are not real secrets).
 process.env.APP_SECRET = 'jest-app-secret';
 process.env.APP_API_URL = 'http://localhost:3333';
 process.env.APP_WEB_URL = 'http://localhost:3000';

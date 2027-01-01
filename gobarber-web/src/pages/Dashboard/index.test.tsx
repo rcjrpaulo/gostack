@@ -16,7 +16,7 @@ interface Params {
   params: { year: number; month: number; day?: number };
 }
 
-// quarta-feira, 16 de dezembro de 2026, 10h
+// Wednesday, December 16, 2026, 10:00
 const NOW = new Date(2026, 11, 16, 10, 0, 0);
 
 const at = (day: number, hour: number): string =>
@@ -43,7 +43,7 @@ const appointmentsByDay: Record<number, unknown[]> = {
   17: [appointment('b1', 17, 14, 'Cliente de amanhã')],
 };
 
-// dia 18/12 (sexta) e dia 5/1 (terça) sem horário livre
+// December 18 (Friday) and January 5 (Tuesday) have no free hours
 const unavailableDayByMonth: Record<number, number> = { 12: 18, 1: 5 };
 
 const answer = (): void => {
@@ -205,7 +205,7 @@ describe('Dashboard', () => {
   it('blocks weekends and the days that the API says are full', async () => {
     await open();
 
-    // 19 e 20 são sábado e domingo; 18 é o dia sem horário livre
+    // the 19th and 20th are Saturday and Sunday; the 18th is the day with no free hours
     expect(day(19)).toBeDisabled();
     expect(day(20)).toBeDisabled();
     expect(day(18)).toBeDisabled();
@@ -219,7 +219,7 @@ describe('Dashboard', () => {
     const previousButton = (): HTMLElement | null =>
       screen.queryByRole('button', { name: 'Go to the Previous Month' });
 
-    // no mês atual o botão de voltar fica escondido
+    // in the current month the back button is hidden
     expect(previousButton()).toBeNull();
 
     fireEvent.click(
@@ -288,7 +288,7 @@ describe('Dashboard', () => {
     await waitFor(() => expect(day(5)).toBeDisabled());
     expect(day(18)).toBeEnabled();
     expect(day(4)).toBeEnabled();
-    // trocar o mês não troca o dia escolhido
+    // changing the month does not change the chosen day
     expect(callsTo('/appointments/me')).toHaveLength(1);
     expect(screen.getByText('Dia 16 de dezembro')).toBeInTheDocument();
   });

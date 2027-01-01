@@ -15,9 +15,9 @@ import FakeMailProvider from '@shared/container/providers/MailProvider/fakes/Fak
 import FakeStorageProvider from '@shared/container/providers/StorageProvider/fakes/FakeStorageProvides';
 import app from './app';
 
-// A API inteira roda aqui sem Postgres, MongoDB, Redis nem envio de e-mail:
-// o limite de requisições é testado em rateLimiter.spec.ts e os repositórios
-// e providers reais são trocados pelos fakes no container.
+// The whole API runs here without Postgres, MongoDB, Redis or e-mail sending:
+// the request limit is tested in rateLimiter.spec.ts, and the real repositories
+// and providers are replaced by the fakes in the container.
 jest.mock('./middlewares/rateLimiter', () => ({
   __esModule: true,
   default: (_request: unknown, _response: unknown, next: () => void) => next(),
@@ -61,7 +61,7 @@ const authenticate = async (email: string): Promise<string> => {
   return `Bearer ${response.body.token}`;
 };
 
-// amanhã, em uma hora cheia dentro do horário de atendimento
+// tomorrow, on the hour, within opening hours
 const tomorrowAt = (hour: number): Date => {
   const date = new Date();
 
@@ -370,7 +370,7 @@ describe('App (HTTP)', () => {
 
       const [[filename]] = saveFile.mock.calls;
 
-      // o upload cai na pasta tmp do projeto; o teste apaga o que criou
+      // the upload lands in the project's tmp folder; the test deletes what it created
       await fs.promises.unlink(path.resolve(uploadConfig.tmpFolder, filename));
 
       expect(response.status).toBe(200);

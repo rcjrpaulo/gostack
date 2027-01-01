@@ -7,7 +7,7 @@ import api from '../../services/api';
 
 import { AvatarInput } from './styles';
 
-/** Foto do perfil: a imagem escolhida é enviada na hora, sem esperar o formulário. */
+/** Profile photo: the chosen image is uploaded right away, without waiting for the form. */
 const AvatarField: React.FC = () => {
   const { user, updateUser } = useAuth();
   const { addToast } = useToast();

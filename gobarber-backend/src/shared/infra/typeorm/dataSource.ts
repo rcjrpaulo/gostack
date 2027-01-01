@@ -6,7 +6,7 @@ import User from '@modules/users/infra/typeorm/entities/User';
 import UserToken from '@modules/users/infra/typeorm/entities/UserToken';
 import Appointment from '@modules/appointments/infra/typeorm/entities/Appointment';
 
-// Conexão padrão (Postgres). Também é o arquivo usado pela CLI: yarn typeorm migration:run
+// Default connection (Postgres). Also the file used by the CLI: yarn typeorm migration:run
 export default new DataSource({
   type: 'postgres',
   host: process.env.POSTGRES_HOST,
@@ -15,8 +15,8 @@ export default new DataSource({
   password: process.env.POSTGRES_PASS,
   database: process.env.POSTGRES_DB,
   uuidExtension: 'uuid-ossp',
-  // As colunas created_at/updated_at são "timestamp" sem fuso: a sessão do banco
-  // usa o mesmo fuso da API para as datas não saírem deslocadas.
+  // The created_at/updated_at columns are "timestamp" without time zone: the database session
+  // uses the same time zone as the API so the dates do not come out shifted.
   extra: {
     options: `-c timezone=${Intl.DateTimeFormat().resolvedOptions().timeZone}`,
   },

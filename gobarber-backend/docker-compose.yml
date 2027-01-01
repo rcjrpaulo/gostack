@@ -1,13 +1,13 @@
-# Bancos usados pela API em desenvolvimento: docker compose up -d
-# As portas e a senha vêm do arquivo .env (veja .env.example).
-# Para esperar os três ficarem prontos: docker compose up -d --wait
-# As portas ficam abertas só para a própria máquina (127.0.0.1).
+# Databases used by the API in development: docker compose up -d
+# The ports and the password come from the .env file (see .env.example).
+# To wait until all three are ready: docker compose up -d --wait
+# The ports are only open to the machine itself (127.0.0.1).
 services:
   postgres:
     image: postgres:17-alpine
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
-      POSTGRES_PASSWORD: ${POSTGRES_PASS:?defina POSTGRES_PASS no arquivo .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASS:?set POSTGRES_PASS in the .env file}
       POSTGRES_DB: ${POSTGRES_DB:-gobarber}
     ports:
       - '127.0.0.1:${POSTGRES_PORT:-5432}:5432'

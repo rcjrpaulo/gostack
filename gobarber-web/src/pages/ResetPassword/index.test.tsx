@@ -12,7 +12,7 @@ describe('ResetPassword', () => {
   });
 
   it('asks for the new password', async () => {
-    renderApp('/reset-password?token=token-do-email');
+    renderApp('/reset-password?token=token-from-email');
     click('Atualizar');
 
     expect(await screen.findByText('Senha Obrigatória')).toBeInTheDocument();
@@ -21,9 +21,9 @@ describe('ResetPassword', () => {
   });
 
   it('refuses a confirmation different from the password', async () => {
-    renderApp('/reset-password?token=token-do-email');
-    type('Nova Senha', 'nova-senha');
-    type('Confirmação da senha', 'outra-senha');
+    renderApp('/reset-password?token=token-from-email');
+    type('Nova Senha', 'new-password');
+    type('Confirmação da senha', 'other-password');
     click('Atualizar');
 
     expect(
@@ -36,9 +36,9 @@ describe('ResetPassword', () => {
   it('sends the new password with the token of the link and goes to the sign in page', async () => {
     vi.mocked(api.post).mockResolvedValue({ data: undefined });
 
-    renderApp('/reset-password?token=token-do-email');
-    type('Nova Senha', 'nova-senha');
-    type('Confirmação da senha', 'nova-senha');
+    renderApp('/reset-password?token=token-from-email');
+    type('Nova Senha', 'new-password');
+    type('Confirmação da senha', 'new-password');
     click('Atualizar');
 
     expect(
@@ -46,9 +46,9 @@ describe('ResetPassword', () => {
     ).toBeInTheDocument();
     expect(api.post).toHaveBeenCalledTimes(1);
     expect(api.post).toHaveBeenCalledWith('/password/reset', {
-      password: 'nova-senha',
-      password_confirmation: 'nova-senha',
-      token: 'token-do-email',
+      password: 'new-password',
+      password_confirmation: 'new-password',
+      token: 'token-from-email',
     });
     expect(window.location.pathname).toBe('/');
   });
@@ -57,15 +57,15 @@ describe('ResetPassword', () => {
     vi.mocked(api.post).mockResolvedValue({ data: undefined });
 
     renderApp('/reset-password');
-    type('Nova Senha', 'nova-senha');
-    type('Confirmação da senha', 'nova-senha');
+    type('Nova Senha', 'new-password');
+    type('Confirmação da senha', 'new-password');
     click('Atualizar');
 
     await screen.findByRole('heading', { name: 'Faça seu logon' });
 
     expect(api.post).toHaveBeenCalledWith('/password/reset', {
-      password: 'nova-senha',
-      password_confirmation: 'nova-senha',
+      password: 'new-password',
+      password_confirmation: 'new-password',
       token: null,
     });
   });
@@ -74,8 +74,8 @@ describe('ResetPassword', () => {
     vi.mocked(api.post).mockRejectedValue(new Error('400'));
 
     renderApp('/reset-password?token=token-vencido');
-    type('Nova Senha', 'nova-senha');
-    type('Confirmação da senha', 'nova-senha');
+    type('Nova Senha', 'new-password');
+    type('Confirmação da senha', 'new-password');
     click('Atualizar');
 
     expect(
@@ -91,7 +91,7 @@ describe('ResetPassword', () => {
   });
 
   it('has links to ask for a new e-mail and to go back to the sign in page', async () => {
-    renderApp('/reset-password?token=token-do-email');
+    renderApp('/reset-password?token=token-from-email');
 
     expect(
       screen.getByRole('link', { name: 'Esqueci minha senha' }),

@@ -7,9 +7,9 @@ import { renderApp, resetApp, signedIn } from '../../testUtils';
 
 vi.mock('../../services/api');
 
-// O calendário de verdade nem avisa o clique em um dia bloqueado. Aqui ele é
-// trocado por um dublê que avisa qualquer clique, para testar a regra da
-// própria tela: só troca de dia quando o dia é da agenda e não está bloqueado.
+// The real calendar does not even report a click on a blocked day. Here it is
+// replaced by a fake that reports every click, to test the rule of the screen
+// itself: it only changes days when the day is in the schedule and not blocked.
 vi.mock('react-day-picker', () => {
   type DayClick = (
     day: Date,
@@ -27,7 +27,7 @@ vi.mock('react-day-picker', () => {
           })
         }
       >
-        dia livre
+        free day
       </button>
       <button
         type='button'
@@ -38,7 +38,7 @@ vi.mock('react-day-picker', () => {
           })
         }
       >
-        dia bloqueado
+        blocked day
       </button>
       <button
         type='button'
@@ -80,7 +80,7 @@ describe('Dashboard: choosing a day', () => {
     renderApp('/dashboard');
     await waitFor(() => expect(appointmentCalls()).toHaveLength(1));
 
-    fireEvent.click(screen.getByRole('button', { name: 'dia bloqueado' }));
+    fireEvent.click(screen.getByRole('button', { name: 'blocked day' }));
     fireEvent.click(screen.getByRole('button', { name: 'dia fora da agenda' }));
 
     expect(screen.getByText('Dia 16 de dezembro')).toBeInTheDocument();
@@ -91,7 +91,7 @@ describe('Dashboard: choosing a day', () => {
     renderApp('/dashboard');
     await waitFor(() => expect(appointmentCalls()).toHaveLength(1));
 
-    fireEvent.click(screen.getByRole('button', { name: 'dia livre' }));
+    fireEvent.click(screen.getByRole('button', { name: 'free day' }));
 
     expect(await screen.findByText('Dia 17 de dezembro')).toBeInTheDocument();
     await waitFor(() =>

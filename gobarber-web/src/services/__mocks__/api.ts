@@ -1,6 +1,6 @@
 import { vi } from 'vitest';
 
-// Dublê da API usado pelos testes com vi.mock('.../services/api').
+// API mock used by the tests with vi.mock('.../services/api').
 const api = {
   get: vi.fn(),
   post: vi.fn(),

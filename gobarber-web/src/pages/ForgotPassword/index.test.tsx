@@ -22,7 +22,7 @@ describe('ForgotPassword', () => {
 
   it('refuses an e-mail in the wrong format', async () => {
     renderApp('/forgot-password');
-    type('E-mail', 'maria-sem-arroba');
+    type('E-mail', 'maria-without-at-sign');
     click('Recuperar');
 
     expect(

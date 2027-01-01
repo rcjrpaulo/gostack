@@ -7,7 +7,7 @@ interface IMonthAvailabilityItem {
   available: boolean;
 }
 
-/** Dias do mês em que o prestador não tem horário livre, segundo a API. */
+/** Days of the month on which the provider has no free hours, according to the API. */
 export const useUnavailableDays = (providerId: string, month: Date): Date[] => {
   const [monthAvailability, setMonthAvailability] = useState<
     IMonthAvailabilityItem[]
@@ -32,7 +32,7 @@ export const useUnavailableDays = (providerId: string, month: Date): Date[] => {
         }
       });
 
-    // Troca rápida de mês: a resposta do mês anterior não pode valer para o novo.
+    // Quick change of month: the answer for the previous month must not apply to the new one.
     return () => {
       ignore = true;
     };

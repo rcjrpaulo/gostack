@@ -68,7 +68,7 @@ describe('auth', () => {
       act(async () => {
         await result.current.signIn({
           email: 'maria@example.com',
-          password: 'errada',
+          password: 'wrong',
         });
       }),
     ).rejects.toThrow('401');
@@ -80,18 +80,18 @@ describe('auth', () => {
   });
 
   it('restores the session saved in the browser', () => {
-    localStorage.setItem('@GoBarber:token', 'token-salvo');
+    localStorage.setItem('@GoBarber:token', 'stored-token');
     localStorage.setItem('@GoBarber:user', JSON.stringify(user));
 
     const { result } = renderHook(() => useAuth(), { wrapper });
 
     expect(result.current.user).toEqual(user);
-    expect(api.defaults.headers.authorization).toBe('Bearer token-salvo');
+    expect(api.defaults.headers.authorization).toBe('Bearer stored-token');
     expect(api.post).not.toHaveBeenCalled();
   });
 
   it('does not restore a session saved only in part', () => {
-    localStorage.setItem('@GoBarber:token', 'token-salvo');
+    localStorage.setItem('@GoBarber:token', 'stored-token');
 
     const onlyToken = renderHook(() => useAuth(), { wrapper });
 
@@ -107,7 +107,7 @@ describe('auth', () => {
   });
 
   it('signs out: forgets the user, the saved session and the token', () => {
-    localStorage.setItem('@GoBarber:token', 'token-salvo');
+    localStorage.setItem('@GoBarber:token', 'stored-token');
     localStorage.setItem('@GoBarber:user', JSON.stringify(user));
 
     const { result } = renderHook(() => useAuth(), { wrapper });
@@ -123,7 +123,7 @@ describe('auth', () => {
   });
 
   it('updates the user data and keeps the same token', () => {
-    localStorage.setItem('@GoBarber:token', 'token-salvo');
+    localStorage.setItem('@GoBarber:token', 'stored-token');
     localStorage.setItem('@GoBarber:user', JSON.stringify(user));
 
     const { result } = renderHook(() => useAuth(), { wrapper });
@@ -137,8 +137,8 @@ describe('auth', () => {
     expect(
       JSON.parse(localStorage.getItem('@GoBarber:user') as string),
     ).toEqual(updated);
-    expect(localStorage.getItem('@GoBarber:token')).toBe('token-salvo');
-    expect(api.defaults.headers.authorization).toBe('Bearer token-salvo');
+    expect(localStorage.getItem('@GoBarber:token')).toBe('stored-token');
+    expect(api.defaults.headers.authorization).toBe('Bearer stored-token');
   });
 
   it('refuses to work outside of the AuthProvider', () => {
