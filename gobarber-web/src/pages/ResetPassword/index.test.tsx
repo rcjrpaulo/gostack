@@ -79,7 +79,7 @@ describe('ResetPassword', () => {
     click('Atualizar');
 
     expect(
-      await screen.findByText('Erro na resetar senha'),
+      await screen.findByText('Erro ao redefinir senha'),
     ).toBeInTheDocument();
     expect(
       screen.getByText('Ocorreu um erro ao resetar a senha.'),

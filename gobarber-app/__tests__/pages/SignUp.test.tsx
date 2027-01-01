@@ -136,7 +136,7 @@ describe('pages/SignUp', () => {
 
     expect(Alert.alert).toHaveBeenCalledTimes(1);
     expect(Alert.alert).toHaveBeenCalledWith(
-      'Error ao se cadastrar.',
+      'Erro ao se cadastrar.',
       'Houve uma falha ao tentar se cadastrar.',
     );
     expect(screen.getByText('Crie sua conta')).toBeOnTheScreen();

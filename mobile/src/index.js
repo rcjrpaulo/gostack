@@ -51,7 +51,7 @@ export default () => {
         />
 
         <TouchableOpacity style={styles.button} onPress={handleAddProjects}>
-          <Text style={styles.buttonText}>Adicionar Opacity</Text>
+          <Text style={styles.buttonText}>Adicionar opacidade</Text>
         </TouchableOpacity>
       </SafeAreaView>
     </SafeAreaProvider>

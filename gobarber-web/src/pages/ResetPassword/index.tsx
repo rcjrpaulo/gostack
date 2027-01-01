@@ -67,7 +67,7 @@ const ResetPassword: React.FC = () => {
 
         addToast({
           type: 'error',
-          title: 'Erro na resetar senha',
+          title: 'Erro ao redefinir senha',
           description: 'Ocorreu um erro ao resetar a senha.',
         });
       }

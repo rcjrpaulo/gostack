@@ -46,7 +46,7 @@ describe('App', () => {
     await render(<App />);
 
     expect(api.get).toHaveBeenCalledWith('/projects');
-    expect(screen.getByText('Adicionar Opacity')).toBeOnTheScreen();
+    expect(screen.getByText('Adicionar opacidade')).toBeOnTheScreen();
     expect(screen.queryByText('Desafio React Native')).not.toBeOnTheScreen();
   });
 
@@ -63,7 +63,7 @@ describe('App', () => {
     await render(<App />);
     await screen.findByText('Desafio React Native');
 
-    await user.press(screen.getByText('Adicionar Opacity'));
+    await user.press(screen.getByText('Adicionar opacidade'));
 
     expect(api.post).toHaveBeenCalledWith('/projects', {
       title: 'Novo Project 1600000000000',
@@ -78,7 +78,7 @@ describe('App', () => {
       'Desafio React Native',
       'Front-end com ReactJS',
       'Novo Project 1600000000000',
-      'Adicionar Opacity',
+      'Adicionar opacidade',
     ]);
   });
 
@@ -92,8 +92,8 @@ describe('App', () => {
     await render(<App />);
     await screen.findByText('Desafio React Native');
 
-    await user.press(screen.getByText('Adicionar Opacity'));
-    await user.press(screen.getByText('Adicionar Opacity'));
+    await user.press(screen.getByText('Adicionar opacidade'));
+    await user.press(screen.getByText('Adicionar opacidade'));
 
     answers[0]({ data: { id: '3', title: 'Projeto A' } });
     answers[1]({ data: { id: '4', title: 'Projeto B' } });

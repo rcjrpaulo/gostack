@@ -75,7 +75,7 @@ describe('SignUp', () => {
     click('Cadastrar');
 
     expect(
-      await screen.findByText('Error ao se cadastrar.'),
+      await screen.findByText('Erro ao se cadastrar.'),
     ).toBeInTheDocument();
     expect(
       screen.getByText('Houve uma falha ao tentar se cadastrar'),

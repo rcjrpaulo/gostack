@@ -65,7 +65,7 @@ Details in [`AGENTS.md`](AGENTS.md).
 15. The name is required. The e-mail is required and has to be in e-mail format. The password needs at least 6 characters.
 16. With everything valid, it sends name, e-mail and password to `POST /users`.
 17. If the API accepts, the "Cadastro realizado com sucesso." alert shows up and the app goes back to the login.
-18. If the API refuses, only the "Error ao se cadastrar." alert shows up and the person stays on the sign-up.
+18. If the API refuses, only the "Erro ao se cadastrar." alert shows up and the person stays on the sign-up.
 
 ### Dashboard (`src/pages/Dashboard`)
 

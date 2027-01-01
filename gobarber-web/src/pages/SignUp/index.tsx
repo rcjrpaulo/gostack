@@ -65,7 +65,7 @@ const SignUp: React.FC = () => {
 
         addToast({
           type: 'error',
-          title: 'Error ao se cadastrar.',
+          title: 'Erro ao se cadastrar.',
           description: 'Houve uma falha ao tentar se cadastrar',
         });
       }

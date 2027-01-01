@@ -111,7 +111,7 @@ describe('Profile', () => {
     expect(await screen.findByText('Perfil atualizado.')).toBeInTheDocument();
     expect(
       screen.getByText(
-        'Suas informações do perfil foi atualizado com sucesso!',
+        'Suas informações do perfil foram atualizadas com sucesso!',
       ),
     ).toBeInTheDocument();
     expect(api.put).toHaveBeenCalledTimes(1);

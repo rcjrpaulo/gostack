@@ -49,7 +49,8 @@ const Profile: React.FC = () => {
         addToast({
           type: 'success',
           title: 'Perfil atualizado.',
-          description: 'Suas informações do perfil foi atualizado com sucesso!',
+          description:
+            'Suas informações do perfil foram atualizadas com sucesso!',
         });
       } catch (error) {
         if (error instanceof Yup.ValidationError) {

@@ -64,7 +64,7 @@ const SignUp: React.FC = () => {
         }
 
         Alert.alert(
-          'Error ao se cadastrar.',
+          'Erro ao se cadastrar.',
           'Houve uma falha ao tentar se cadastrar.',
         );
       }

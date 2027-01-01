@@ -29,7 +29,7 @@ On the Android emulator, run `adb reverse tcp:3333 tcp:3333` so the app's `local
 All the code of the app is in `src/index.js` (screen) and `src/services/api.js` (API).
 
 1. **List projects.** On opening, the app fetches `GET /projects` and shows the title of each project, in the order the API returns them (`loadProjects`, called in the `useEffect`).
-2. **Add a project.** The "Adicionar Opacity" button sends `POST /projects` with the title `Novo Project <current time in milliseconds>` and the owner `Guilherme Peixoto` (`handleAddProjects`).
+2. **Add a project.** The "Adicionar opacidade" button sends `POST /projects` with the title `Novo Project <current time in milliseconds>` and the owner `Guilherme Peixoto` (`handleAddProjects`).
 3. **A new project goes to the end of the list.** The app shows the project the API returned, without fetching the list again (`setProjects` in `handleAddProjects`).
 4. **Several taps in a row.** Each tap creates a project and all of them show up in the list, even if the answers arrive later (`setProjects(state => [...state, ...])`).
 5. **No error handling.** If the API is down, the list stays empty and the button adds nothing. The app shows no warning.
